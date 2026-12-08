@@ -1,0 +1,38 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "lechem_diario": {
+      ".read": true,
+      "$dia": {
+        ".write": "auth != null && !data.exists() && newData.child('devocional').exists() && newData.child('pregunta').exists()"
+      }
+    },
+    "biblia_traducciones": {
+      ".read": "auth != null",
+      "$obra": {
+        "$cap": {
+          ".write": "auth != null && !data.exists() && newData.child('versos').exists()"
+        }
+      }
+    },
+    "biblia_usuario": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "biblioteca_meta": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "biblioteca_datos": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}

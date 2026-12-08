@@ -1,0 +1,27 @@
+[build]
+  functions = "netlify/functions"
+  publish = "."
+
+[build.environment]
+  # La apiKey de Firebase en index.html no es un secreto (identifica el
+  # proyecto; la seguridad la dan las reglas). Se excluye del escaneo de
+  # secretos de Netlify para evitar falsos positivos.
+  SECRETS_SCAN_OMIT_PATHS = "index.html"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/ia"
+  to = "/.netlify/functions/ia"
+  status = 200
+
+[[redirects]]
+  from = "/api/noticias"
+  to = "/.netlify/functions/noticias"
+  status = 200
+
+[[headers]]
+  for = "/biblia/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

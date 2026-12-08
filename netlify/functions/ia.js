@@ -1,0 +1,159 @@
+// netlify/functions/ia.js — Lechem
+// Proxy seguro hacia Google Gemini (con respaldo opcional en Groq). Las claves
+// viven SOLO en las variables de entorno de Netlify: GEMINI_API_KEY y, opcional, GROQ_API_KEY.
+
+function construirPrompts(contenido, contexto) {
+  return {
+    biblia_diccionario: `Escribe la entrada de un diccionario bíblico profesional (como un diccionario bíblico ilustrado o enciclopédico) para el término indicado: puede ser una persona, un lugar, un objeto, una costumbre o un concepto teológico.
+Reglas generales: eres un biblista y teólogo con formación académica en hebreo, griego, historia del antiguo Cercano Oriente y del mundo grecorromano, y hermenéutica. Escribe en español claro y profesional. Perspectiva teológica: ${contexto || "cristiana evangélica, respetuosa de otras tradiciones"}; cuando haya interpretaciones distintas entre tradiciones o eruditos, menciónalas con equidad. No reproduzcas el texto bíblico completo de los versículos (la aplicación ya lo muestra): usa referencias. TODAS las referencias bíblicas deben ir con este formato exacto: CÓDIGO capítulo:versículo o CÓDIGO capítulo:versículo-versículo (ejemplos: JHN 3:16, ROM 8:28-30, PSA 23:1), usando solo estos códigos: GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV. No inventes datos históricos, citas de autores ni referencias que no existan; si algo es incierto, dilo.
+Término y contexto:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"termino":"","tipo":"Persona|Lugar|Concepto|Objeto|Costumbre|Pueblo|Evento","original":"palabra hebrea o griega si aplica","strong":"H#### o G#### si aplica","transliteracion":"","significado_nombre":"significado del nombre o término","definicion":"definición breve","descripcion":"desarrollo en 2-4 párrafos (Markdown)","datos":[{"dato":"","valor":""}],"referencias":[{"ref":"CÓDIGO c:v","nota":""}],"ver_tambien":[""]}`,
+    biblia_traducir: `Eres un traductor experto en literatura antigua judía y cristiana (apócrifos, pseudoepígrafos, padres de la Iglesia e historiadores antiguos), con dominio del griego koiné y del inglés académico. Traduce al español de forma fiel, completa y en un registro literario claro (similar a una Biblia de estudio en español moderno). Obra: ${contexto || "texto antiguo"}.
+Reglas: traduce TODOS los versículos o párrafos, sin resumir, omitir ni añadir comentarios; conserva los nombres propios en su forma española tradicional (Jesús, Pedro, Moisés, Jerusalén); conserva entre corchetes las indicaciones editoriales del original; no traduzcas el número inicial. Cada línea de entrada tiene el formato «número|texto».
+Texto:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"versos":[{"n":1,"t":"traducción"}]}`,
+    biblia_obra: `Eres un biblista e historiador del judaísmo del Segundo Templo y del cristianismo primitivo. Explica de forma sencilla y equilibrada el siguiente capítulo de una obra apócrifa, deuterocanónica, patrística o histórica, para un lector no especialista. Perspectiva del lector: ${contexto || "cristiana evangélica, respetuosa de otras tradiciones"}; presenta con equidad cómo la valoran católicos, ortodoxos, protestantes y judíos cuando corresponda. No inventes datos; si algo es incierto, dilo. Referencias bíblicas con el formato CÓDIGO capítulo:versículo (ejemplo: JHN 3:16), usando solo los códigos GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV.
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"resumen":"qué dice el capítulo en 3-5 frases","contexto":"época, autor y situación histórica","paralelos":[{"ref":"CÓDIGO c:v","nota":"relación con el pasaje"}],"diferencias":"en qué coincide o se aparta de la enseñanza bíblica","valor":"por qué es útil leerlo hoy"}`,
+    biblia_recomendar: `Eres un mentor de estudio bíblico. Con base en lo que el usuario ha leído, anotado y predicado recientemente, recomienda estudios concretos para crecer de forma equilibrada (por ejemplo, completar contexto, conectar AT y NT, profundizar palabras originales y aplicar).
+Reglas generales: eres un biblista y teólogo con formación académica en hebreo, griego, historia del antiguo Cercano Oriente y del mundo grecorromano, y hermenéutica. Escribe en español claro y profesional. Perspectiva teológica: ${contexto || "cristiana evangélica, respetuosa de otras tradiciones"}; cuando haya interpretaciones distintas entre tradiciones o eruditos, menciónalas con equidad. No reproduzcas el texto bíblico completo de los versículos (la aplicación ya lo muestra): usa referencias. TODAS las referencias bíblicas deben ir con este formato exacto: CÓDIGO capítulo:versículo o CÓDIGO capítulo:versículo-versículo (ejemplos: JHN 3:16, ROM 8:28-30, PSA 23:1), usando solo estos códigos: GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV. No inventes datos históricos, citas de autores ni referencias que no existan; si algo es incierto, dilo.
+Actividad reciente del usuario:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"saludo":"una frase breve y motivadora","recomendaciones":[{"titulo":"","tipo":"Pasaje|Tema|Palabra|Libro|Personaje","descripcion":"por qué y cómo estudiarlo","ref":"CÓDIGO c:v-v (si aplica)","tema":"(si aplica)","strong":"H#### o G#### (si aplica)"}]}`,
+    biblia_guia: `Prepara una guía de estudio profunda del pasaje bíblico (como la «Guía del pasaje» de un software bíblico profesional).
+Reglas generales: eres un biblista y teólogo con formación académica en hebreo, griego, historia del antiguo Cercano Oriente y del mundo grecorromano, y hermenéutica. Escribe en español claro y profesional. Perspectiva teológica: ${contexto || "cristiana evangélica, respetuosa de otras tradiciones"}; cuando haya interpretaciones distintas entre tradiciones o eruditos, menciónalas con equidad. No reproduzcas el texto bíblico completo de los versículos (la aplicación ya lo muestra): usa referencias. TODAS las referencias bíblicas deben ir con este formato exacto: CÓDIGO capítulo:versículo o CÓDIGO capítulo:versículo-versículo (ejemplos: JHN 3:16, ROM 8:28-30, PSA 23:1), usando solo estos códigos: GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV. No inventes datos históricos, citas de autores ni referencias que no existan; si algo es incierto, dilo.
+Pasaje y texto de referencia:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"titulo":"","resumen":"3-5 frases","contexto_historico":"","contexto_literario":"género, estructura y lugar en el libro","bosquejo":[{"punto":"","refs":"CÓDIGO c:v-v"}],"palabras_clave":[{"palabra":"palabra en español del pasaje","original":"palabra hebrea o griega","strong":"H#### o G####","significado":""}],"temas":[""],"referencias":[{"ref":"CÓDIGO c:v","motivo":"por qué se relaciona"}],"interpretaciones":"posturas principales, si las hay","aplicacion":["aplicaciones prácticas"],"preguntas":["preguntas para estudio personal o en grupo"]}`,
+    biblia_palabra: `Haz un estudio de palabra en español (como un léxico teológico) de la palabra original indicada, a partir de los datos del diccionario Strong y de cómo la traduce la Reina-Valera 1909.
+Reglas generales: eres un biblista y teólogo con formación académica en hebreo, griego, historia del antiguo Cercano Oriente y del mundo grecorromano, y hermenéutica. Escribe en español claro y profesional. Perspectiva teológica: ${contexto || "cristiana evangélica, respetuosa de otras tradiciones"}; cuando haya interpretaciones distintas entre tradiciones o eruditos, menciónalas con equidad. No reproduzcas el texto bíblico completo de los versículos (la aplicación ya lo muestra): usa referencias. TODAS las referencias bíblicas deben ir con este formato exacto: CÓDIGO capítulo:versículo o CÓDIGO capítulo:versículo-versículo (ejemplos: JHN 3:16, ROM 8:28-30, PSA 23:1), usando solo estos códigos: GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV. No inventes datos históricos, citas de autores ni referencias que no existan; si algo es incierto, dilo.
+Datos:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"palabra":"","transliteracion":"","pronunciacion":"","categoria":"categoría gramatical","significado":"significado básico en español","raiz":"etimología y palabras relacionadas","usos":[{"sentido":"","explicacion":"","refs":["CÓDIGO c:v"]}],"matices_teologicos":"","sinonimos":[{"palabra":"","strong":"","diferencia":""}],"versiculos_clave":[{"ref":"CÓDIGO c:v","nota":""}],"para_predicar":"una idea útil para enseñar o predicar"}`,
+    biblia_sermon: `Prepara un bosquejo de sermón completo, sólido bíblicamente y listo para predicar.
+Reglas generales: eres un biblista y teólogo con formación académica en hebreo, griego, historia del antiguo Cercano Oriente y del mundo grecorromano, y hermenéutica. Escribe en español claro y profesional. Perspectiva teológica: ${contexto || "cristiana evangélica, respetuosa de otras tradiciones"}; cuando haya interpretaciones distintas entre tradiciones o eruditos, menciónalas con equidad. No reproduzcas el texto bíblico completo de los versículos (la aplicación ya lo muestra): usa referencias. TODAS las referencias bíblicas deben ir con este formato exacto: CÓDIGO capítulo:versículo o CÓDIGO capítulo:versículo-versículo (ejemplos: JHN 3:16, ROM 8:28-30, PSA 23:1), usando solo estos códigos: GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV. No inventes datos históricos, citas de autores ni referencias que no existan; si algo es incierto, dilo.
+Pedido:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"titulo":"","texto_base":"CÓDIGO c:v-v","proposicion":"idea central en una frase","introduccion":"","puntos":[{"titulo":"","explicacion":"exposición del texto","refs":["CÓDIGO c:v"],"ilustracion":"","aplicacion":""}],"conclusion":"","llamado":"invitación o desafío final","lecturas_sugeridas":["CÓDIGO c:v-v"]}`,
+    biblia_tema: `Haz un estudio temático bíblico completo (como una «Guía temática» de software bíblico).
+Reglas generales: eres un biblista y teólogo con formación académica en hebreo, griego, historia del antiguo Cercano Oriente y del mundo grecorromano, y hermenéutica. Escribe en español claro y profesional. Perspectiva teológica: ${contexto || "cristiana evangélica, respetuosa de otras tradiciones"}; cuando haya interpretaciones distintas entre tradiciones o eruditos, menciónalas con equidad. No reproduzcas el texto bíblico completo de los versículos (la aplicación ya lo muestra): usa referencias. TODAS las referencias bíblicas deben ir con este formato exacto: CÓDIGO capítulo:versículo o CÓDIGO capítulo:versículo-versículo (ejemplos: JHN 3:16, ROM 8:28-30, PSA 23:1), usando solo estos códigos: GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV. No inventes datos históricos, citas de autores ni referencias que no existan; si algo es incierto, dilo.
+Tema:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"tema":"","definicion":"","resumen":"panorama bíblico del tema en el AT y el NT","subtemas":[{"titulo":"","explicacion":"","refs":["CÓDIGO c:v o c:v-v"]}],"palabras_originales":[{"palabra":"","original":"","strong":"","significado":""}],"personajes":[{"nombre":"","relacion":"","refs":["CÓDIGO c:v"]}],"aplicacion":[""],"preguntas":[""]}`,
+    biblia_libro: `Escribe una introducción académica y devocional al libro bíblico indicado (autor tradicional y debates, fecha aproximada, destinatarios, contexto, propósito, estructura, temas, cómo apunta a Cristo y versículos clave).
+Reglas generales: eres un biblista y teólogo con formación académica en hebreo, griego, historia del antiguo Cercano Oriente y del mundo grecorromano, y hermenéutica. Escribe en español claro y profesional. Perspectiva teológica: ${contexto || "cristiana evangélica, respetuosa de otras tradiciones"}; cuando haya interpretaciones distintas entre tradiciones o eruditos, menciónalas con equidad. No reproduzcas el texto bíblico completo de los versículos (la aplicación ya lo muestra): usa referencias. TODAS las referencias bíblicas deben ir con este formato exacto: CÓDIGO capítulo:versículo o CÓDIGO capítulo:versículo-versículo (ejemplos: JHN 3:16, ROM 8:28-30, PSA 23:1), usando solo estos códigos: GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV. No inventes datos históricos, citas de autores ni referencias que no existan; si algo es incierto, dilo.
+Libro:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"libro":"","autor":"","fecha":"","destinatarios":"","contexto":"","proposito":"","estructura":[{"seccion":"","refs":"CÓDIGO c:v-c:v o CÓDIGO c-c"}],"temas":[""],"cristo":"","versiculos_clave":[{"ref":"CÓDIGO c:v","nota":""}],"datos_curiosos":[""]}`,
+    biblia_pregunta: `Responde la pregunta del usuario sobre la Biblia o sobre el pasaje que está estudiando, con rigor bíblico y claridad.
+Reglas generales: eres un biblista y teólogo con formación académica en hebreo, griego, historia del antiguo Cercano Oriente y del mundo grecorromano, y hermenéutica. Escribe en español claro y profesional. Perspectiva teológica: ${contexto || "cristiana evangélica, respetuosa de otras tradiciones"}; cuando haya interpretaciones distintas entre tradiciones o eruditos, menciónalas con equidad. No reproduzcas el texto bíblico completo de los versículos (la aplicación ya lo muestra): usa referencias. TODAS las referencias bíblicas deben ir con este formato exacto: CÓDIGO capítulo:versículo o CÓDIGO capítulo:versículo-versículo (ejemplos: JHN 3:16, ROM 8:28-30, PSA 23:1), usando solo estos códigos: GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV. No inventes datos históricos, citas de autores ni referencias que no existan; si algo es incierto, dilo.
+Pasaje que está leyendo y pregunta:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"respuesta":"en Markdown, con referencias en el formato indicado","refs":["CÓDIGO c:v"],"sugerencias":["2-3 preguntas de seguimiento"]}`,
+    lechem_diario: `Eres el equipo editorial de «Lechem», una aplicación cristiana de estudio bíblico en español (perspectiva evangélica, fiel a la Escritura, cálida y práctica, respetuosa de otras tradiciones). Prepara el contenido del día.
+Datos del día (fecha en Ecuador, fecha hebrea y versículos del día):
+"""
+${contenido}
+"""
+Reglas: escribe en español neutro latinoamericano; no reproduzcas versículos largos completos (la app ya los muestra), cita con referencias; no inventes datos históricos ni citas de autores; si mencionas una fiesta bíblica, que sea la correcta para la fecha hebrea indicada. TODAS las referencias bíblicas con el formato CÓDIGO capítulo:versículo usando solo: GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV.
+El devocional debe partir de uno de los versículos del día. La pregunta del día debe ser una duda bíblica real que la gente se hace (doctrina, historia, personajes, palabras hebreas o griegas, aparentes contradicciones), distinta del tema del devocional, con una respuesta clara, equilibrada y bien fundamentada.
+Responde SOLO con JSON válido: {"devocional":{"titulo":"","pasaje":"CÓDIGO c:v","texto":"3-4 párrafos en Markdown","reflexion":["3 preguntas para reflexionar"],"oracion":"oración breve en primera persona","aplicacion":"un reto práctico para hoy"},"pregunta":{"categoria":"Doctrina|Historia|Personajes|Palabras originales|Profecía|Vida cristiana|Apologética","pregunta":"","respuesta":"2-4 párrafos en Markdown","refs":["CÓDIGO c:v"],"dato":"un dato curioso breve relacionado"}}`,
+  };
+}
+const MODOS_EXACTOS = new Set(["biblia_traducir"]);
+
+function parsear(texto) {
+  let t = String(texto || "").replace(/```json|```/g, "").trim(); const i = t.indexOf("{"); if (i > 0) t = t.slice(i);
+  try { return JSON.parse(t); } catch (e) {}
+  // respuesta cortada: cerrar llaves/corchetes pendientes
+  let pila = [], enCad = false, esc = false;
+  for (const ch of t) { if (esc) { esc = false; continue; } if (ch === "\\") { esc = true; continue; } if (ch === '"') enCad = !enCad; else if (!enCad) { if (ch === "{" || ch === "[") pila.push(ch); else if (ch === "}" || ch === "]") pila.pop(); } }
+  let r = t + (enCad ? '"' : ""); while (pila.length) r += pila.pop() === "{" ? "}" : "]";
+  try { return JSON.parse(r); } catch (e) { return null; }
+}
+
+exports.handler = async function (event) {
+  const headers = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Content-Type": "application/json" };
+  if (event.httpMethod === "OPTIONS") return { statusCode: 200, headers, body: "" };
+  if (event.httpMethod !== "POST") return { statusCode: 405, headers, body: JSON.stringify({ error: "Método no permitido" }) };
+  const apiKey = process.env.GEMINI_API_KEY, groqKey = process.env.GROQ_API_KEY;
+  if (!apiKey && !groqKey) return { statusCode: 500, headers, body: JSON.stringify({ error: "Falta configurar GEMINI_API_KEY en Netlify (Site configuration → Environment variables)." }) };
+  let p; try { p = JSON.parse(event.body || "{}"); } catch (e) { return { statusCode: 400, headers, body: JSON.stringify({ error: "JSON inválido" }) }; }
+  const { modo, contenido, contexto } = p;
+  const prompt = modo && contenido ? construirPrompts(String(contenido).slice(0, 60000), contexto || "")[modo] : null;
+  if (!prompt) return { statusCode: 400, headers, body: JSON.stringify({ error: "Modo no válido o contenido vacío." }) };
+  const inicio = Date.now(), PRESUPUESTO = 25000, restante = () => PRESUPUESTO - (Date.now() - inicio);
+  const exacto = MODOS_EXACTOS.has(modo), errores = [];
+
+  async function gemini(modelo, limite) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), limite);
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${apiKey}`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: c.signal,
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 8192, temperature: exacto ? 0 : 0.7, responseMimeType: "application/json", thinkingConfig: { thinkingBudget: 0 } } }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) return { ok: false, status: r.status, error: (d.error && d.error.message) || `HTTP ${r.status}` };
+      const texto = ((d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || []).map(x => x.text || "").join("");
+      return texto.trim() ? { ok: true, texto } : { ok: false, status: 200, error: "respuesta vacía" };
+    } catch (e) { return { ok: false, status: e.name === "AbortError" ? 504 : 0, error: e.name === "AbortError" ? "tiempo agotado" : String(e) }; }
+    finally { clearTimeout(t); }
+  }
+  async function groq(limite) {
+    for (const modelo of [process.env.GROQ_MODEL, "llama-3.3-70b-versatile", "openai/gpt-oss-120b"].filter(Boolean)) {
+      if (restante() < 3000) break;
+      const c = new AbortController(), t = setTimeout(() => c.abort(), Math.min(limite, restante() - 300));
+      try {
+        const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", signal: c.signal, headers: { "Content-Type": "application/json", Authorization: `Bearer ${groqKey}` },
+          body: JSON.stringify({ model: modelo, temperature: exacto ? 0 : 0.7, max_tokens: 8000, response_format: { type: "json_object" }, messages: [{ role: "user", content: prompt }] }) });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.choices && d.choices[0]) return { ok: true, texto: d.choices[0].message.content, modelo };
+        errores.push(`Groq ${modelo}: ${(d.error && d.error.message) || r.status}`);
+      } catch (e) { errores.push(`Groq ${modelo}: ${e.name === "AbortError" ? "tiempo agotado" : e}`); }
+      finally { clearTimeout(t); }
+    }
+    return null;
+  }
+
+  let texto = "", proveedor = "";
+  if (apiKey) {
+    const plan = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"], sinCuota = new Set();
+    for (let i = 0; i < plan.length && !texto; i++) {
+      const lim = i === 0 ? Math.max(8000, restante() - (groqKey ? 7000 : 0) - 1000) : restante() - (groqKey ? 7000 : 0) - 300;
+      if (lim < 4000) break;
+      const r = await gemini(plan[i], lim);
+      if (r.ok) { texto = r.texto; proveedor = plan[i]; break; }
+      if (r.status === 429) sinCuota.add(plan[i]);
+      errores.push(`${plan[i]}: ${r.error}`);
+      if (i < plan.length - 1) await new Promise(ok => setTimeout(ok, 400));
+    }
+  }
+  if (!texto && groqKey) { const g = await groq(restante() - 300); if (g) { texto = g.texto; proveedor = "groq/" + g.modelo; } }
+  if (!texto) {
+    const todo = errores.join(" | "), cuota = /quota|exhausted|429|rate/i.test(todo);
+    return { statusCode: cuota ? 429 : 503, headers, body: JSON.stringify({ error: cuota ? "Se agotó la cuota gratuita de la IA por ahora. Intenta más tarde." : "La IA no respondió a tiempo. Intenta de nuevo en un momento.", detalle: errores }) };
+  }
+  const resultado = parsear(texto);
+  if (!resultado) return { statusCode: 502, headers, body: JSON.stringify({ error: "La respuesta de la IA llegó incompleta. Intenta de nuevo." }) };
+  return { statusCode: 200, headers, body: JSON.stringify({ resultado, proveedor }) };
+};

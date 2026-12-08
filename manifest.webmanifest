@@ -1,0 +1,17 @@
+{
+  "name": "Lechem · Estudio bíblico",
+  "short_name": "Lechem",
+  "start_url": "./#inicio",
+  "display": "standalone",
+  "background_color": "#151937",
+  "theme_color": "#151937",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icono.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
