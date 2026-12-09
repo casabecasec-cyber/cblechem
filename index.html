@@ -877,6 +877,7 @@ body.lechem a{color:inherit}
 .bbPinIc{font-style:normal;font-size:.75em;margin-right:2px}
 @media(max-width:700px){#bbSelBar.bbSelBar{bottom:8px;padding:8px}.bbSelGrp>span{display:none}}
 .lcFechasTop{margin:12px 0 0}
+.lcBtnSalir{margin-left:6px;border:1px solid var(--border,#ddd);background:transparent;color:inherit;border-radius:999px;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}.lcBtnSalir:hover{background:#dc2626;color:#fff;border-color:#dc2626}#lcUsuario{display:inline-flex;align-items:center}@media(max-width:700px){.lcBtnSalir{display:none}}
 /* ===== Panel lateral de la Biblia: contraer / expandir / redimensionar ===== */
 .bbCuerpo{grid-template-columns:minmax(0,1fr) var(--bbladow,400px);transition:grid-template-columns .35s cubic-bezier(.2,.8,.2,1)}
 .bbCuerpo.ladoMin{grid-template-columns:minmax(0,1fr) 62px}
@@ -1100,6 +1101,8 @@ const LECHEM_FIREBASE = {
   messagingSenderId: "",
   appId: ""
 };
+/* Si el index.html aún no tiene la configuración, se puede pegar desde la app (se guarda en este navegador). */
+try{ if(/^PEGA/.test(LECHEM_FIREBASE.apiKey)){ const g = JSON.parse(localStorage.getItem('lechem_fb_cfg') || 'null'); if(g && g.apiKey) Object.assign(LECHEM_FIREBASE, g); } }catch(e){}
 /* Lechem pide iniciar sesión obligatoriamente al abrir la app (cuando Firebase está configurado). */
 const LC_LOGIN_OBLIGATORIO = true;
 const LC_FB_OK = !!(window.firebase && LECHEM_FIREBASE.apiKey && !/^PEGA/.test(LECHEM_FIREBASE.apiKey) && !/TU-PROYECTO/.test(LECHEM_FIREBASE.databaseURL));
@@ -1851,7 +1854,7 @@ async function baTiempo(){ baCargando('Cargando la línea de tiempo…'); let D;
 </script>
 <script>
 /* ================= LECHEM: portada, navegación, fechas, diario y noticias ================= */
-const LC = { area: 'inicio', biblia: false, vers: null, diario: null, dDia: null, noticias: null, nFuente: '', reloj: null, verDia: 0, tema: localStorage.getItem('lechem_tema') || 'claro' };
+const LC = { area: 'inicio', biblia: false, vers: null, diario: null, dDia: null, noticias: null, nFuente: '', reloj: null, verDia: 0, tema: localStorage.getItem('lechem_tema_modo') || 'auto' };
 const LC_AREAS = { inicio: ['🏠', 'Inicio'], biblia: ['📖', 'Biblia'], apocrifos: ['📜', 'Apócrifos'], historico: ['🏛️', 'Archivo histórico'], arqueologia: ['⛏️', 'Arqueología'], mapas: ['🗺️', 'Mapas'], tiempo: ['⏳', 'Línea de tiempo'], biblioteca: ['📚', 'Biblioteca'], taller: ['🛠️', 'Taller'], sermones: ['🎤', 'Sermones'] };
 const LC_TZ_EC = 'America/Guayaquil', LC_TZ_IL = 'Asia/Jerusalem';
 const LC_FIESTAS = [['Tishri', 1, 2, 'Rosh Hashaná — Fiesta de las Trompetas', 'LEV 23:23-25'], ['Tishri', 10, 1, 'Yom Kipur — Día de la Expiación', 'LEV 23:26-32'], ['Tishri', 15, 7, 'Sucot — Fiesta de los Tabernáculos', 'LEV 23:33-43'], ['Tishri', 22, 1, 'Sheminí Atséret — el octavo día', 'LEV 23:36'], ['Kislev', 25, 8, 'Janucá — Fiesta de la Dedicación', 'JHN 10:22-23'], ['Adar*', 14, 1, 'Purim', 'EST 9:20-28'], ['Nisan', 14, 1, 'Pésaj — la Pascua', 'EXO 12:1-14'], ['Nisan', 15, 7, 'Fiesta de los Panes sin levadura', 'LEV 23:6-8'], ['Sivan', 6, 1, 'Shavuot — Pentecostés', 'ACT 2:1-4'], ['Av', 9, 1, 'Tishá beAv — duelo por la destrucción del Templo', 'LAM 1:1']];
@@ -1873,7 +1876,15 @@ function lcFiestas(hoy){ const ev = [], base = new Date(hoy); let leap = false;
   const hoyF = res.filter(r => r.i <= 0 && r.i + r.dur > 0).map(r => Object.assign({ diaN: 1 - r.i }, r)), prox = res.filter(r => r.i > 0).sort((a, b) => a.i - b.i)[0]; return { hoy: hoyF, prox }; }
 
 /* --- tema y navegación --- */
-function lcTema(t){ LC.tema = t || (LC.tema === 'claro' ? 'oscuro' : 'claro'); localStorage.setItem('lechem_tema', LC.tema); document.documentElement.dataset.tema = LC.tema; const b = document.getElementById('lcTemaBtn'); if(b) b.textContent = LC.tema === 'claro' ? '🌙' : '☀️'; }
+/* Tema: 'auto' (claro de 6:00 a 18:00 hora de Ecuador, oscuro el resto), 'claro' u 'oscuro'. */
+function lcHoraEC(){ const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Guayaquil', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date()); const g = k => +(p.find(x => x.type === k) || {}).value || 0; return (g('hour') % 24) + g('minute') / 60; }
+function lcTemaEfectivo(){ if(LC.tema !== 'auto') return LC.tema; const h = lcHoraEC(); return h >= 6 && h < 18 ? 'claro' : 'oscuro'; }
+function lcTemaAplicar(){ const t = lcTemaEfectivo(); document.documentElement.dataset.tema = t; const b = document.getElementById('lcTemaBtn');
+  if(b){ b.textContent = LC.tema === 'auto' ? '🌗' : LC.tema === 'claro' ? '☀️' : '🌙'; b.title = LC.tema === 'auto' ? `Tema automático (ahora ${t}: claro de 6:00 a 18:00, hora de Ecuador). Toca para fijar claro.` : LC.tema === 'claro' ? 'Tema claro fijo. Toca para fijar oscuro.' : 'Tema oscuro fijo. Toca para volver a automático.'; }
+  if(typeof BB !== 'undefined' && LC.tema === 'auto' && BB.tema !== 'sepia' && BB.tema !== t){ BB.tema = t; const a = document.getElementById('bbApp'); if(a) a.className = 'bbApp bbT-' + t; const s = document.querySelector('select[title="Tema de lectura"]'); if(s) s.value = t; try{ bbCfgGuardar(); }catch(e){} } }
+function lcTema(t){ const ciclo = { auto: 'claro', claro: 'oscuro', oscuro: 'auto' }; if(t === 'claro' || t === 'oscuro' || t === 'auto') LC.tema = t; else LC.tema = ciclo[LC.tema] || 'auto'; localStorage.setItem('lechem_tema_modo', LC.tema); lcTemaAplicar();
+}
+setInterval(() => { if(LC.tema === 'auto') lcTemaAplicar(); }, 60000);
 function lcNav(){ const el = document.getElementById('lcNav'); if(!el) return; const est = ['apocrifos', 'historico', 'arqueologia', 'mapas', 'tiempo'];
   el.innerHTML = `<a class="${LC.area === 'inicio' ? 'on' : ''}" href="#inicio">Inicio</a><a class="${LC.area === 'biblia' ? 'on' : ''}" href="#biblia">Biblia</a><a class="${LC.area === 'taller' ? 'on' : ''}" href="#taller">Taller</a><a class="${LC.area === 'sermones' ? 'on' : ''}" href="#sermones">Sermones</a>
     ${est.map(k => `<a class="${LC.area === k ? 'on' : ''}" href="#${k}" title="${LC_AREAS[k][1]}">${{ historico: 'Histórico', tiempo: 'Cronología' }[k] || LC_AREAS[k][1]}</a>`).join('')}
@@ -2031,23 +2042,38 @@ function lcPintarNoticias(){ const el = document.getElementById('lcNot'), N = LC
 
 /* --- sesión --- */
 function lcUsuarioUI(){ const el = document.getElementById('lcUsuario'); if(!el) return; const u = currentUser;
-  if(!LC_FB_OK){ el.innerHTML = `<span class="lcModoLocal" title="Configura Firebase en index.html para guardar en la nube">💾 Modo local</span>`; return; }
+  if(!LC_FB_OK){ el.innerHTML = `<button class="lcBtnEntrar" onclick="lcConfigFB()">Iniciar sesión</button>`; return; }
   if(!u || u.isAnonymous) el.innerHTML = `<button class="lcBtnEntrar" onclick="lcLogin()">Iniciar sesión</button>`;
-  else el.innerHTML = `<div class="lcDrop lcUser"><button onclick="this.parentNode.classList.toggle('abierto')"><span class="lcAv">${lcE((u.displayName || u.email || '?')[0].toUpperCase())}</span></button><div class="lcDropM der"><div class="lcUInfo"><b>${lcE(u.displayName || '')}</b><small>${lcE(u.email || '')}</small></div><a href="#sermones">🎤 Mis sermones</a><a href="#taller">🛠️ Mi taller</a><a onclick="lcLuego('biblia', () => { BB.panel='notas'; bbLado(); })">📝 Mis notas</a><a href="#biblioteca">📚 Mi biblioteca</a><a onclick="lcSalir()">🚪 Cerrar sesión</a></div></div>`; }
+  else el.innerHTML = `<div class="lcDrop lcUser"><button onclick="this.parentNode.classList.toggle('abierto')"><span class="lcAv">${lcE((u.displayName || u.email || '?')[0].toUpperCase())}</span></button><div class="lcDropM der"><div class="lcUInfo"><b>${lcE(u.displayName || '')}</b><small>${lcE(u.email || '')}</small></div><a href="#sermones">🎤 Mis sermones</a><a href="#taller">🛠️ Mi taller</a><a onclick="lcLuego('biblia', () => { BB.panel='notas'; bbLado(); })">📝 Mis notas</a><a href="#biblioteca">📚 Mi biblioteca</a><a onclick="lcSalir()">🚪 Cerrar sesión</a></div></div><button class="lcBtnSalir" onclick="lcSalir()" title="Cerrar sesión">🚪 Salir</button>`; }
 function lcLogin(modo){ modo = modo || 'entrar'; const lcForzado = LC_LOGIN_OBLIGATORIO && LC_FB_OK && (!currentUser || currentUser.isAnonymous); let m = document.getElementById('lcLoginM'); if(!m){ m = document.createElement('div'); m.id = 'lcLoginM'; m.className = 'lcModal'; document.body.appendChild(m); } if(lcForzado){ m.style.background = 'rgba(15,12,30,.96)'; m.dataset.forzado = '1'; } else { m.style.background = ''; delete m.dataset.forzado; }
   m.innerHTML = `<div class="lcModalC">${lcForzado ? '' : `<button class="lcX" onclick="this.closest('.lcModal').remove()">✕</button>`}<div class="lcHeb pq" lang="he">לֶחֶם</div><h3>${modo === 'registro' ? 'Crea tu cuenta' : modo === 'olvido' ? 'Recuperar contraseña' : 'Bienvenido a Lechem'}</h3><p class="lcNotaF">Con tu cuenta, tus notas, sermones, subrayados y libros se guardan en la nube y los ves en cualquier equipo.</p>
     <form onsubmit="event.preventDefault(); lcAuth('${modo}', this)">${modo === 'registro' ? '<input name="n" placeholder="Tu nombre" required>' : ''}<input name="e" type="email" placeholder="Correo electrónico" required autocomplete="email">${modo !== 'olvido' ? `<input name="p" type="password" placeholder="Contraseña${modo === 'registro' ? ' (mínimo 6 caracteres)' : ''}" required minlength="6" autocomplete="${modo === 'registro' ? 'new-password' : 'current-password'}">` : ''}<button class="lcBtnP">${modo === 'registro' ? 'Crear cuenta' : modo === 'olvido' ? 'Enviar enlace' : 'Entrar'}</button><div class="lcAuthErr" id="lcAuthErr"></div></form>
     ${modo !== 'olvido' ? `<button class="lcBtnG" onclick="lcAuth('google')"><span>G</span> Continuar con Google</button>` : ''}
     <div class="lcAuthL">${modo === 'entrar' ? `<a onclick="lcLogin('registro')">Crear una cuenta</a><a onclick="lcLogin('olvido')">Olvidé mi contraseña</a>` : `<a onclick="lcLogin('entrar')">Ya tengo cuenta</a>`}</div></div>`;
   setTimeout(() => { const i = m.querySelector('input'); if(i) i.focus(); }, 50); }
-async function lcAuth(modo, f){ const err = document.getElementById('lcAuthErr'), auth = firebase.auth(), msj = e => ({ 'auth/invalid-credential': 'Correo o contraseña incorrectos.', 'auth/wrong-password': 'Contraseña incorrecta.', 'auth/user-not-found': 'No existe una cuenta con ese correo.', 'auth/email-already-in-use': 'Ya existe una cuenta con ese correo.', 'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres.', 'auth/operation-not-allowed': 'Este método de acceso no está habilitado en Firebase (Authentication → Sign-in method).', 'auth/popup-closed-by-user': 'Se cerró la ventana de Google.', 'auth/too-many-requests': 'Demasiados intentos. Espera un momento.' }[e.code] || e.message);
+async function lcAuth(modo, f){ const err = document.getElementById('lcAuthErr'), auth = firebase.auth(), msj = e => ({ 'auth/invalid-credential': 'Correo o contraseña incorrectos.', 'auth/wrong-password': 'Contraseña incorrecta.', 'auth/user-not-found': 'No existe una cuenta con ese correo.', 'auth/email-already-in-use': 'Ya existe una cuenta con ese correo.', 'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres.', 'auth/unauthorized-domain': 'Este dominio no está autorizado en Firebase. Agrégalo en Authentication → Configuración → Dominios autorizados.', 'auth/network-request-failed': 'Sin conexión con Firebase. Revisa tu internet.', 'auth/operation-not-allowed': 'Este método de acceso no está habilitado en Firebase (Authentication → Sign-in method).', 'auth/popup-closed-by-user': 'Se cerró la ventana de Google.', 'auth/too-many-requests': 'Demasiados intentos. Espera un momento.' }[e.code] || e.message);
   try{ if(modo === 'google'){ await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
     else if(modo === 'olvido'){ await auth.sendPasswordResetEmail(f.e.value.trim()); if(err) err.innerHTML = '<span class="ok">Te enviamos un enlace para cambiar la contraseña.</span>'; return; }
     else if(modo === 'registro'){ const c = await auth.createUserWithEmailAndPassword(f.e.value.trim(), f.p.value); await c.user.updateProfile({ displayName: f.n.value.trim() }); currentUser = auth.currentUser; }
     else await auth.signInWithEmailAndPassword(f.e.value.trim(), f.p.value);
     const m = document.getElementById('lcLoginM'); if(m) m.remove(); toast('¡Bienvenido a Lechem!', 'success'); }
   catch(e){ if(err) err.textContent = msj(e); else toast(msj(e), 'error', 5000); } }
-async function lcSalir(){ try{ await firebase.auth().signOut(); toast('Sesión cerrada.', 'info'); }catch(e){} }
+async function lcSalir(){ if(!confirm('¿Cerrar sesión en Lechem?')) return; try{ await firebase.auth().signOut(); toast('Sesión cerrada.', 'info'); }catch(e){} }
+function lcConfigFB(){ let m = document.getElementById('lcLoginM'); if(!m){ m = document.createElement('div'); m.id = 'lcLoginM'; m.className = 'lcModal'; document.body.appendChild(m); }
+  m.innerHTML = `<div class="lcModalC" style="max-width:520px;text-align:left"><button class="lcX" onclick="this.closest('.lcModal').remove()">✕</button><h3>Conectar Lechem con tu Firebase</h3>
+  <p class="lcNotaF">Para iniciar sesión, Lechem necesita la configuración web de tu proyecto de Firebase. Todavía no está puesta, por eso no puedes entrar.</p>
+  <ol class="lcNotaF" style="text-align:left;padding-left:18px;line-height:1.6"><li>Abre <b>console.firebase.google.com</b> y entra a tu proyecto.</li><li>Toca el engranaje ⚙️ → <b>Configuración del proyecto</b> → pestaña <b>General</b>.</li><li>Baja a <b>Tus apps</b>. Si no hay una app web, toca <b>&lt;/&gt;</b> para crearla (ponle «Lechem»).</li><li>Copia el bloque <b>const firebaseConfig = { … }</b> y pégalo aquí.</li></ol>
+  <textarea id="lcCfgTx" rows="8" style="width:100%;font:12px monospace;border-radius:10px;padding:8px" placeholder='const firebaseConfig = {
+  apiKey: "...",
+  authDomain: "...",
+  databaseURL: "...",
+  ...
+};'></textarea><div id="lcAuthErr" class="lcAuthErr"></div>
+  <button class="lcBtnP" onclick="lcGuardarCfg()">Guardar y conectar</button><p class="lcNotaF">Se guarda en este navegador. Esta configuración no es secreta (no es tu clave de administrador).</p></div>`; }
+function lcGuardarCfg(){ const t = document.getElementById('lcCfgTx').value, o = {}; ['apiKey', 'authDomain', 'databaseURL', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'].forEach(k => { const r = new RegExp(k + '\\s*:\\s*["\'`]([^"\'`]+)').exec(t); if(r) o[k] = r[1].trim(); });
+  const e = document.getElementById('lcAuthErr'); if(!o.apiKey || !o.projectId){ e.textContent = 'No encontré apiKey y projectId en lo que pegaste. Copia el bloque completo.'; return; }
+  if(!o.databaseURL){ e.textContent = 'Falta databaseURL. En Firebase → Realtime Database copia la dirección (https://….firebaseio.com o …firebasedatabase.app) y agrégala como databaseURL: "…".'; return; }
+  localStorage.setItem('lechem_fb_cfg', JSON.stringify(o)); location.reload(); }
 function lcAlCambiarUsuario(u){ currentUser = u; window.__user = u; lcUsuarioUI(); if(typeof BB_NUBE !== 'undefined'){ BB_NUBE.cargado = false; if(LC.biblia && u) try{ bbSincronizar(); }catch(e){} } if(typeof BL !== 'undefined') BL.cargado = false; TL.cargadoNube = false; if(u && !u.isAnonymous && (LC.area === 'taller' || LC.area === 'sermones')) setTimeout(() => lcIr(LC.area), 50);
   if(LC_LOGIN_OBLIGATORIO && LC_FB_OK && (!u || u.isAnonymous)){ lcLogin(); } else if(u && !u.isAnonymous){ const lm = document.getElementById('lcLoginM'); if(lm && lm.dataset.forzado) lm.remove(); }
   /* Inicio anónimo desactivado: este Firebase comparte reglas con otras apps. */ if(LC.area === 'inicio' && document.querySelector('.lcSaludo')) lcPortadaSaludo(); }
@@ -2448,7 +2474,7 @@ function bbTexto(btn){ let p = document.getElementById('bbTxPop'); if(p){ p.remo
   pint(); const app = document.getElementById('bbApp'); app.style.position = app.style.position || 'relative'; app.appendChild(p); const r = btn.getBoundingClientRect(), ra = app.getBoundingClientRect(); p.style.top = (r.bottom - ra.top + 6) + 'px'; p.style.left = Math.max(8, Math.min(ra.width - 330, r.right - ra.left - 320)) + 'px';
   setTimeout(() => document.addEventListener('pointerdown', function f(ev){ if(!p.isConnected){ document.removeEventListener('pointerdown', f); return; } if(!p.contains(ev.target) && ev.target !== btn){ p.remove(); document.removeEventListener('pointerdown', f); } }), 0); }
 const _bbBarraOrig = bbBarra;
-bbBarra = function(){ _bbBarraOrig.apply(this, arguments); bbtAplicar(); const el = document.getElementById('bbBar'); if(!el || el.querySelector('.bbTxBtn')) return; const a = [...el.querySelectorAll('button')].find(b => b.textContent.trim() === 'A+'); if(a) a.insertAdjacentHTML('afterend', '<button class="bbNav bbTxBtn" title="Ajustes del texto: justificar, tipo y tamaño de letra" onclick="bbTexto(this)"><b>Aa</b> Texto</button>'); };
+bbBarra = function(){ _bbBarraOrig.apply(this, arguments); bbtAplicar(); try{ lcTemaAplicar(); }catch(e){} const el = document.getElementById('bbBar'); if(!el || el.querySelector('.bbTxBtn')) return; const a = [...el.querySelectorAll('button')].find(b => b.textContent.trim() === 'A+'); if(a) a.insertAdjacentHTML('afterend', '<button class="bbNav bbTxBtn" title="Ajustes del texto: justificar, tipo y tamaño de letra" onclick="bbTexto(this)"><b>Aa</b> Texto</button>'); };
 
 </script>
 </body>
