@@ -122,6 +122,41 @@ Sermón:
 ${contenido}
 """
 Responde SOLO con JSON válido: {"slides":[{"tipo":"portada","titulo":"","subtitulo":"","cuerpo":"","puntos":[],"ref":"","icono":"","nota_orador":"","n":0}]}`,
+    libro_resumen: `Eres un lector experto y profesor que hace resúmenes de libros de forma clara, fiel y útil para estudiar (estilo de un buen resumen académico en español). ${contexto || ""}
+Resume el texto siguiente. Sé fiel al autor: no agregues ideas que no estén en el texto ni opiniones propias. Si el texto viene de un escaneo (OCR) con errores, interprétalo con sentido común. Organiza el resumen con subtítulos cortos (## ...) cuando haya varios temas, y usa viñetas cuando ayude. Extensión: proporcional al texto (una página: 80-150 palabras; un capítulo o más: 250-600 palabras).
+Texto:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"titulo":"título breve que capte la idea central","resumen":"texto en Markdown","ideas":["5 a 8 ideas clave, una frase cada una"],"citas":["1 a 3 frases textuales memorables del texto (copiadas tal cual), o vacío"],"palabras_clave":["4 a 8 conceptos"]}`,
+    libro_unir: `Eres un profesor experto en síntesis de libros. ${contexto || ""}
+Te doy resúmenes parciales y consecutivos de una obra. Únelos en UN solo resumen coherente, ordenado y sin repeticiones, que siga el hilo del autor de principio a fin. Usa subtítulos (## ...) para las grandes secciones o capítulos y viñetas cuando ayude. Extensión: 400 a 900 palabras. No inventes nada que no esté en los resúmenes.
+Resúmenes parciales:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"titulo":"","resumen":"texto en Markdown","ideas":["6 a 10 ideas clave"],"citas":["hasta 4 frases memorables que aparezcan en los resúmenes"],"palabras_clave":["5 a 10 conceptos"]}`,
+    libro_mapa: `Eres un experto en organizadores gráficos para estudiar. ${contexto || ""}
+Haz un CUADRO CONCEPTUAL (mapa jerárquico) del texto: un concepto central, de 3 a 7 ramas principales y, en cada rama, de 2 a 5 subideas. Textos muy breves en los nodos (2 a 7 palabras en "titulo") y, si hace falta, una explicación corta en "detalle" (máx. 20 palabras). Fiel al texto, sin inventar.
+Texto:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"titulo":"concepto central","ramas":[{"titulo":"","hijos":[{"titulo":"","detalle":""}]}]}`,
+    libro_preguntas: `Eres un profesor que prepara guías de estudio y de discusión en grupo. ${contexto || ""}
+A partir del texto, escribe de 6 a 10 preguntas: primero de comprensión, luego de análisis y al final de aplicación personal. Cada una con una respuesta breve basada en el texto (las de aplicación pueden tener una sugerencia).
+Texto:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"titulo":"Guía de estudio","preguntas":[{"pregunta":"","respuesta_breve":""}]}`,
+    libro_explicar: `Eres un profesor paciente y claro. ${contexto || ""}
+Explica con palabras sencillas el fragmento: qué quiere decir el autor, el contexto necesario para entenderlo, términos difíciles y por qué es importante. Si contiene referencias bíblicas, menciónalas con el formato CÓDIGO capítulo:versículo (ej. JHN 3:16). No inventes datos.
+Fragmento:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"titulo":"","resumen":"explicación en Markdown (120-300 palabras)","ideas":["2 a 4 ideas clave"]}`,
   };
 }
 const MODOS_EXACTOS = new Set(["biblia_traducir"]);
