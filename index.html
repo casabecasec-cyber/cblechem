@@ -877,6 +877,24 @@ body.lechem a{color:inherit}
 .bbPinIc{font-style:normal;font-size:.75em;margin-right:2px}
 @media(max-width:700px){#bbSelBar.bbSelBar{bottom:8px;padding:8px}.bbSelGrp>span{display:none}}
 .lcFechasTop{margin:12px 0 0}
+.lbPlegar{flex:0 0 38px!important;font-size:16px!important;opacity:.55!important}.lbPlegar:hover{opacity:1!important;background:rgba(127,127,127,.12)!important}
+.lbRiel{visibility:hidden;overflow:hidden;min-width:0}
+.lbOv.izqMini .lbRiel{visibility:visible;display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 0;background:#fff;border-right:1px solid #e5e7eb;min-width:0;overflow:hidden}
+.lbM-noche .lbRiel{background:#111827!important;border-color:#1f2937!important}
+.lbRiel button{width:36px;height:36px;border:0;border-radius:10px;background:transparent;cursor:pointer;font-size:17px;position:relative;color:inherit}.lbRiel button:hover{background:rgba(245,158,11,.18)}
+.lbRiel small{position:absolute;right:0;top:0;background:#f59e0b;color:#111;border-radius:8px;font-size:9px;padding:0 4px;font-weight:700}
+.lbOv.izqMini .lbFlecha.izq{left:58px}
+.lbHoja::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:4;background:#ff9a3c;mix-blend-mode:multiply;opacity:var(--lbCal,0);transition:opacity .4s}
+.lbOv .lbHoja canvas{opacity:var(--lbBri,1)}.lbOv .lbHoja{background:#000}.lbOv.lbM-claro .lbHoja,.lbOv.lbM-sepia .lbHoja{background:#1a1a1a}
+.lbOv.lbCalida .lbCont{background:rgba(255,154,60,calc(var(--lbCal,0)*.25))}
+.lbOjoP{position:fixed;z-index:9650;width:290px;background:#fff;color:#1f2937;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.25);padding:14px;font:13px Inter,sans-serif;animation:bbPanIn .18s ease-out}
+.lbOjoP h4{margin:0 0 8px;font-size:14px}.lbOjoP label{display:block;margin:10px 0 5px;font-weight:600;font-size:12px}.lbOjoP label small{font-weight:400;opacity:.6}.lbOjoP input[type=range]{width:100%;accent-color:#f59e0b}.lbOjoP .bbSeg{margin-top:4px}
+.lbOjoP .bbSeg button{flex:1;border:1px solid #e5e7eb;background:transparent;border-radius:8px;padding:6px 4px;cursor:pointer;font-size:12px}.lbOjoP .bbSeg button.on{background:#f59e0b;border-color:#f59e0b;color:#111;font-weight:700}
+.lbChk{display:flex!important;gap:6px;align-items:center;font-weight:500!important}
+.lbOv.lbEnfoque .lbBar{position:absolute;left:0;right:0;top:0;transform:translateY(-100%);transition:transform .25s}.lbOv.lbEnfoque.verBarra .lbBar{transform:none}.lbOv.lbEnfoque .lbRiel{visibility:hidden}.lbOv.lbEnfoque .lbCuerpo{grid-template-columns:0 0 minmax(0,1fr) 0!important}.lbOv.lbEnfoque .lbSlider{opacity:.15}
+.lbPausa{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(6,30,20,.78);backdrop-filter:blur(6px);color:#ecfdf5;text-align:center;animation:bbPanIn .4s ease-out}.lbPausa h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;margin:6px 0}.lbPausaI{font-size:54px}.lbPausaN{font-size:64px;font-weight:800;margin:10px 0 18px;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.lbOv.izqMini .lbCuerpo,.lbOv.izqMini.derOn .lbCuerpo{grid-template-columns:0 0 minmax(0,1fr) 0}.lbOv.izqMini .lbRiel{visibility:hidden}}
+
 /* ===== Lector de libros ===== */
 .lbOv{position:fixed;inset:0;z-index:8500;display:flex;flex-direction:column;background:#e9e6df;color:#1f2937;font-family:Inter,system-ui,sans-serif}
 .lbOv.lbM-sepia{background:#e8dcc4}.lbOv.lbM-noche{background:#0b0f17;color:#e5e7eb}
@@ -887,8 +905,8 @@ body.lechem a{color:inherit}
 .lbNav,.lbGrupo{display:flex;align-items:center;gap:4px}.lbNav input{width:58px;text-align:center;border-radius:8px;border:0;padding:6px;font:600 13px Inter,sans-serif}.lbNav span{color:#9ca3af;font-size:13px;min-width:44px}
 .lbIAB{background:linear-gradient(135deg,#7c3aed,#db2777);border:0}.lbIAB:hover{filter:brightness(1.1);background:linear-gradient(135deg,#7c3aed,#db2777)}
 .lbProg{height:3px;background:rgba(127,127,127,.2)}.lbProg i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#ef4444);transition:width .4s}
-.lbCuerpo{flex:1;display:grid;grid-template-columns:0 minmax(0,1fr) 0;min-height:0;transition:grid-template-columns .3s}
-.lbOv.izqOn .lbCuerpo{grid-template-columns:290px minmax(0,1fr) 0}.lbOv.derOn .lbCuerpo{grid-template-columns:0 minmax(0,1fr) 400px}.lbOv.izqOn.derOn .lbCuerpo{grid-template-columns:270px minmax(0,1fr) 390px}
+.lbCuerpo{flex:1;display:grid;grid-template-columns:0 0 minmax(0,1fr) 0;min-height:0;transition:grid-template-columns .3s}
+.lbOv.izqOn .lbCuerpo{grid-template-columns:0 290px minmax(0,1fr) 0}.lbOv.derOn .lbCuerpo{grid-template-columns:0 0 minmax(0,1fr) 400px}.lbOv.izqOn.derOn .lbCuerpo{grid-template-columns:0 270px minmax(0,1fr) 390px}.lbOv.izqMini .lbCuerpo{grid-template-columns:48px 0 minmax(0,1fr) 0}.lbOv.izqMini.derOn .lbCuerpo{grid-template-columns:48px 0 minmax(0,1fr) 390px}
 .lbIzq,.lbDer{overflow:auto;background:#fff;color:#1f2937;min-width:0}.lbIzq{border-right:1px solid #e5e7eb}.lbDer{border-left:1px solid #e5e7eb}
 .lbM-noche .lbIzq,.lbM-noche .lbDer{background:#111827;color:#e5e7eb;border-color:#1f2937}
 .lbCont{position:relative;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:20px 35px 70px}
@@ -906,7 +924,7 @@ body.lechem a{color:inherit}
 .lbNotaI{position:absolute;left:-22px;top:-4px;font-size:15px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
 .lbTexto{position:absolute;inset:0;overflow:hidden;line-height:1;z-index:2;text-size-adjust:none;forced-color-adjust:none;transform-origin:0 0}
 .lbTexto span,.lbTexto br{color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0% 0%}
-.lbTexto ::selection{background:rgba(37,99,235,.28)}.lbTexto .endOfContent{display:block;position:absolute;inset:100% 0 0;z-index:-1;cursor:default;user-select:none}
+.lbTexto span.markedContent{top:0;height:0}.lbTexto br::selection{background:transparent}.lbTexto ::selection{background:rgba(37,99,235,.25)}.lbTexto .endOfContent.active{top:0}.lbTexto .endOfContent{display:block;position:absolute;inset:100% 0 0;z-index:-1;cursor:default;user-select:none}
 .modoArea .lbTexto{pointer-events:none}
 .lbFlecha{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:80px;border:0;border-radius:12px;background:rgba(17,24,39,.08);color:#374151;font-size:30px;cursor:pointer;opacity:0;transition:.2s;position:sticky}
 .lbCont .lbFlecha{position:fixed;top:55%}.lbFlecha.izq{margin-left:0}.lbCont:hover .lbFlecha{opacity:.7}.lbFlecha:hover{opacity:1!important;background:rgba(17,24,39,.18)}
@@ -952,7 +970,7 @@ body.lechem a{color:inherit}
 .lbSeguir{display:flex;align-items:center;gap:14px;padding:12px 16px;margin:0 0 16px;border-radius:16px;background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(239,68,68,.1));border:1px solid rgba(245,158,11,.35);cursor:pointer;transition:.2s}.lbSeguir:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .lbSeguir img{width:46px;height:64px;object-fit:cover;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.25)}.lbSeguirI{font-size:36px}.lbSeguir>div{flex:1;display:flex;flex-direction:column;gap:1px}.lbSeguir small{font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.7}.lbSeguir span{font-size:12.5px;opacity:.8}
 .lbSeguirP{height:5px;border-radius:9px;background:rgba(127,127,127,.2);margin-top:5px;max-width:300px;overflow:hidden}.lbSeguirP i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#ef4444)}
-@media(max-width:900px){.lbOv.izqOn .lbCuerpo,.lbOv.derOn .lbCuerpo,.lbOv.izqOn.derOn .lbCuerpo{grid-template-columns:0 minmax(0,1fr) 0}.lbIzq,.lbDer{position:fixed;top:56px;bottom:0;width:min(360px,88vw);z-index:5;box-shadow:0 0 30px rgba(0,0,0,.3);transition:transform .3s}.lbIzq{left:0;transform:translateX(-105%)}.lbDer{right:0;transform:translateX(105%)}.izqOn .lbIzq,.derOn .lbDer{transform:none}.lbTit{display:none}.lbFlecha{display:none}}
+@media(max-width:900px){.lbOv.izqOn .lbCuerpo,.lbOv.derOn .lbCuerpo,.lbOv.izqOn.derOn .lbCuerpo{grid-template-columns:0 0 minmax(0,1fr) 0}.lbIzq,.lbDer{position:fixed;top:56px;bottom:0;width:min(360px,88vw);z-index:5;box-shadow:0 0 30px rgba(0,0,0,.3);transition:transform .3s}.lbIzq{left:0;transform:translateX(-105%)}.lbDer{right:0;transform:translateX(105%)}.izqOn .lbIzq,.derOn .lbDer{transform:none}.lbTit{display:none}.lbFlecha{display:none}}
 
 .lcBtnSalir{margin-left:6px;border:1px solid var(--border,#ddd);background:transparent;color:inherit;border-radius:999px;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}.lcBtnSalir:hover{background:#dc2626;color:#fff;border-color:#dc2626}#lcUsuario{display:inline-flex;align-items:center}@media(max-width:700px){.lcBtnSalir{display:none}}
 /* ===== Panel lateral de la Biblia: contraer / expandir / redimensionar ===== */
@@ -2588,10 +2606,10 @@ blAbrir = async function(id){ const l = BL.libros.find(x => x.id === id); if(!l)
     <div class="lbGrupo lbHerrs"><button class="lbB" data-h="area" onclick="lbHerr('area')" title="Resaltar un área (sirve también en libros escaneados)">▭ Área</button><button class="lbB" onclick="lbModo()" id="lbModoB" title="Modo de lectura"></button><button class="lbB" onclick="lbPantalla()" title="Pantalla completa (F)">⛶</button></div>
     <button class="lbB lbIAB" onclick="lbLado('der')" title="Asistente de lectura con IA">✨ IA</button></header>
     <div class="lbProg"><i id="lbProgI"></i></div>
-    <div class="lbCuerpo"><aside class="lbIzq" id="lbIzq"></aside><main class="lbCont" id="lbCont"><div class="lbMsg" id="lbMsg">Abriendo el libro…</div><div class="lbHoja" id="lbHoja"><canvas id="lbCv"></canvas><div class="lbMarcas" id="lbMarcas"></div><div class="lbTexto" id="lbTexto"></div><div class="lbArea" id="lbArea"></div></div><button class="lbFlecha izq" onclick="lbIr(LB.pag-1)">‹</button><button class="lbFlecha der" onclick="lbIr(LB.pag+1)">›</button></main><aside class="lbDer" id="lbDer"></aside></div>
+    <div class="lbCuerpo"><div class="lbRiel" id="lbRiel"></div><aside class="lbIzq" id="lbIzq"></aside><main class="lbCont" id="lbCont"><div class="lbMsg" id="lbMsg">Abriendo el libro…</div><div class="lbHoja" id="lbHoja"><canvas id="lbCv"></canvas><div class="lbMarcas" id="lbMarcas"></div><div class="lbTexto" id="lbTexto"></div><div class="lbArea" id="lbArea"></div></div><button class="lbFlecha izq" onclick="lbIr(LB.pag-1)">‹</button><button class="lbFlecha der" onclick="lbIr(LB.pag+1)">›</button></main><aside class="lbDer" id="lbDer"></aside></div>
     <input type="range" class="lbSlider" id="lbSlider" min="1" max="${l.paginas || 1}" value="1" oninput="document.getElementById('lbPagIn').value=this.value" onchange="lbIr(+this.value)">`;
   document.addEventListener('keydown', lbTeclas); window.addEventListener('resize', lbResize); lbPintarModo(); lbPintarAjuste(); lbLadoAplicar();
-  const cont = document.getElementById('lbCont'); cont.addEventListener('mouseup', lbAlSoltar); cont.addEventListener('touchend', () => setTimeout(lbAlSoltar, 50)); cont.addEventListener('wheel', e => { if(e.ctrlKey){ e.preventDefault(); lbZoom(e.deltaY < 0 ? 1 : -1); } }, { passive: false });
+  const cont = document.getElementById('lbCont'); cont.addEventListener('mouseup', lbAlSoltar); cont.addEventListener('mousedown', e => { const tl = document.getElementById('lbTexto'), eoc = tl && tl.querySelector('.endOfContent'); if(eoc && tl.contains(e.target)) eoc.classList.add('active'); }); document.addEventListener('mouseup', () => { const eoc = document.querySelector('#lbTexto .endOfContent.active'); if(eoc) eoc.classList.remove('active'); }); cont.addEventListener('touchend', () => setTimeout(lbAlSoltar, 50)); cont.addEventListener('wheel', e => { if(e.ctrlKey){ e.preventDefault(); lbZoom(e.deltaY < 0 ? 1 : -1); } }, { passive: false });
   lbAreaInit();
   try{ const bytes = await blBajar(l, p => { const m = document.getElementById('lbMsg'); if(m) m.textContent = `Descargando… ${Math.round(p * 100)} %`; });
     const tarea = pdfjsLib.getDocument({ data: bytes.slice() }); let intentos = 0; tarea.onPassword = (dar, motivo) => { intentos++; const c = intentos <= 3 ? prompt(motivo === 2 ? 'Contraseña incorrecta. Inténtalo de nuevo:' : 'Este PDF pide contraseña. Escríbela (o cancela):', '') : null; if(c) dar(c); else tarea.destroy(); };
@@ -2624,9 +2642,12 @@ async function lbPintar(mismo, dir){ if(!LB.pdf) return; const tk = ++LB.render,
   cv.width = vp.width; cv.height = vp.height; cv.getContext('2d').drawImage(tmp, 0, 0); hoja.style.width = vc.width + 'px'; hoja.style.height = vc.height + 'px'; LB.vc = vc;
   if(!mismo){ hoja.classList.remove('entra', 'entraI'); void hoja.offsetWidth; hoja.classList.add(dir < 0 ? 'entraI' : 'entra'); cont.scrollTop = 0; }
   const tl = document.getElementById('lbTexto'); tl.innerHTML = ''; tl.style.setProperty('--scale-factor', vc.scale); tl.style.width = vc.width + 'px'; tl.style.height = vc.height + 'px';
-  try{ const tc = await pg.getTextContent(); if(tk !== LB.render) return; LB.txt[LB.pag] = LB.txt[LB.pag] || lbUnirTexto(tc); await pdfjsLib.renderTextLayer({ textContentSource: tc, container: tl, viewport: vc, textDivs: [] }).promise; }catch(e){}
+  try{ const tc = await pg.getTextContent(); if(tk !== LB.render) return; LB.txt[LB.pag] = LB.txt[LB.pag] || lbUnirTexto(tc); await pdfjsLib.renderTextLayer({ textContentSource: tc, container: tl, viewport: vc, textDivs: [] }).promise; const eoc = document.createElement('div'); eoc.className = 'endOfContent'; tl.appendChild(eoc); lbAjustarSpans(tl); }catch(e){}
   lbPintarMarcas(); const i = document.getElementById('lbPagIn'); if(i) i.value = LB.pag; const s = document.getElementById('lbSlider'); if(s) s.value = LB.pag; const p = document.getElementById('lbProgI'); if(p) p.style.width = (LB.pag / LB.pdf.numPages * 100) + '%';
   document.querySelectorAll('.lbToc a').forEach(a => a.classList.toggle('on', +a.dataset.p <= LB.pag && LB.pag < +(a.dataset.f || 1e9))); const pd = document.getElementById('lbPagAct'); if(pd) pd.textContent = LB.pag; const cs = document.getElementById('lbCapSel'), { cap } = lbAlcances(); if(cs && cap) cs.value = String(LB.toc.indexOf(cap)); const de = document.getElementById('lbDe'), ha = document.getElementById('lbHa'); if(de && !de.dataset.tocado){ de.value = LB.pag; ha.value = Math.min(LB.pdf.numPages, LB.pag + 9); } }
+/* Libros escaneados con OCR: la capa de texto suele traer letras mucho más altas que las visibles y la selección "salta" entre líneas. Se ajusta la altura de cada palabra al interlineado real. */
+function lbAjustarSpans(tl){ const S = [...tl.querySelectorAll('span')].filter(s => s.textContent.trim()); if(S.length < 8) return; const tops = S.map(s => s.offsetTop).sort((a, b) => a - b), d = []; for(let i = 1; i < tops.length; i++){ const x = tops[i] - tops[i - 1]; if(x > 2) d.push(x); } if(d.length < 4) return; d.sort((a, b) => a - b); const paso = d[Math.floor(d.length / 2)], max = paso * .95;
+  S.forEach(s => { const hh = s.offsetHeight; if(hh > max * 1.08){ const k = max / hh; s.style.transformOrigin = '0 100%'; s.style.transform = (s.style.transform || '') + ` scaleY(${k.toFixed(3)})`; } }); }
 function lbUnirTexto(tc){ let s = ''; for(const it of tc.items){ s += it.str; s += it.hasEOL ? '\n' : (it.str && !/\s$/.test(it.str) ? ' ' : ''); } return s.replace(/[ \t]+/g, ' ').replace(/-\n(?=[a-záéíóúñ])/g, '').trim(); }
 
 /* ---------- marcas: resaltar, subrayar, notas, áreas ---------- */
@@ -2733,6 +2754,36 @@ const _blPintarLB = blPintar;
 blPintar = async function(){ await _blPintarLB.apply(this, arguments); const el = document.getElementById('blApp'); if(!el || el.querySelector('.lbSeguir')) return; let best = null;
   (BL.libros || []).forEach(l => { const d = lbDatos(l.id), t = d.t || 0, p = d.t ? d.pag : l.pagina; if(p > 1 && (!best || t > best.t)) best = { l, p, t }; });
   if(best) el.insertAdjacentHTML('afterbegin', `<div class="lbSeguir" onclick="blAbrir('${best.l.id}')">${best.l.portada ? `<img src="${best.l.portada}" alt="">` : '<span class="lbSeguirI">📖</span>'}<div><small>Continuar leyendo</small><b>${lbE(best.l.titulo)}</b><span>Página ${best.p}${best.l.paginas ? ' de ' + best.l.paginas : ''}</span><div class="lbSeguirP"><i style="width:${best.l.paginas ? Math.round(best.p / best.l.paginas * 100) : 0}%"></i></div></div><button class="btn primary">Seguir ›</button></div>`); };
+
+/* ===== Lector: contraer paneles, modo enfoque y descanso de la vista ===== */
+const LBV = Object.assign({ calida: 0, brillo: 100, pausa: false, enfoque: false }, JSON.parse(localStorage.getItem('lechem_lb_vista') || '{}'));
+LB.izqOn = localStorage.getItem('lechem_lb_izqOn') !== null ? localStorage.getItem('lechem_lb_izqOn') === '1' : LB.izqOn;
+function lbvGuardar(){ localStorage.setItem('lechem_lb_vista', JSON.stringify(LBV)); lbvAplicar(); }
+function lbvAplicar(){ const o = document.getElementById('blLector'); if(!o) return; o.style.setProperty('--lbCal', [0, .16, .3, .45][LBV.calida] || 0); o.style.setProperty('--lbBri', LBV.brillo / 100); o.classList.toggle('lbCalida', LBV.calida > 0); o.classList.toggle('lbEnfoque', !!LBV.enfoque);
+  const b = document.getElementById('lbOjoB'); if(b) b.classList.toggle('on', LBV.calida > 0 || LBV.brillo < 100 || LBV.pausa); const e = document.getElementById('lbEnfB'); if(e) e.classList.toggle('on', !!LBV.enfoque); lbvPausaProgramar(); }
+const _lbLadoAp = lbLadoAplicar;
+lbLadoAplicar = function(){ _lbLadoAp(); localStorage.setItem('lechem_lb_izqOn', LB.izqOn ? '1' : '0'); const o = document.getElementById('blLector'); if(o) o.classList.toggle('izqMini', !LB.izqOn); };
+const _lbPintarIzq = lbPintarIzq;
+lbPintarIzq = function(){ _lbPintarIzq(); const el = document.getElementById('lbIzq'); if(!el) return; const t = el.querySelector('.lbTabs'); if(t) t.insertAdjacentHTML('beforeend', '<button class="lbPlegar" onclick="lbLado(\'izq\')" title="Contraer el índice para leer mejor">⇤</button>');
+  let r = document.getElementById('lbRiel'); if(!r){ r = document.createElement('div'); r.id = 'lbRiel'; r.className = 'lbRiel'; el.parentNode.insertBefore(r, el); }
+  r.innerHTML = `<button onclick="LB.izq='toc'; lbLado('izq'); lbPintarIzq()" title="Índice">📑</button><button onclick="LB.izq='mk'; lbLado('izq'); lbPintarIzq()" title="Marcas">🖍️<small>${(LB.d.anot || []).length || ''}</small></button><button onclick="lbLado('izq')" title="Expandir">⇥</button>`; };
+function lbEnfoque(){ LBV.enfoque = !LBV.enfoque; if(LBV.enfoque){ LB._prev = [LB.izqOn, LB.derOn]; LB.izqOn = false; LB.derOn = false; } else if(LB._prev){ [LB.izqOn, LB.derOn] = LB._prev; } lbLadoAplicar(); lbvGuardar(); setTimeout(() => lbPintar(true), 330); if(LBV.enfoque) toast('Modo enfoque: mueve el mouse arriba para ver la barra. Tecla Z para salir.', 'info', 2600); }
+function lbOjos(btn){ let p = document.getElementById('lbOjoP'); if(p){ p.remove(); return; } p = document.createElement('div'); p.id = 'lbOjoP'; p.className = 'lbOjoP';
+  const pint = () => { p.innerHTML = `<h4>👁️ Descanso de la vista</h4><label>Luz cálida <small>(menos luz azul)</small></label><div class="bbSeg">${['No', 'Suave', 'Media', 'Fuerte'].map((n, i) => `<button class="${LBV.calida === i ? 'on' : ''}" data-c="${i}">${n}</button>`).join('')}</div>
+    <label>Brillo de la página <b>${LBV.brillo}%</b></label><input type="range" min="55" max="100" step="5" value="${LBV.brillo}" id="lbBriR">
+    <label class="lbChk"><input type="checkbox" id="lbPausaC" ${LBV.pausa ? 'checked' : ''}> Recordarme descansar (regla 20-20-20)</label><p class="lbVacio">Cada 20 minutos te aviso para que mires algo lejano durante 20 segundos.</p>
+    <div class="bbSeg"><button data-pre="noche">🌙 Lectura nocturna</button><button data-pre="reset">↺ Normal</button></div>`;
+    p.querySelector('#lbBriR').oninput = e => { LBV.brillo = +e.target.value; lbvGuardar(); p.querySelector('label b').textContent = LBV.brillo + '%'; }; p.querySelector('#lbPausaC').onchange = e => { LBV.pausa = e.target.checked; lbvGuardar(); }; };
+  p.onclick = e => { const b = e.target.closest('button'); if(!b) return; if(b.dataset.c) LBV.calida = +b.dataset.c; if(b.dataset.pre === 'noche'){ LBV.calida = 2; LBV.brillo = 80; if(LB.modo === 'claro'){ LB.modo = 'sepia'; localStorage.setItem('lechem_lb_modo', 'sepia'); lbPintarModo(); } } if(b.dataset.pre === 'reset'){ LBV.calida = 0; LBV.brillo = 100; } lbvGuardar(); pint(); };
+  pint(); document.getElementById('blLector').appendChild(p); const r = btn.getBoundingClientRect(); p.style.top = (r.bottom + 8) + 'px'; p.style.left = Math.max(8, Math.min(innerWidth - 300, r.right - 290)) + 'px';
+  setTimeout(() => document.addEventListener('pointerdown', function f(ev){ if(!p.isConnected){ document.removeEventListener('pointerdown', f); return; } if(!p.contains(ev.target) && ev.target !== btn){ p.remove(); document.removeEventListener('pointerdown', f); } }), 0); }
+function lbvPausaProgramar(){ clearTimeout(LB._pausa); if(!LBV.pausa || !document.getElementById('blLector')) return; LB._pausa = setTimeout(lbvPausa, 20 * 60 * 1000); }
+function lbvPausa(){ const o = document.getElementById('blLector'); if(!o) return; const d = document.createElement('div'); d.className = 'lbPausa'; let s = 20; d.innerHTML = `<div><div class="lbPausaI">🌿</div><h3>Un respiro para tus ojos</h3><p>Mira algo lejano (a unos 6 metros) y parpadea suavemente.</p><div class="lbPausaN">${s}</div><button class="btn" onclick="this.closest('.lbPausa').remove()">Seguir leyendo</button></div>`; o.appendChild(d);
+  const t = setInterval(() => { s--; const n = d.querySelector('.lbPausaN'); if(n) n.textContent = s; if(s <= 0 || !d.isConnected){ clearInterval(t); if(d.isConnected){ d.querySelector('h3').textContent = '¡Listo! Puedes continuar.'; setTimeout(() => d.remove(), 1500); } } }, 1000); lbvPausaProgramar(); }
+const _blAbrirLB2 = blAbrir;
+blAbrir = async function(id){ const pr = _blAbrirLB2.apply(this, arguments); setTimeout(() => { const g = document.querySelector('#blLector .lbHerrs'); if(g && !document.getElementById('lbOjoB')){ g.insertAdjacentHTML('afterbegin', '<button class="lbB" id="lbOjoB" onclick="lbOjos(this)" title="Descanso de la vista: luz cálida, brillo y pausas">👁️ Descanso</button><button class="lbB" id="lbEnfB" onclick="lbEnfoque()" title="Modo enfoque: solo la página (Z)">◎ Enfoque</button>'); } lbLadoAplicar(); lbvAplicar();
+    const o = document.getElementById('blLector'); if(o && !o.dataset.enf){ o.dataset.enf = 1; o.addEventListener('mousemove', e => o.classList.toggle('verBarra', e.clientY < 70)); } }, 0); return pr; };
+document.addEventListener('keydown', e => { if(!document.getElementById('blLector') || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) return; if(e.key === 'z' || e.key === 'Z') lbEnfoque(); else if(e.key === '[') lbLado('izq'); });
 
 </script>
 </body>
