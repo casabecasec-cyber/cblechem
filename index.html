@@ -782,17 +782,18 @@ body.lechem a{color:inherit}
 .tlPegaA{display:flex;flex-direction:column;gap:6px}
 .tlBarra{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .tlBarra input,.smLista input,.smDoc input,.smForm input,.smForm select{padding:8px 12px;border:1px solid var(--lc-linea);border-radius:10px;background:var(--lc-card);color:inherit;font:inherit}
-.tlTablero{display:flex;gap:14px;overflow-x:auto;align-items:flex-start;padding-bottom:12px;min-height:60vh}
-.tlColm{flex:0 0 272px;background:rgba(200,150,46,.07);border:1px solid var(--lc-linea);border-radius:var(--lc-r,16px);padding:10px;max-height:78vh;display:flex;flex-direction:column}
+.tlTablero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start;padding-bottom:12px}
+.tlColm{--col:#c8962e;min-width:0;background:linear-gradient(180deg,color-mix(in srgb,var(--col) 9%,var(--lc-card)) 0,var(--lc-card) 140px);border:1px solid color-mix(in srgb,var(--col) 25%,var(--lc-linea));border-top:4px solid var(--col);border-radius:var(--lc-r,16px);padding:10px;max-height:70vh;display:flex;flex-direction:column;box-shadow:0 6px 18px color-mix(in srgb,var(--col) 10%,transparent)}
+.tlColI{width:28px;height:28px;flex:0 0 28px;border-radius:9px;display:grid;place-items:center;background:var(--col);color:#fff;font-weight:700;font-size:15px;font-family:'Noto Serif Hebrew','Noto Serif',serif}
 .tlColm header{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .tlColT{flex:1;border:none;background:transparent;font:700 15px Inter,system-ui,sans-serif;color:var(--lc-tinta);padding:4px 6px;border-radius:8px}
 .tlColT:focus{background:var(--lc-card);outline:1px solid var(--lc-trigo,#c8962e)}
-.tlCnt{font-size:12px;color:var(--lc-sub);background:var(--lc-card);border-radius:999px;padding:1px 8px}
+.tlCnt{font-size:12px;font-weight:700;color:var(--col);background:color-mix(in srgb,var(--col) 14%,transparent);border-radius:999px;padding:2px 9px}
 .tlLista{flex:1;overflow-y:auto;min-height:80px;padding:2px;border-radius:12px;transition:background .15s}
-.tlLista.sobre{background:rgba(200,150,46,.14)}
-.tlVacia{color:var(--lc-sub);font-size:13px;text-align:center;padding:24px 8px;border:1px dashed var(--lc-linea);border-radius:12px}
-.tlCard{--tl-c:transparent;position:relative;background:var(--lc-card);border:1px solid var(--lc-linea);border-left:4px solid var(--tl-c);border-radius:12px;padding:10px 12px 6px;margin-bottom:8px;box-shadow:var(--lc-sombra);cursor:grab;user-select:none;-webkit-user-select:none}
-.tlCard:hover{border-color:var(--lc-trigo,#c8962e)}
+.tlLista.sobre{background:color-mix(in srgb,var(--col) 14%,transparent)}
+.tlVacia{color:color-mix(in srgb,var(--col) 70%,var(--lc-sub));font-size:13px;text-align:center;padding:24px 8px;border:1.5px dashed color-mix(in srgb,var(--col) 35%,transparent);border-radius:12px}
+.tlCard{--tl-c:color-mix(in srgb,var(--col,#c8962e) 55%,transparent);position:relative;background:var(--lc-card);border:1px solid var(--lc-linea);border-left:4px solid var(--tl-c);border-radius:12px;padding:10px 12px 6px;margin-bottom:8px;box-shadow:var(--lc-sombra);cursor:grab;user-select:none;-webkit-user-select:none}
+.tlCard:hover{border-color:var(--col,#c8962e);transform:translateY(-1px)}.tlCard{transition:transform .12s,border-color .12s}
 .tlCard.marcada{outline:2px solid var(--lc-trigo,#c8962e)}
 .tlTxt{font-size:14px;line-height:1.5;white-space:normal;word-wrap:break-word}
 .tlNota{font-size:12.5px;color:var(--lc-sub);margin-top:6px}
@@ -861,7 +862,8 @@ body.lechem a{color:inherit}
 .smMat{max-height:180px;overflow:auto;font-size:13px;border:1px dashed var(--lc-linea);border-radius:10px;padding:6px 10px}.smMat div{padding:3px 0;border-bottom:1px solid var(--lc-linea)}
 .smVacio{text-align:center;padding:60px 20px;background:var(--lc-card);border:1px solid var(--lc-linea);border-radius:var(--lc-r,16px)}.smVacio .tlAcc{justify-content:center}
 @media(max-width:1200px){.smApp{grid-template-columns:220px minmax(0,1fr)}.smHerr{grid-column:1/-1;position:static;max-height:none}}
-@media(max-width:760px){.smApp{grid-template-columns:1fr}.smLista{position:static;max-height:none}.smDoc{padding:16px}.tlColm{flex-basis:84vw}}
+@media(max-width:1100px){.tlTablero{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.smApp{grid-template-columns:1fr}.smLista{position:static;max-height:none}.smDoc{padding:16px}.tlTablero{grid-template-columns:1fr}}
 .tlAuto{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--lc-sub);cursor:pointer;margin:6px 0}
 .lcDiccTabs{margin-bottom:6px}.lcEs ol{padding-left:20px}.lcEs li{margin:4px 0}
 .lcFechasTop{margin:12px 0 0}
@@ -1921,6 +1923,8 @@ const TL_COLORES = ['', '#c8962e', '#2563eb', '#16a34a', '#dc2626', '#7c3aed', '
 function tlId(p){ return (p || 'c') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 // Columnas fijas: siempre existen (aunque estén vacías) y no se pueden eliminar, solo renombrar.
 const TL_FIJAS = [['k1', 'Ideas'], ['k2', 'Textos bíblicos'], ['kh', 'Diccionario hebreo'], ['kg', 'Diccionario griego'], ['ke', 'Diccionario español'], ['k3', 'Ilustraciones'], ['k4', 'Para el sermón']];
+const TL_COLCOL = { k1: ['#d97706', '💡'], k2: ['#2563eb', '📖'], kh: ['#7c3aed', 'א'], kg: ['#0891b2', 'Ω'], ke: ['#16a34a', '🔤'], k3: ['#e11d48', '🖼️'], k4: ['#b45309', '🎤'] }, TL_PALETA = ['#0f766e', '#9333ea', '#c2410c', '#4f46e5', '#be185d', '#15803d'];
+function tlColColor(c, i){ return (TL_COLCOL[c.id] || [TL_PALETA[i % TL_PALETA.length], '📁']); }
 function tlVacio(){ return { f: Date.now(), cols: TL_FIJAS.map(([id, t]) => ({ id, t, ids: [] })), cards: {} }; }
 function tlFijas(d){ TL_FIJAS.forEach(([id, t], i) => { if(!d.cols.find(c => c.id === id)){ const despues = i ? d.cols.findIndex(c => c.id === TL_FIJAS[i - 1][0]) : -1; d.cols.splice(despues + 1, 0, { id, t, ids: [] }); } }); return d; }
 function tlNormal(d){ if(!d || !Array.isArray(d.cols) && typeof d.cols !== 'object') return tlVacio(); d.cols = Object.values(d.cols || {}).map(c => ({ id: c.id, t: c.t || 'Columna', ids: Object.values(c.ids || {}) })); d.cards = d.cards || {}; d.cols.forEach(c => { c.ids = c.ids.filter(id => d.cards[id]); }); const usadas = new Set(d.cols.flatMap(c => c.ids)); Object.keys(d.cards).forEach(id => { if(!usadas.has(id) && d.cols[0]) d.cols[0].ids.push(id); }); if(!d.cols.length) return tlVacio(); return tlFijas(d); }
@@ -1958,8 +1962,8 @@ function tlRenombrar(id, t){ const c = tlDatos().cols.find(x => x.id === id); if
 function tlBorrarCol(id){ const d = tlDatos(); if(d.cols.length < 2){ toast('Debe quedar al menos una columna.', 'info'); return; } const i = d.cols.findIndex(c => c.id === id), c = d.cols[i]; if(TL_FIJAS.some(f => f[0] === id)) return; if(!confirm(`¿Eliminar la columna «${c.t}»?${c.ids.length ? ` Sus ${c.ids.length} tarjetas pasarán a «${d.cols[i === 0 ? 1 : 0].t}».` : ''}`)) return; d.cols.splice(i, 1); d.cols[0].ids.push(...c.ids); tlGuardar(); tlPintar(); }
 function tlPintar(){ const tab = document.getElementById('tlTablero'); if(!tab) return; const d = tlDatos(), q = bbNorm(TL.filtro || '');
   const s = document.getElementById('tlCol'); if(s){ const v = s.value; s.innerHTML = d.cols.map(c => `<option value="${c.id}">${lcE(c.t)}</option>`).join(''); if(v) s.value = v; }
-  tab.innerHTML = d.cols.map(c => { const ids = c.ids.filter(id => !q || bbNorm(d.cards[id].t + ' ' + d.cards[id].nota + ' ' + d.cards[id].src).includes(q));
-    return `<section class="tlColm" data-col="${c.id}"><header><input class="tlColT" value="${lcE(c.t)}" onchange="tlRenombrar('${c.id}', this.value)"><span class="tlCnt">${c.ids.length}</span>${TL_FIJAS.some(f => f[0] === c.id) ? '' : `<button class="tlIco" title="Eliminar columna" onclick="tlBorrarCol('${c.id}')">✕</button>`}</header><div class="tlLista" data-col="${c.id}">${ids.map(id => tlTarjeta(d.cards[id])).join('') || '<div class="tlVacia">Arrastra tarjetas aquí</div>'}</div></section>`; }).join('');
+  tab.innerHTML = d.cols.map((c, ci) => { const [col, ico] = tlColColor(c, ci); const ids = c.ids.filter(id => !q || bbNorm(d.cards[id].t + ' ' + d.cards[id].nota + ' ' + d.cards[id].src).includes(q));
+    return `<section class="tlColm" data-col="${c.id}" style="--col:${col}"><header><span class="tlColI">${ico}</span><input class="tlColT" value="${lcE(c.t)}" onchange="tlRenombrar('${c.id}', this.value)"><span class="tlCnt">${c.ids.length}</span>${TL_FIJAS.some(f => f[0] === c.id) ? '' : `<button class="tlIco" title="Eliminar columna" onclick="tlBorrarCol('${c.id}')">✕</button>`}</header><div class="tlLista" data-col="${c.id}">${ids.map(id => tlTarjeta(d.cards[id])).join('') || '<div class="tlVacia">Arrastra tarjetas aquí</div>'}</div></section>`; }).join('');
   tab.querySelectorAll('.tlCard').forEach(el => el.addEventListener('pointerdown', e => { if(e.target.closest('button,input,textarea,select,a,label,[contenteditable=true]')) return; if(e.pointerType === 'touch' && !e.target.closest('.tlAsa')) return; tlArrastrar(e, el); }));
   tlSelInfo(); }
 function tlTarjeta(k){ const ed = TL.edit === k.id;
