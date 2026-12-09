@@ -1,6 +1,6 @@
 // netlify/functions/ia.js — Lechem
 // Proxy seguro hacia Google Gemini (con respaldo opcional en Groq). Las claves
-// viven SOLO en las variables de entorno de Netlify: GEMINI_API_KEY y, opcional, GROQ_API_KEY.
+// viven SOLO en las variables de entorno de Netlify: ANTHROPIC_API_KEY (Claude, principal), GEMINI_API_KEY y GROQ_API_KEY (opcionales).
 
 function construirPrompts(contenido, contexto) {
   return {
@@ -94,12 +94,15 @@ function parsear(texto) {
   try { return JSON.parse(r); } catch (e) { return null; }
 }
 
+const sdkAnthropic = require("@anthropic-ai/sdk");
+const Anthropic = sdkAnthropic.default || sdkAnthropic;
+
 exports.handler = async function (event) {
   const headers = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Content-Type": "application/json" };
   if (event.httpMethod === "OPTIONS") return { statusCode: 200, headers, body: "" };
   if (event.httpMethod !== "POST") return { statusCode: 405, headers, body: JSON.stringify({ error: "Método no permitido" }) };
-  const apiKey = process.env.GEMINI_API_KEY, groqKey = process.env.GROQ_API_KEY;
-  if (!apiKey && !groqKey) return { statusCode: 500, headers, body: JSON.stringify({ error: "Falta configurar GEMINI_API_KEY en Netlify (Site configuration → Environment variables)." }) };
+  const apiKey = process.env.GEMINI_API_KEY, groqKey = process.env.GROQ_API_KEY, claudeKey = process.env.ANTHROPIC_API_KEY;
+  if (!claudeKey && !apiKey && !groqKey) return { statusCode: 500, headers, body: JSON.stringify({ error: "Falta configurar ANTHROPIC_API_KEY (o GEMINI_API_KEY) en Netlify (Site configuration → Environment variables)." }) };
   let p; try { p = JSON.parse(event.body || "{}"); } catch (e) { return { statusCode: 400, headers, body: JSON.stringify({ error: "JSON inválido" }) }; }
   const { modo, contenido, contexto } = p;
   const prompt = modo && contenido ? construirPrompts(String(contenido).slice(0, 60000), contexto || "")[modo] : null;
@@ -135,8 +138,30 @@ exports.handler = async function (event) {
     return null;
   }
 
+  // Claude (Anthropic): proveedor principal si existe ANTHROPIC_API_KEY. Modelo cambiable con ANTHROPIC_MODEL.
+  async function claude(limite) {
+    const modelo = process.env.ANTHROPIC_MODEL || "claude-opus-5-5";
+    const client = new Anthropic({ apiKey: claudeKey, timeout: Math.max(3000, limite), maxRetries: 0 });
+    try {
+      const params = { model: modelo, max_tokens: 8000, output_config: { effort: "low" },
+        system: "Responde únicamente con un objeto JSON válido, sin texto antes ni después y sin bloques de código.",
+        messages: [{ role: "user", content: prompt }] };
+      if (/^claude-(opus-5|sonnet-5-5|fable)/.test(modelo)) { params.betas = ["server-side-fallback-2026-07-01"]; params.fallbacks = "default"; }
+      const r = await client.beta.messages.create(params);
+      if (r.stop_reason === "refusal") { errores.push(`Claude ${modelo}: rechazado`); return null; }
+      const t = r.content.filter(b => b.type === "text").map(b => b.text).join("");
+      if (t.trim()) return { texto: t, modelo: r.model || modelo };
+      errores.push(`Claude ${modelo}: respuesta vacía`);
+    } catch (e) {
+      const st = e instanceof Anthropic.APIError ? e.status : 0;
+      errores.push(`Claude ${modelo}: ${st === 429 ? "429 rate limit" : (e && e.message) || e}`);
+    }
+    return null;
+  }
+
   let texto = "", proveedor = "";
-  if (apiKey) {
+  if (claudeKey) { const c = await claude(restante() - ((apiKey || groqKey) ? 6000 : 300)); if (c) { texto = c.texto; proveedor = "anthropic/" + c.modelo; } }
+  if (!texto && apiKey) {
     const plan = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"], sinCuota = new Set();
     for (let i = 0; i < plan.length && !texto; i++) {
       const lim = i === 0 ? Math.max(8000, restante() - (groqKey ? 7000 : 0) - 1000) : restante() - (groqKey ? 7000 : 0) - 300;
