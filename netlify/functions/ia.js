@@ -102,6 +102,13 @@ Material:
 ${contenido}
 """
 Responde SOLO con JSON válido: {"titulo":"","resumen":"texto en Markdown (puede estar vacío si todo va en items)","items":[{"titulo":"","texto":"","ref":"CÓDIGO c:v o vacío"}]}`,
+    diccionario_es: `Eres un lexicógrafo experto en la lengua española (al estilo del Diccionario de la lengua española de la RAE y del María Moliner), con conocimiento del español clásico de la Biblia Reina-Valera (1569-1909).
+Define la palabra indicada en español. Si es una forma conjugada, plural o con pronombres (por ejemplo «hacedles», «dijéronle», «empero»), explica la palabra base y aclara la forma. Si es un arcaísmo o se usa con un sentido antiguo en la Reina-Valera, da su equivalente moderno. Si se da una frase de contexto, ordena primero la acepción que corresponde a ese contexto. No inventes acepciones ni etimologías; si algo es incierto, dilo. Las referencias bíblicas, si las usas, con formato CÓDIGO c:v (JHN 3:16).
+Palabra:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"palabra":"forma base","categoria":"sustantivo femenino | verbo transitivo | adjetivo | ...","etimologia":"latín ... (breve, vacío si no se sabe)","acepciones":[{"n":1,"definicion":"","ejemplo":""}],"equivalente_moderno":"vacío si no es arcaísmo","sinonimos":[""],"antonimos":[""],"uso_biblico":"cómo se usa en la Biblia, con 1-3 referencias, o vacío"}`,
   };
 }
 const MODOS_EXACTOS = new Set(["biblia_traducir"]);
