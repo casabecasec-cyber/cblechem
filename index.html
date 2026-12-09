@@ -877,6 +877,14 @@ body.lechem a{color:inherit}
 .bbPinIc{font-style:normal;font-size:.75em;margin-right:2px}
 @media(max-width:700px){#bbSelBar.bbSelBar{bottom:8px;padding:8px}.bbSelGrp>span{display:none}}
 .lcFechasTop{margin:12px 0 0}
+/* Clases base que faltaban: selector de libros, ventanas emergentes de palabras y modo púlpito */
+.axModal{position:fixed;inset:0;z-index:9400;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,12,30,.55);backdrop-filter:blur(3px);animation:bbPanIn .18s ease-out}
+.bbTest.nt .bbGrupo button.on{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.axModal .bbLibros h3{color:#1e3a8a}#bbCapsL h4{margin:12px 0 6px;color:#7c2d12}.bbGrupo button:hover,.bbCaps button:hover{border-color:#7c2d12}
+.bbPop{position:absolute;z-index:9300;width:330px;max-width:92vw;background:var(--panel,#fff);color:var(--text,#18181b);border:1px solid rgba(127,127,127,.25);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.22);padding:10px 12px;font-size:13px;line-height:1.45;animation:bbPanIn .15s ease-out}
+.bbPopD{opacity:.85;margin:4px 0}.bbPopT,.bbPopM{font-size:12px;opacity:.75}.bbPopL{font-size:22px;font-family:'Noto Serif','Noto Serif Hebrew',serif}
+.bbPopBtns{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.bbPopBtns button{border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;border-radius:8px;padding:5px 8px;cursor:pointer;font-size:12px}.bbPopBtns button:hover{background:rgba(124,45,18,.1)}
+.bbPulp{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;background:#0f172a;color:#e2e8f0}
+
 .lvB{background:linear-gradient(135deg,#0ea5e9,#6366f1)!important;border:0!important}
 #lbTexto span.lvLee{background:rgba(250,204,21,.38);border-radius:3px;box-shadow:0 0 0 2px rgba(250,204,21,.25);transition:background .2s}
 .lbM-noche #lbTexto span.lvLee{background:rgba(250,204,21,.25)}
@@ -1381,7 +1389,7 @@ function bbSelectorLibros(){ const box = document.createElement('div'); box.clas
   box.innerHTML = `<div class="axModalBox bbLibros"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">📚 Elige libro y capítulo</h3><button class="btn small" onclick="document.getElementById('bbLibM').remove()">✕</button></div>
     <div class="bbTest"><h4>Antiguo Testamento</h4>${BB_GRUPOS.slice(0, 5).map(g => `<div class="bbGrupo"><small>${g[0]}</small><div>${BB_LIBROS.slice(g[1], g[2] + 1).map((l, k) => `<button class="${g[1] + k === BB.b ? 'on' : ''}" onclick="bbCapsDe(${g[1] + k})">${l[1]}</button>`).join('')}</div></div>`).join('')}</div>
     <div class="bbTest nt"><h4>Nuevo Testamento</h4>${BB_GRUPOS.slice(5).map(g => `<div class="bbGrupo"><small>${g[0]}</small><div>${BB_LIBROS.slice(g[1], g[2] + 1).map((l, k) => `<button class="${g[1] + k === BB.b ? 'on' : ''}" onclick="bbCapsDe(${g[1] + k})">${l[1]}</button>`).join('')}</div></div>`).join('')}</div><div id="bbCapsL"></div></div>`;
-  document.body.appendChild(box); bbCapsDe(BB.b); }
+  document.body.appendChild(box); box.addEventListener('click', e => { if(e.target === box) box.remove(); }); bbCapsDe(BB.b); }
 function bbCapsDe(b){ const el = document.getElementById('bbCapsL'); if(!el) return; el.innerHTML = `<h4>${BB_LIBROS[b][1]} · capítulos</h4><div class="bbCaps">${Array.from({ length: BB_CAPS[b] }, (_, i) => `<button class="${b === BB.b && i + 1 === BB.c ? 'on' : ''}" onclick="document.getElementById('bbLibM').remove(); bbIr(${b},${i + 1})">${i + 1}</button>`).join('')}</div>`; }
 
 /* --- lector --- */
