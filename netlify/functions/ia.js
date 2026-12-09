@@ -109,6 +109,19 @@ Palabra:
 ${contenido}
 """
 Responde SOLO con JSON válido: {"palabra":"forma base","categoria":"sustantivo femenino | verbo transitivo | adjetivo | ...","etimologia":"latín ... (breve, vacío si no se sabe)","acepciones":[{"n":1,"definicion":"","ejemplo":""}],"equivalente_moderno":"vacío si no es arcaísmo","sinonimos":[""],"antonimos":[""],"uso_biblico":"cómo se usa en la Biblia, con 1-3 referencias, o vacío"}`,
+    sermon_diapositivas: `Eres un diseñador de presentaciones de primer nivel (estilo keynote moderno) y predicador evangélico con buena teología. Convierte el sermón en diapositivas para proyectar en la iglesia.
+Reglas:
+- Entre 12 y 20 diapositivas. Una idea por diapositiva. Frases cortas, memorables y con impacto (títulos de 8 palabras o menos; viñetas de 10 palabras o menos; máximo 3 viñetas).
+- Usa estos tipos: "portada" (título + subtítulo), "texto" (un pasaje bíblico: pon en "ref" el código "CÓDIGO c:v-v" con códigos de 3 letras en inglés como JHN, GEN, ROM, PSA, 1CO, y deja "cuerpo" vacío para que la app ponga el texto Reina-Valera), "punto" (cada punto principal con "n" = 1, 2, 3…, "titulo" y "puntos"), "cita" (una frase poderosa en "cuerpo" y una etiqueta corta en "titulo"), "ilustracion" (imagen mental breve en "cuerpo"), "aplicacion" (titulo + 2-3 acciones concretas en "puntos"), "pregunta" (una pregunta reflexiva en "titulo"), "cierre" (llamado final).
+- Empieza con "portada" y termina con "cierre". Alterna tipos para dar ritmo visual.
+- Cada diapositiva lleva un "icono" (un solo emoji apropiado y sobrio) y una "nota_orador" (1-3 frases que el predicador puede decir).
+- No inventes citas bíblicas: usa solo referencias reales.
+Contexto (traducción): ${contexto || 'Reina-Valera'}
+Sermón:
+"""
+${contenido}
+"""
+Responde SOLO con JSON válido: {"slides":[{"tipo":"portada","titulo":"","subtitulo":"","cuerpo":"","puntos":[],"ref":"","icono":"","nota_orador":"","n":0}]}`,
   };
 }
 const MODOS_EXACTOS = new Set(["biblia_traducir"]);
