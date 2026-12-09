@@ -877,6 +877,20 @@ body.lechem a{color:inherit}
 .bbPinIc{font-style:normal;font-size:.75em;margin-right:2px}
 @media(max-width:700px){#bbSelBar.bbSelBar{bottom:8px;padding:8px}.bbSelGrp>span{display:none}}
 .lcFechasTop{margin:12px 0 0}
+.lvB{background:linear-gradient(135deg,#0ea5e9,#6366f1)!important;border:0!important}
+#lbTexto span.lvLee{background:rgba(250,204,21,.38);border-radius:3px;box-shadow:0 0 0 2px rgba(250,204,21,.25);transition:background .2s}
+.lbM-noche #lbTexto span.lvLee{background:rgba(250,204,21,.25)}
+.lvBar{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:14px;width:min(980px,94vw);padding:12px 16px;border-radius:18px;background:rgba(17,24,39,.94);backdrop-filter:blur(10px);color:#f3f4f6;box-shadow:0 18px 40px rgba(0,0,0,.35);font:13px Inter,sans-serif;animation:bbPanIn .25s ease-out}
+.lvOnda{display:flex;gap:3px;align-items:flex-end;height:26px;width:34px}.lvOnda i{flex:1;background:linear-gradient(#38bdf8,#818cf8);border-radius:3px;height:5px;transition:height .2s}
+.lvBar.activo .lvOnda i{animation:lvOnda 1s ease-in-out infinite}.lvBar.activo .lvOnda i:nth-child(2){animation-delay:.15s}.lvBar.activo .lvOnda i:nth-child(3){animation-delay:.3s}.lvBar.activo .lvOnda i:nth-child(4){animation-delay:.45s}.lvBar.activo .lvOnda i:nth-child(5){animation-delay:.6s}
+@keyframes lvOnda{0%,100%{height:5px}50%{height:24px}}
+.lvCen{flex:1;min-width:0}.lvCtl{display:flex;gap:6px;align-items:center}.lvCtl button{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:14px}.lvCtl button:hover{background:rgba(255,255,255,.22)}.lvCtl .lvPlay{width:44px;height:44px;font-size:18px;background:linear-gradient(135deg,#0ea5e9,#6366f1)}
+.lvTxt{margin-top:6px;font-family:'Noto Serif',Georgia,serif;font-size:13.5px;line-height:1.4;color:#e5e7eb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvAj{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#cbd5e1;min-width:250px}.lvAj label{display:flex;align-items:center;gap:6px}.lvAj select{flex:1;max-width:190px;background:#1f2937;color:#fff;border:1px solid #374151;border-radius:7px;padding:3px}.lvAj input{flex:1;accent-color:#38bdf8}.lvAj output{min-width:38px}
+.lvProbar{align-self:flex-start;background:transparent;border:1px solid #475569;color:#e2e8f0;border-radius:7px;padding:3px 9px;cursor:pointer;font-size:11.5px}
+.lvX{position:absolute;right:8px;top:6px;background:transparent;border:0;color:#9ca3af;cursor:pointer}
+@media(max-width:800px){.lvBar{flex-wrap:wrap}.lvAj{min-width:100%}}
+
 .lbPlegar{flex:0 0 38px!important;font-size:16px!important;opacity:.55!important}.lbPlegar:hover{opacity:1!important;background:rgba(127,127,127,.12)!important}
 .lbRiel{visibility:hidden;overflow:hidden;min-width:0}
 .lbOv.izqMini .lbRiel{visibility:visible;display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 0;background:#fff;border-right:1px solid #e5e7eb;min-width:0;overflow:hidden}
@@ -910,7 +924,7 @@ body.lechem a{color:inherit}
 .lbIzq,.lbDer{overflow:auto;background:#fff;color:#1f2937;min-width:0}.lbIzq{border-right:1px solid #e5e7eb}.lbDer{border-left:1px solid #e5e7eb}
 .lbM-noche .lbIzq,.lbM-noche .lbDer{background:#111827;color:#e5e7eb;border-color:#1f2937}
 .lbCont{position:relative;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:20px 35px 70px}
-.lbMsg{margin:auto;align-self:center;color:#6b7280}.lbCont:has(.lbMsg) .lbHoja,.lbCont:has(.lbMsg) .lbFlecha{display:none}.lbDañado{max-width:460px;background:#fff;color:#1f2937;border-radius:16px;padding:22px 24px;box-shadow:0 10px 30px rgba(0,0,0,.15);font-size:14px;line-height:1.55}.lbDañado b{font-size:17px}
+.lbVer{font-size:10px;color:#6b7280;margin-left:2px}.lbMsg{margin:auto;align-self:center;color:#6b7280}.lbCont:has(.lbMsg) .lbHoja,.lbCont:has(.lbMsg) .lbFlecha{display:none}.lbDañado{max-width:460px;background:#fff;color:#1f2937;border-radius:16px;padding:22px 24px;box-shadow:0 10px 30px rgba(0,0,0,.15);font-size:14px;line-height:1.55}.lbDañado b{font-size:17px}
 .lbHoja{position:relative;box-shadow:0 10px 40px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.04);background:#fff;flex:0 0 auto}
 .lbHoja.entra{animation:lbEntra .35s ease-out}.lbHoja.entraI{animation:lbEntraI .35s ease-out}
 @keyframes lbEntra{from{opacity:.2;transform:translateX(30px)}to{opacity:1;transform:none}}@keyframes lbEntraI{from{opacity:.2;transform:translateX(-30px)}to{opacity:1;transform:none}}
@@ -923,7 +937,7 @@ body.lechem a{color:inherit}
 .lbMk.area{background:color-mix(in srgb,var(--mc) 35%,transparent);border:2px solid var(--mc);mix-blend-mode:multiply}.lbMk.tmp{pointer-events:none}
 .lbNotaI{position:absolute;left:-22px;top:-4px;font-size:15px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
 .lbTexto{position:absolute;inset:0;overflow:hidden;line-height:1;z-index:2;text-size-adjust:none;forced-color-adjust:none;transform-origin:0 0}
-.lbTexto span,.lbTexto br{color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0% 0%}
+.lbTexto span,.lbTexto br{color:transparent;position:absolute;white-space:pre;cursor:text}.lbTexto{color:transparent;font-size:1px;white-space:pre}
 .lbTexto span.markedContent{top:0;height:0}.lbTexto br::selection{background:transparent}.lbTexto ::selection{background:rgba(37,99,235,.25)}.lbTexto .endOfContent.active{top:0}.lbTexto .endOfContent{display:block;position:absolute;inset:100% 0 0;z-index:-1;cursor:default;user-select:none}
 .modoArea .lbTexto{pointer-events:none}
 .lbFlecha{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:80px;border:0;border-radius:12px;background:rgba(17,24,39,.08);color:#374151;font-size:30px;cursor:pointer;opacity:0;transition:.2s;position:sticky}
@@ -2604,7 +2618,7 @@ blAbrir = async function(id){ const l = BL.libros.find(x => x.id === id); if(!l)
     <div class="lbNav"><button class="lbB" onclick="lbIr(LB.pag-1)" title="Anterior (←)">‹</button><input id="lbPagIn" type="number" min="1" value="1" onchange="lbIr(+this.value)"><span id="lbPagN">/ ${l.paginas || '?'}</span><button class="lbB" onclick="lbIr(LB.pag+1)" title="Siguiente (→)">›</button></div>
     <div class="lbGrupo"><button class="lbB" onclick="lbZoom(-1)" title="Alejar">−</button><button class="lbB lbAj" onclick="lbAjuste()" id="lbAjB"></button><button class="lbB" onclick="lbZoom(1)" title="Acercar">+</button></div>
     <div class="lbGrupo lbHerrs"><button class="lbB" data-h="area" onclick="lbHerr('area')" title="Resaltar un área (sirve también en libros escaneados)">▭ Área</button><button class="lbB" onclick="lbModo()" id="lbModoB" title="Modo de lectura"></button><button class="lbB" onclick="lbPantalla()" title="Pantalla completa (F)">⛶</button></div>
-    <button class="lbB lbIAB" onclick="lbLado('der')" title="Asistente de lectura con IA">✨ IA</button></header>
+    <span class="lbVer" title="Versión del lector">v5</span><button class="lbB lbIAB" onclick="lbLado('der')" title="Asistente de lectura con IA">✨ IA</button></header>
     <div class="lbProg"><i id="lbProgI"></i></div>
     <div class="lbCuerpo"><div class="lbRiel" id="lbRiel"></div><aside class="lbIzq" id="lbIzq"></aside><main class="lbCont" id="lbCont"><div class="lbMsg" id="lbMsg">Abriendo el libro…</div><div class="lbHoja" id="lbHoja"><canvas id="lbCv"></canvas><div class="lbMarcas" id="lbMarcas"></div><div class="lbTexto" id="lbTexto"></div><div class="lbArea" id="lbArea"></div></div><button class="lbFlecha izq" onclick="lbIr(LB.pag-1)">‹</button><button class="lbFlecha der" onclick="lbIr(LB.pag+1)">›</button></main><aside class="lbDer" id="lbDer"></aside></div>
     <input type="range" class="lbSlider" id="lbSlider" min="1" max="${l.paginas || 1}" value="1" oninput="document.getElementById('lbPagIn').value=this.value" onchange="lbIr(+this.value)">`;
@@ -2642,12 +2656,21 @@ async function lbPintar(mismo, dir){ if(!LB.pdf) return; const tk = ++LB.render,
   cv.width = vp.width; cv.height = vp.height; cv.getContext('2d').drawImage(tmp, 0, 0); hoja.style.width = vc.width + 'px'; hoja.style.height = vc.height + 'px'; LB.vc = vc;
   if(!mismo){ hoja.classList.remove('entra', 'entraI'); void hoja.offsetWidth; hoja.classList.add(dir < 0 ? 'entraI' : 'entra'); cont.scrollTop = 0; }
   const tl = document.getElementById('lbTexto'); tl.innerHTML = ''; tl.style.setProperty('--scale-factor', vc.scale); tl.style.width = vc.width + 'px'; tl.style.height = vc.height + 'px';
-  try{ const tc = await pg.getTextContent(); if(tk !== LB.render) return; LB.txt[LB.pag] = LB.txt[LB.pag] || lbUnirTexto(tc); await pdfjsLib.renderTextLayer({ textContentSource: tc, container: tl, viewport: vc, textDivs: [] }).promise; const eoc = document.createElement('div'); eoc.className = 'endOfContent'; tl.appendChild(eoc); lbAjustarSpans(tl); }catch(e){}
+  try{ const tc = await pg.getTextContent(); if(tk !== LB.render) return; LB.txt[LB.pag] = LB.txt[LB.pag] || lbUnirTexto(tc); lbCapaTexto(tc, vc, tl); const eoc = document.createElement('div'); eoc.className = 'endOfContent'; tl.appendChild(eoc); }catch(e){}
   lbPintarMarcas(); const i = document.getElementById('lbPagIn'); if(i) i.value = LB.pag; const s = document.getElementById('lbSlider'); if(s) s.value = LB.pag; const p = document.getElementById('lbProgI'); if(p) p.style.width = (LB.pag / LB.pdf.numPages * 100) + '%';
   document.querySelectorAll('.lbToc a').forEach(a => a.classList.toggle('on', +a.dataset.p <= LB.pag && LB.pag < +(a.dataset.f || 1e9))); const pd = document.getElementById('lbPagAct'); if(pd) pd.textContent = LB.pag; const cs = document.getElementById('lbCapSel'), { cap } = lbAlcances(); if(cs && cap) cs.value = String(LB.toc.indexOf(cap)); const de = document.getElementById('lbDe'), ha = document.getElementById('lbHa'); if(de && !de.dataset.tocado){ de.value = LB.pag; ha.value = Math.min(LB.pdf.numPages, LB.pag + 9); } }
 /* Libros escaneados con OCR: la capa de texto suele traer letras mucho más altas que las visibles y la selección "salta" entre líneas. Se ajusta la altura de cada palabra al interlineado real. */
 function lbAjustarSpans(tl){ const S = [...tl.querySelectorAll('span')].filter(s => s.textContent.trim()); if(S.length < 8) return; const tops = S.map(s => s.offsetTop).sort((a, b) => a - b), d = []; for(let i = 1; i < tops.length; i++){ const x = tops[i] - tops[i - 1]; if(x > 2) d.push(x); } if(d.length < 4) return; d.sort((a, b) => a - b); const paso = d[Math.floor(d.length / 2)], max = paso * .95;
   S.forEach(s => { const hh = s.offsetHeight; if(hh > max * 1.08){ const k = max / hh; s.style.transformOrigin = '0 100%'; s.style.transform = (s.style.transform || '') + ` scaleY(${k.toFixed(3)})`; } }); }
+/* Capa de texto propia: cada palabra se coloca sobre su posición real y con la altura del renglón (no la del tipo de letra del OCR, que en libros escaneados suele ser enorme y hace que la selección salte). */
+function lbCapaTexto(tc, vc, tl){ const ctx = (LB._mc = LB._mc || document.createElement('canvas').getContext('2d')), U = pdfjsLib.Util, items = [];
+  for(const it of tc.items){ if(!it.str || !it.str.trim()){ items.push(it.hasEOL ? { br: true } : { esp: true }); continue; } const tx = U.transform(vc.transform, it.transform), fh = Math.hypot(tx[2], tx[3]), ang = Math.atan2(tx[1], tx[0]); items.push({ s: it.str, x: tx[4], y: tx[5], fh, ang, w: it.width * vc.scale * (Math.abs(ang) > .01 ? 1 : 1), eol: it.hasEOL }); }
+  const ys = [...new Set(items.filter(i => !i.br && !i.esp && Math.abs(i.ang) < .01).map(i => Math.round(i.y)))].sort((a, b) => a - b), d = []; for(let i = 1; i < ys.length; i++){ const g = ys[i] - ys[i - 1]; if(g > 3) d.push(g); } d.sort((a, b) => a - b);
+  const paso = d.length >= 3 ? d[Math.floor(d.length * .4)] : 0, frag = document.createDocumentFragment();
+  for(const i of items){ if(i.br){ frag.appendChild(document.createElement('br')); continue; } if(i.esp){ frag.appendChild(document.createTextNode(' ')); continue; } let hh = i.fh; if(paso && hh > paso * .95) hh = paso * .95; hh = Math.max(4, hh);
+    const sp = document.createElement('span'); sp.textContent = i.s; ctx.font = `${hh}px sans-serif`; const nat = ctx.measureText(i.s).width || 1, sx = i.w > 0 ? i.w / nat : 1;
+    sp.style.cssText = `left:${i.x}px;top:${i.y - hh * .82}px;font-size:${hh}px;font-family:sans-serif;line-height:1;transform-origin:0 82%;transform:${Math.abs(i.ang) > .01 ? `rotate(${i.ang}rad) ` : ''}scaleX(${sx.toFixed(4)})`; frag.appendChild(sp); if(!/\s$/.test(i.s)) frag.appendChild(document.createTextNode(' ')); if(i.eol) frag.appendChild(document.createElement('br')); }
+  tl.appendChild(frag); }
 function lbUnirTexto(tc){ let s = ''; for(const it of tc.items){ s += it.str; s += it.hasEOL ? '\n' : (it.str && !/\s$/.test(it.str) ? ' ' : ''); } return s.replace(/[ \t]+/g, ' ').replace(/-\n(?=[a-záéíóúñ])/g, '').trim(); }
 
 /* ---------- marcas: resaltar, subrayar, notas, áreas ---------- */
@@ -2784,6 +2807,54 @@ const _blAbrirLB2 = blAbrir;
 blAbrir = async function(id){ const pr = _blAbrirLB2.apply(this, arguments); setTimeout(() => { const g = document.querySelector('#blLector .lbHerrs'); if(g && !document.getElementById('lbOjoB')){ g.insertAdjacentHTML('afterbegin', '<button class="lbB" id="lbOjoB" onclick="lbOjos(this)" title="Descanso de la vista: luz cálida, brillo y pausas">👁️ Descanso</button><button class="lbB" id="lbEnfB" onclick="lbEnfoque()" title="Modo enfoque: solo la página (Z)">◎ Enfoque</button>'); } lbLadoAplicar(); lbvAplicar();
     const o = document.getElementById('blLector'); if(o && !o.dataset.enf){ o.dataset.enf = 1; o.addEventListener('mousemove', e => o.classList.toggle('verBarra', e.clientY < 70)); } }, 0); return pr; };
 document.addEventListener('keydown', e => { if(!document.getElementById('blLector') || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) return; if(e.key === 'z' || e.key === 'Z') lbEnfoque(); else if(e.key === '[') lbLado('izq'); });
+
+/* ===== Lector: leer en voz alta con la voz femenina más natural disponible ===== */
+const LV = Object.assign({ voz: '', vel: 0.95, tono: 1.04, on: false, i: 0, frases: [], pag: 0 }, JSON.parse(localStorage.getItem('lechem_lb_voz') || '{}'), { on: false, i: 0, frases: [] });
+function lvGuardar(){ const { voz, vel, tono } = LV; localStorage.setItem('lechem_lb_voz', JSON.stringify({ voz, vel, tono })); }
+const LV_FEM = /dalia|elvira|paloma|salom|elena|camila|ximena|paulina|m[oó]nica|marisol|laura|helena|sabina|lupe|pen[eé]lope|isabel|valentina|renata|francisca|catalina|andrea|beatriz|carlota|lucia|luc[ií]a|abril|vera|irene|triana|larissa|estrella|marta|google espa|female|mujer|karina|ana\b|sof[ií]a|yolanda|nuria|teresa|emilia/i;
+const LV_MASC = /jorge|pablo|diego|ra[uú]l|[aá]lvaro|gonzalo|tom[aá]s|juan|carlos|alonso|andr[eé]s\b|gerardo|jos[eé]|luis|mateo|federico|emilio|lorenzo|manuel|male|hombre|enrique|alberto|arnau|dario|rodrigo|sergio|tito|nil\b/i;
+function lvPuntaje(v){ if(!/^es/i.test(v.lang)) return -1; let p = 0; const n = v.name;
+  if(/natural|neural|online|premium|enhanced|mejorad/i.test(n)) p += 50; if(/google/i.test(n)) p += 18; if(LV_FEM.test(n)) p += 30; if(LV_MASC.test(n)) p -= 60;
+  if(/es[-_](MX|US|419|EC|CO|PE|AR|CL|VE)/i.test(v.lang)) p += 12; else if(/es[-_]ES/i.test(v.lang)) p += 6; if(/dalia|paloma|elvira|salom/i.test(n)) p += 8; if(!v.localService) p += 3; return p; }
+function lvVoces(){ return speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)).sort((a, b) => lvPuntaje(b) - lvPuntaje(a)); }
+function lvVoz(){ const V = lvVoces(); return V.find(v => v.name === LV.voz) || V[0] || null; }
+if('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { const s = document.getElementById('lvVozSel'); if(s) lvPintarVoces(); };
+function lvPintarVoces(){ const s = document.getElementById('lvVozSel'); if(!s) return; const V = lvVoces(), act = lvVoz(); s.innerHTML = V.length ? V.map(v => `<option value="${lbE(v.name)}" ${act && v.name === act.name ? 'selected' : ''}>${lvPuntaje(v) >= 80 ? '★ ' : ''}${lbE(v.name.replace(/Microsoft |Online |\(Natural\)| - Spanish.*$/g, '').trim())} · ${v.lang}</option>`).join('') : '<option>Sin voces en español en este navegador</option>'; }
+function lvFrasesPagina(){ const tl = document.getElementById('lbTexto'), S = tl ? [...tl.querySelectorAll('span')] : []; let txt = '', map = [];
+  S.forEach(s => { const t = s.textContent.replace(/\s+/g, ' ').trim(); if(!t) return; const a = txt.length; txt += (txt && !/[\s]$/.test(txt) ? ' ' : '') ; const ini = txt.length; txt += t; map.push({ s, a: ini, b: txt.length }); });
+  txt = txt.replace(/(\w)- (\w)/g, '$1$2');
+  const F = []; const re = /[^.!?;:…»]+[.!?;:…»]*["»”)]*\s*/g; let m; while((m = re.exec(txt))){ const t = m[0].trim(); if(t.length > 1) F.push({ t, a: m.index, b: m.index + m[0].length }); }
+  const out = []; F.forEach(f => { if(f.t.length < 260){ out.push(f); return; } const partes = f.t.split(/(?<=,)\s+/); let off = f.a, buf = '', ba = f.a; partes.forEach(p => { if((buf + ' ' + p).length > 220 && buf){ out.push({ t: buf.trim(), a: ba, b: off }); buf = ''; ba = off; } buf += (buf ? ' ' : '') + p; off += p.length + 1; }); if(buf) out.push({ t: buf.trim(), a: ba, b: f.b }); });
+  out.forEach(f => { f.spans = map.filter(x => x.b > f.a && x.a < f.b).map(x => x.s); }); return out; }
+async function lvPrepararPagina(desdeSpan){ LV.pag = LB.pag; let F = lvFrasesPagina(); if(!F.length){ const t = await lbTextoPag(LB.pag, true); F = (t.match(/[^.!?;:…]+[.!?;:…]*\s*/g) || []).map(x => ({ t: x.trim(), spans: [] })).filter(x => x.t.length > 1); }
+  F = F.filter(f => !/^\d{1,4}$/.test(f.t)); LV.frases = F; LV.i = 0; if(desdeSpan){ const k = F.findIndex(f => f.spans.includes(desdeSpan)); if(k >= 0) LV.i = k; } }
+function lvMarcar(){ document.querySelectorAll('#lbTexto .lvLee').forEach(s => s.classList.remove('lvLee')); const f = LV.frases[LV.i]; if(!f) return; f.spans.forEach(s => s.classList.add('lvLee')); const s0 = f.spans[0]; if(s0){ const c = document.getElementById('lbCont'), r = s0.getBoundingClientRect(), rc = c.getBoundingClientRect(); if(r.top < rc.top + 60 || r.bottom > rc.bottom - 90) c.scrollBy({ top: r.top - rc.top - rc.height / 3, behavior: 'smooth' }); } const t = document.getElementById('lvTxt'); if(t) t.textContent = f.t; }
+function lvHablar(){ if(!LV.on) return; const f = LV.frases[LV.i]; if(!f){ lvSiguientePagina(); return; } lvMarcar(); const u = new SpeechSynthesisUtterance(f.t), v = lvVoz(); if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'es-MX'; u.rate = LV.vel; u.pitch = LV.tono;
+  u.onend = () => { if(!LV.on || LV._salto) { LV._salto = false; return; } LV.i++; lvHablar(); }; u.onerror = e => { if(e.error === 'interrupted' || e.error === 'canceled') return; LV.i++; lvHablar(); }; LV._u = u; speechSynthesis.speak(u); lvPintarBarra(); }
+async function lvSiguientePagina(){ if(!LB.pdf || LB.pag >= LB.pdf.numPages){ lvParar(); toast('Fin del libro.', 'info'); return; } lbIr(LB.pag + 1); await new Promise(r => setTimeout(r, 900)); for(let k = 0; k < 20 && !document.querySelector('#lbTexto span') ; k++) await new Promise(r => setTimeout(r, 250)); await lvPrepararPagina(); lvHablar(); }
+async function lvPlay(desdeSpan){ if(!('speechSynthesis' in window)){ toast('Este navegador no puede leer en voz alta.', 'error'); return; } lvAbrirBarra();
+  if(LV.on && !desdeSpan){ if(speechSynthesis.paused){ speechSynthesis.resume(); LV.pausa = false; } else { speechSynthesis.pause(); LV.pausa = true; } lvPintarBarra(); return; }
+  speechSynthesis.cancel(); LV.on = true; LV.pausa = false; if(desdeSpan || LV.pag !== LB.pag || !LV.frases.length) await lvPrepararPagina(desdeSpan); lvHablar(); lvKeepAlive(); }
+function lvParar(){ LV.on = false; LV.pausa = false; try{ speechSynthesis.cancel(); }catch(e){} document.querySelectorAll('#lbTexto .lvLee').forEach(s => s.classList.remove('lvLee')); lvPintarBarra(); }
+function lvSaltar(d){ if(!LV.on) return; LV._salto = true; speechSynthesis.cancel(); LV.i = Math.max(0, Math.min(LV.frases.length, LV.i + d)); setTimeout(() => { LV._salto = false; lvHablar(); }, 60); }
+function lvKeepAlive(){ clearInterval(LV._ka); LV._ka = setInterval(() => { if(!LV.on){ clearInterval(LV._ka); return; } if(speechSynthesis.speaking && !speechSynthesis.paused && !LV.pausa){ speechSynthesis.pause(); speechSynthesis.resume(); } }, 12000); }
+function lvAbrirBarra(){ if(document.getElementById('lvBar')) return; const b = document.createElement('div'); b.id = 'lvBar'; b.className = 'lvBar'; document.getElementById('blLector').appendChild(b);
+  b.innerHTML = `<div class="lvOnda"><i></i><i></i><i></i><i></i><i></i></div><div class="lvCen"><div class="lvCtl"><button onclick="lvSaltar(-1)" title="Frase anterior">⏮</button><button class="lvPlay" id="lvPlayB" onclick="lvPlay()">▶</button><button onclick="lvSaltar(1)" title="Frase siguiente">⏭</button><button onclick="lvParar()" title="Detener">⏹</button></div><div class="lvTxt" id="lvTxt">Toca ▶ para escuchar desde esta página, o selecciona una palabra y elige «🔊 Leer desde aquí».</div></div>
+    <div class="lvAj"><label>Voz <select id="lvVozSel"></select></label><label>Velocidad <input type="range" min="0.6" max="1.6" step="0.05" value="${LV.vel}" id="lvVel"><output>${LV.vel.toFixed(2)}×</output></label><label>Tono <input type="range" min="0.8" max="1.3" step="0.02" value="${LV.tono}" id="lvTono"></label><button class="lvProbar" onclick="lvProbar()">Probar voz</button></div><button class="lvX" onclick="lvCerrarBarra()" title="Cerrar">✕</button>`;
+  lvPintarVoces(); b.querySelector('#lvVozSel').onchange = e => { LV.voz = e.target.value; lvGuardar(); if(LV.on){ lvSaltar(0); } };
+  b.querySelector('#lvVel').oninput = e => { LV.vel = +e.target.value; b.querySelector('output').textContent = LV.vel.toFixed(2) + '×'; lvGuardar(); }; b.querySelector('#lvVel').onchange = () => { if(LV.on) lvSaltar(0); };
+  b.querySelector('#lvTono').oninput = e => { LV.tono = +e.target.value; lvGuardar(); }; b.querySelector('#lvTono').onchange = () => { if(LV.on) lvSaltar(0); }; }
+function lvCerrarBarra(){ lvParar(); const b = document.getElementById('lvBar'); if(b) b.remove(); }
+function lvProbar(){ if(LV.on) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance('Hola. Soy tu lectora. Te acompaño a leer este libro con calma.'), v = lvVoz(); if(v){ u.voice = v; u.lang = v.lang; } u.rate = LV.vel; u.pitch = LV.tono; speechSynthesis.speak(u); }
+function lvPintarBarra(){ const b = document.getElementById('lvBar'); if(!b) return; b.classList.toggle('activo', LV.on && !LV.pausa); const p = document.getElementById('lvPlayB'); if(p) p.textContent = LV.on && !LV.pausa ? '⏸' : '▶'; }
+/* botón en la barra y en la selección */
+const _blAbrirLV = blAbrir;
+blAbrir = async function(id){ lvParar(); const pr = _blAbrirLV.apply(this, arguments); setTimeout(() => { const g = document.querySelector('#blLector .lbHerrs'); if(g && !document.getElementById('lvB')) g.insertAdjacentHTML('afterbegin', '<button class="lbB lvB" id="lvB" onclick="lvPlay()" title="Escuchar el libro en voz alta">🔊 Escuchar</button>'); }, 0); return pr; };
+const _lbCerrarLV = lbCerrar; lbCerrar = function(){ lvParar(); return _lbCerrarLV.apply(this, arguments); };
+const _lbBarraLV = lbBarra;
+lbBarra = function(sel){ _lbBarraLV(sel); const b = document.getElementById('lbSelBar'); if(!b) return; const rg = getSelection().rangeCount ? getSelection().getRangeAt(0) : null; let sp = rg && rg.startContainer; sp = sp && (sp.nodeType === 3 ? sp.parentNode : sp); if(sp && sp.closest) sp = sp.closest('#lbTexto span');
+  LV._desde = sp || null; b.insertAdjacentHTML('beforeend', '<button onmousedown="event.preventDefault()" onclick="const s=LV._desde; getSelection().removeAllRanges(); lbBarraOff(); lvPlay(s || true)">🔊 Leer desde aquí</button>'); };
+document.addEventListener('keydown', e => { if(!document.getElementById('blLector') || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) return; if(e.key === 'p' || e.key === 'P') lvPlay(); });
 
 </script>
 </body>
