@@ -892,7 +892,7 @@ body.lechem a{color:inherit}
 .lbIzq,.lbDer{overflow:auto;background:#fff;color:#1f2937;min-width:0}.lbIzq{border-right:1px solid #e5e7eb}.lbDer{border-left:1px solid #e5e7eb}
 .lbM-noche .lbIzq,.lbM-noche .lbDer{background:#111827;color:#e5e7eb;border-color:#1f2937}
 .lbCont{position:relative;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:20px 35px 70px}
-.lbMsg{margin:auto;color:#6b7280}
+.lbMsg{margin:auto;align-self:center;color:#6b7280}.lbCont:has(.lbMsg) .lbHoja,.lbCont:has(.lbMsg) .lbFlecha{display:none}.lbDañado{max-width:460px;background:#fff;color:#1f2937;border-radius:16px;padding:22px 24px;box-shadow:0 10px 30px rgba(0,0,0,.15);font-size:14px;line-height:1.55}.lbDañado b{font-size:17px}
 .lbHoja{position:relative;box-shadow:0 10px 40px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.04);background:#fff;flex:0 0 auto}
 .lbHoja.entra{animation:lbEntra .35s ease-out}.lbHoja.entraI{animation:lbEntraI .35s ease-out}
 @keyframes lbEntra{from{opacity:.2;transform:translateX(30px)}to{opacity:1;transform:none}}@keyframes lbEntraI{from{opacity:.2;transform:translateX(-30px)}to{opacity:1;transform:none}}
@@ -1710,10 +1710,14 @@ async function blInfo(bytes){ const pdf = await pdfjsLib.getDocument({ data: byt
 async function blLibPdfLib(){ if(window.PDFLib) return; await new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'; s.onload = ok; s.onerror = () => ko(new Error('no se pudo cargar el compresor (pdf-lib)')); document.head.appendChild(s); }); }
 const BL_NIV = { calidad: { max: 2400, q: 0.82, dpi: 200, qr: 0.72 }, equilibrado: { max: 1800, q: 0.72, dpi: 150, qr: 0.62 }, maximo: { max: 1400, q: 0.6, dpi: 120, qr: 0.55 } };
 async function blComprimir(orig, nivel, info, prog){ const N = BL_NIV[nivel] || BL_NIV.equilibrado, cand = [{ bytes: orig, metodo: 'original' }];
-  try{ prog('Optimizando imágenes y estructura…', 0); cand.push({ bytes: await blOptimizar(orig, N, p => prog('Optimizando imágenes…', p * (info.escaneado ? 0.5 : 1))), metodo: 'imágenes y estructura optimizadas' }); }catch(e){ console.warn('optimizar', e); }
+  const cifrado = blEsCifrado(orig); /* PDF protegido: pdf-lib no sabe re-cifrarlo y lo dañaría, así que no se toca su estructura */
+  if(!cifrado) try{ prog('Optimizando imágenes y estructura…', 0); cand.push({ bytes: await blOptimizar(orig, N, p => prog('Optimizando imágenes…', p * (info.escaneado ? 0.5 : 1))), metodo: 'imágenes y estructura optimizadas' }); }catch(e){ console.warn('optimizar', e); }
   const mejor0 = Math.min(...cand.map(c => c.bytes.length));
   if(info.escaneado || (nivel === 'maximo' && mejor0 > orig.length * 0.7 && info.paginas <= 600)){ try{ cand.push({ bytes: await blRasterizar(info.pdf, N, p => prog('Comprimiendo páginas escaneadas…', 0.5 + p * 0.5)), metodo: 'páginas escaneadas recomprimidas' }); }catch(e){ console.warn('rasterizar', e); } }
-  cand.sort((a, b) => a.bytes.length - b.bytes.length); return cand[0]; }
+  cand.sort((a, b) => a.bytes.length - b.bytes.length);
+  for(const c of cand){ if(c.metodo === 'original') return c; try{ prog('Comprobando que el libro abre bien…', 1); const d = await pdfjsLib.getDocument({ data: c.bytes.slice() }).promise, ok = d.numPages === info.paginas; if(ok) await d.getPage(1); d.destroy(); if(ok) return c; }catch(e){ console.warn('candidato descartado', c.metodo, e); } }
+  return { bytes: orig, metodo: 'original' }; }
+function blEsCifrado(b){ try{ const n = b.length, partes = [b.subarray(0, Math.min(n, 2e6)), b.subarray(Math.max(0, n - 2e6))], dec = new TextDecoder('latin1'); return partes.some(p => /\/Encrypt[\s\/<]/.test(dec.decode(p))); }catch(e){ return false; } }
 async function blOptimizar(orig, N, prog){ await blLibPdfLib(); const { PDFDocument, PDFName, PDFNumber, PDFRawStream, PDFArray } = PDFLib, doc = await PDFDocument.load(orig, { ignoreEncryption: true, updateMetadata: false }), ctx = doc.context, objs = ctx.enumerateIndirectObjects(); let k = 0;
   const nombre = v => v && v.asString ? v.asString() : v && v.encodedName ? v.encodedName : String(v || '');
   for(const [ref, obj] of objs){ k++; if(k % 25 === 0){ prog(k / objs.length); await new Promise(r => setTimeout(r, 0)); } if(!(obj instanceof PDFRawStream)) continue; const d = obj.dict; if(nombre(d.get(PDFName.of('Subtype'))) !== '/Image') continue;
@@ -2590,7 +2594,9 @@ blAbrir = async function(id){ const l = BL.libros.find(x => x.id === id); if(!l)
   const cont = document.getElementById('lbCont'); cont.addEventListener('mouseup', lbAlSoltar); cont.addEventListener('touchend', () => setTimeout(lbAlSoltar, 50)); cont.addEventListener('wheel', e => { if(e.ctrlKey){ e.preventDefault(); lbZoom(e.deltaY < 0 ? 1 : -1); } }, { passive: false });
   lbAreaInit();
   try{ const bytes = await blBajar(l, p => { const m = document.getElementById('lbMsg'); if(m) m.textContent = `Descargando… ${Math.round(p * 100)} %`; });
-    LB.pdf = await pdfjsLib.getDocument({ data: bytes.slice() }).promise; const n = LB.pdf.numPages; document.getElementById('lbPagN').textContent = '/ ' + n; document.getElementById('lbSlider').max = n;
+    const tarea = pdfjsLib.getDocument({ data: bytes.slice() }); let intentos = 0; tarea.onPassword = (dar, motivo) => { intentos++; const c = intentos <= 3 ? prompt(motivo === 2 ? 'Contraseña incorrecta. Inténtalo de nuevo:' : 'Este PDF pide contraseña. Escríbela (o cancela):', '') : null; if(c) dar(c); else tarea.destroy(); };
+    try{ LB.pdf = await tarea.promise; }catch(e){ if(/password|destroy|Worker was destroyed/i.test(String(e && (e.message || e.name)))){ const m = document.getElementById('lbMsg'); if(m) m.innerHTML = `<div class="lbDañado"><b>🔒 No se pudo abrir este libro</b><p>Este PDF venía protegido y la compresión que se hizo al subirlo lo dañó. Ya lo corregí: ahora los PDF protegidos se guardan sin modificarlos.</p><p>Elimínalo de tu biblioteca y vuelve a subirlo desde tu computador.</p><div class="lbAccs"><button class="btn primary" onclick="lbCerrar(); blEliminar('${id}')">🗑 Eliminar para volver a subirlo</button><button class="btn" onclick="lbCerrar()">Volver</button></div></div>`; return; } throw e; }
+    const n = LB.pdf.numPages; document.getElementById('lbPagN').textContent = '/ ' + n; document.getElementById('lbSlider').max = n;
     const nube = await lbBajarNube(id); if(nube && (nube.t || 0) > (LB.d.t || 0)) LB.d = Object.assign(LB.d, nube, { anot: nube.anot || [], ia: nube.ia || {} });
     const pag = Math.max(1, Math.min(n, (LB.d.t ? LB.d.pag : 0) || l.pagina || 1)); LB.pag = pag; LB.d.pag = pag;
     document.getElementById('lbMsg').remove(); await lbPintar(); if(pag > 1) toast(`📖 Continúas donde te quedaste: página ${pag}.`, 'info', 3000);
