@@ -866,7 +866,153 @@ body.lechem a{color:inherit}
 @media(max-width:760px){.smApp{grid-template-columns:1fr}.smLista{position:static;max-height:none}.smDoc{padding:16px}.tlTablero{grid-template-columns:1fr}}
 .tlAuto{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--lc-sub);cursor:pointer;margin:6px 0}
 .lcDiccTabs{margin-bottom:6px}.lcEs ol{padding-left:20px}.lcEs li{margin:4px 0}
+#bbSelBar.bbSelBar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:7000;max-width:min(980px,calc(100vw - 24px));background:#1f2937;color:#fff;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.35);padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font:13px Inter,system-ui,sans-serif}
+.bbSelRef{display:flex;align-items:center;gap:8px}.bbSelRef b{font-size:14px;color:#fde68a}
+.bbSelGrp{display:flex;align-items:center;gap:5px}.bbSelGrp>span{font-size:11.5px;opacity:.75;margin-right:2px;white-space:nowrap}
+.bbSelBar .bbSw{width:22px;height:22px}.bbSelBar .bbSw.on{box-shadow:0 0 0 2px #fde68a}
+.bbSwU{background:transparent!important;position:relative}.bbSwU::after{content:"";position:absolute;left:3px;right:3px;bottom:5px;height:3px;border-radius:2px;background:var(--u)}
+.bbSelBar .bbEst{min-width:28px;font-size:14px;padding:3px 6px}.bbSelBar .bbEst.on,.bbSelAcc button.on{background:#c8962e}
+.bbSelAcc{flex-wrap:wrap}.bbSelAcc button{font-size:12.5px}
+.bbSelX{margin-left:auto}
+.bbPinIc{font-style:normal;font-size:.75em;margin-right:2px}
+@media(max-width:700px){#bbSelBar.bbSelBar{bottom:8px;padding:8px}.bbSelGrp>span{display:none}}
 .lcFechasTop{margin:12px 0 0}
+/* ===== Panel lateral de la Biblia: contraer / expandir / redimensionar ===== */
+.bbCuerpo{grid-template-columns:minmax(0,1fr) var(--bbladow,400px);transition:grid-template-columns .35s cubic-bezier(.2,.8,.2,1)}
+.bbCuerpo.ladoMin{grid-template-columns:minmax(0,1fr) 62px}
+.bbLado{position:relative}
+.bbRes{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:5}
+.bbRes::after{content:'';position:absolute;left:4px;top:50%;width:3px;height:44px;margin-top:-22px;border-radius:3px;background:var(--bbln);transition:.2s}
+.bbRes:hover::after,.bbRes.on::after{background:var(--bbac);height:80px;margin-top:-40px}
+.bbLadoCab{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--bbln);font:700 12px Inter,sans-serif;color:var(--bbsub);text-transform:uppercase;letter-spacing:.08em}
+.bbLadoCab b{flex:1;color:var(--bbac);text-transform:none;letter-spacing:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbLadoCab button{border:1px solid var(--bbln);background:transparent;color:var(--bbsub);border-radius:8px;padding:3px 8px;cursor:pointer;font-size:13px;line-height:1.2;transition:.15s}
+.bbLadoCab button:hover{background:var(--bbac);color:#fff;border-color:var(--bbac)}
+.bbTabs{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))!important;transition:max-height .3s;overflow:hidden}
+.bbTabs button{transition:transform .15s,background .15s,color .15s;border-radius:10px 10px 0 0}
+.bbTabs button:hover{background:color-mix(in srgb,var(--bbac) 9%,transparent);color:var(--bbac);transform:translateY(-1px)}
+.bbTabs button span{transition:transform .2s}
+.bbTabs button:hover span{transform:scale(1.18)}
+.bbLado.tabsMin .bbTabs button{font-size:0;gap:0;padding:8px 2px}
+.bbLado.tabsMin .bbTabs{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))!important}
+.bbPanel{animation:bbPanIn .28s ease-out}
+@keyframes bbPanIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.ladoMin .bbLado .bbLadoCab b,.ladoMin .bbLado .bbPanel,.ladoMin .bbLado .bbRes{display:none}
+.ladoMin .bbLado .bbLadoCab{justify-content:center;padding:7px 4px}
+.ladoMin .bbLado .bbLadoCab button:not(.bbLadoT){display:none}
+.ladoMin .bbLado .bbTabs{display:flex!important;flex-direction:column;overflow:auto;border:0}
+.ladoMin .bbLado .bbTabs button{font-size:0;padding:9px 0;border-bottom:0;border-left:3px solid transparent;border-radius:0}
+.ladoMin .bbLado .bbTabs button.on{border-left-color:var(--bbac);background:color-mix(in srgb,var(--bbac) 10%,transparent)}
+.ladoMin .bbLado .bbTabs button span{font-size:19px}
+@media(max-width:1100px){.bbCuerpo,.bbCuerpo.ladoMin{grid-template-columns:1fr}.bbRes{display:none}.ladoMin .bbLado .bbTabs{flex-direction:row;flex-wrap:wrap;justify-content:center}}
+/* ===== Ajustes del texto bíblico ===== */
+.bbCol{font-family:var(--bbff,'Noto Serif'),Georgia,serif!important;text-align:var(--bbal,left);line-height:var(--bblh,1.75)!important;hyphens:var(--bbhy,manual);-webkit-hyphens:var(--bbhy,manual)}
+.bbCab h2{font-family:var(--bbff,'Noto Serif'),Georgia,serif}
+.bbTxPop{position:absolute;z-index:60;width:320px;background:var(--bbbg,#fff);color:inherit;border:1px solid var(--bbln);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.18);padding:14px;font:13px Inter,sans-serif;animation:bbPanIn .2s ease-out}
+.bbTxPop h4{margin:10px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--bbsub)}
+.bbTxPop h4:first-child{margin-top:0}
+.bbSeg{display:flex;gap:4px;flex-wrap:wrap}
+.bbSeg button{flex:1;min-width:0;border:1px solid var(--bbln);background:transparent;color:inherit;border-radius:8px;padding:6px 4px;cursor:pointer;font-size:12px}
+.bbSeg button.on{background:var(--bbac);border-color:var(--bbac);color:#fff}
+.bbFuentes{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.bbFuentes button{border:1px solid var(--bbln);background:transparent;color:inherit;border-radius:8px;padding:7px 6px;cursor:pointer;font-size:15px;text-align:left}
+.bbFuentes button.on{border-color:var(--bbac);box-shadow:0 0 0 2px color-mix(in srgb,var(--bbac) 30%,transparent)}
+.bbFuentes small{display:block;font:10px Inter,sans-serif;color:var(--bbsub)}
+.bbRango{display:flex;align-items:center;gap:8px}.bbRango input{flex:1;accent-color:var(--bbac)}.bbRango output{min-width:38px;text-align:right;font-weight:700}
+.bbTxMuestra{margin-top:10px;padding:8px 10px;border-radius:8px;background:rgba(127,127,127,.07);font-family:var(--bbff,'Noto Serif'),serif;text-align:var(--bbal,left);line-height:var(--bblh,1.75);max-height:110px;overflow:hidden}
+
+/* ===== Diapositivas ===== */
+.dpOv{position:fixed;inset:0;z-index:9000;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.dpEscena{position:relative;--u:10px;cursor:pointer}
+.dpOv.editando .dpEscena{cursor:text}
+.dpSlide{position:absolute;inset:0;overflow:hidden;color:var(--tx);font-family:var(--fnt),Inter,system-ui,sans-serif;container-type:size}
+.dpFondo{position:absolute;inset:0;background:linear-gradient(130deg,var(--c1),var(--c2) 40%,var(--c3) 75%,var(--c4));background-size:220% 220%;animation:dpGrad 18s ease infinite}
+@keyframes dpGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.dpBlob{position:absolute;border-radius:50%;filter:blur(calc(var(--u)*5));opacity:.55;mix-blend-mode:screen;animation:dpFlota 16s ease-in-out infinite alternate}
+.dpT-minimal .dpBlob,.dpT-pergamino .dpBlob{mix-blend-mode:multiply;opacity:.35}
+.dpBlob.b1{width:calc(var(--u)*45);height:calc(var(--u)*45);background:var(--c3);top:-18%;right:-10%}
+.dpBlob.b2{width:calc(var(--u)*35);height:calc(var(--u)*35);background:var(--c4);bottom:-20%;left:-8%;animation-duration:21s}
+.dpBlob.b3{width:calc(var(--u)*22);height:calc(var(--u)*22);background:var(--ac);top:40%;left:45%;opacity:.18;animation-duration:25s}
+@keyframes dpFlota{0%{transform:translate(0,0) scale(1)}50%{transform:translate(calc(var(--u)*4),calc(var(--u)*-3)) scale(1.12)}100%{transform:translate(calc(var(--u)*-3),calc(var(--u)*2)) scale(.95)}}
+.dpEst{position:absolute;width:calc(var(--u)*.18*var(--s));height:calc(var(--u)*.18*var(--s));border-radius:50%;background:#fff;box-shadow:0 0 calc(var(--u)*.6) #fff;animation:dpBrilla 3s ease-in-out infinite}
+@keyframes dpBrilla{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+.dpChispa{position:absolute;bottom:-5%;width:calc(var(--u)*.35);height:calc(var(--u)*.35);border-radius:50%;background:#fde047;box-shadow:0 0 calc(var(--u)*1) #f97316;animation:dpSube 6s linear infinite}
+@keyframes dpSube{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(calc(var(--u)*-60)) translateX(calc(var(--u)*3));opacity:0}}
+.dpOndas{position:absolute;left:0;right:0;bottom:0;width:100%;height:32%;animation:dpOla 12s ease-in-out infinite alternate}
+@keyframes dpOla{to{transform:translateX(calc(var(--u)*-3)) scaleY(1.15)}}
+.dpCont{position:absolute;inset:0;padding:calc(var(--u)*6) calc(var(--u)*8);display:flex;flex-direction:column;justify-content:center}
+.dpPie{position:absolute;right:calc(var(--u)*2.5);bottom:calc(var(--u)*1.8);font-size:calc(var(--u)*1.1);color:var(--sub);opacity:.7;font-family:Inter,sans-serif;letter-spacing:.1em}
+.a{opacity:0;animation:dpEntra .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0)*.18s + .1s)}
+@keyframes dpEntra{from{opacity:0;transform:translateY(calc(var(--u)*2.5));filter:blur(calc(var(--u)*.6))}to{opacity:1;transform:none;filter:none}}
+.dpIco{font-size:calc(var(--u)*6);line-height:1;margin-bottom:calc(var(--u)*1.5);filter:drop-shadow(0 calc(var(--u)*.6) calc(var(--u)*1.5) rgba(0,0,0,.35))}
+.dpIco.a{animation-name:dpPop}
+@keyframes dpPop{0%{opacity:0;transform:scale(.3) rotate(-15deg)}70%{opacity:1;transform:scale(1.12) rotate(4deg)}100%{opacity:1;transform:none}}
+.dpPortada,.dpCierre,.dpCita,.dpPreg,.dpApl{text-align:center;display:flex;flex-direction:column;align-items:center}
+.dpLinea{width:calc(var(--u)*10);height:calc(var(--u)*.35);border-radius:9px;background:linear-gradient(90deg,transparent,var(--ac),transparent);margin-bottom:calc(var(--u)*2.5)}
+.dpLinea.a{animation-name:dpLin}
+@keyframes dpLin{from{opacity:0;width:0}to{opacity:1;width:calc(var(--u)*10)}}
+.dpTitXL{font-size:calc(var(--u)*6.4);font-weight:800;line-height:1.05;margin:0;letter-spacing:-.02em;text-shadow:0 calc(var(--u)*.4) calc(var(--u)*2) rgba(0,0,0,.25);max-width:90%}
+.dpT-trigo .dpTitXL,.dpT-noche .dpTitXL,.dpT-pergamino .dpTitXL{font-weight:700;font-size:calc(var(--u)*7)}
+.dpTitL{font-size:calc(var(--u)*4.2);font-weight:700;line-height:1.18;margin:0;max-width:88%}
+.dpTit{font-size:calc(var(--u)*4);font-weight:800;line-height:1.1;margin:0 0 calc(var(--u)*2.2)}
+.dpSub{margin-top:calc(var(--u)*2.2);font-size:calc(var(--u)*2.2);color:var(--sub);letter-spacing:.06em}
+.dpKicker{font-size:calc(var(--u)*1.5);text-transform:uppercase;letter-spacing:.3em;color:var(--ac);font-weight:700;margin-bottom:calc(var(--u)*2.2);font-family:Inter,sans-serif}
+.dpCuerpo{margin-top:calc(var(--u)*2);font-size:calc(var(--u)*2.4);color:var(--sub);line-height:1.4;max-width:80%}
+.dpRef{margin-top:calc(var(--u)*2.4);font-size:calc(var(--u)*1.9);color:var(--ac);font-weight:700;letter-spacing:.08em;font-family:Inter,sans-serif}
+.dpTexto{position:relative;padding-left:calc(var(--u)*7)}
+.dpComilla{position:absolute;left:calc(var(--u)*-1);top:calc(var(--u)*-9);font-size:calc(var(--u)*22);line-height:1;color:var(--ac);opacity:.35;font-family:'Cormorant Garamond',Georgia,serif}
+.dpVerso{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:calc(var(--u)*3.4);line-height:1.38;max-height:calc(var(--u)*36);overflow:hidden}
+.dpTexto .dpRef{text-align:right}
+.dpPunto{display:flex;align-items:center;gap:calc(var(--u)*5)}
+.dpNum{flex:0 0 auto;font-family:'Cormorant Garamond',Georgia,serif;font-size:calc(var(--u)*17);font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:calc(var(--u)*.25) var(--ac);background:linear-gradient(180deg,var(--ac),transparent 120%);-webkit-background-clip:text;background-clip:text;min-width:calc(var(--u)*18);text-align:center}
+.dpNum.a{animation-name:dpNumE}
+@keyframes dpNumE{from{opacity:0;transform:translateX(calc(var(--u)*-5)) scale(.8)}to{opacity:1;transform:none}}
+.dpPuntoC{flex:1;border-left:calc(var(--u)*.3) solid color-mix(in srgb,var(--ac) 60%,transparent);padding-left:calc(var(--u)*4)}
+.dpLista{list-style:none;margin:0;padding:0}
+.dpLista li{position:relative;padding-left:calc(var(--u)*3);margin:calc(var(--u)*1.3) 0;font-size:calc(var(--u)*2.5);color:var(--sub);line-height:1.35}
+.dpLista li::before{content:'';position:absolute;left:0;top:.5em;width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);border-radius:50%;background:var(--ac);box-shadow:0 0 calc(var(--u)*1.2) var(--ac)}
+.dpRefP{margin-top:calc(var(--u)*2.4);font-size:calc(var(--u)*1.8);color:var(--ac);font-weight:600}
+.dpChecks{display:flex;flex-direction:column;gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*1);width:78%;text-align:left}
+.dpCheck{display:flex;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*1.5) calc(var(--u)*2.4);border-radius:calc(var(--u)*1.4);background:color-mix(in srgb,var(--tx) 9%,transparent);border:1px solid color-mix(in srgb,var(--tx) 18%,transparent);backdrop-filter:blur(8px);font-size:calc(var(--u)*2.3)}
+.dpCheck span{flex:0 0 auto;width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--c1,#111);font-weight:900;font-size:calc(var(--u)*1.9)}
+.dpPregM{font-family:'Cormorant Garamond',Georgia,serif;font-size:calc(var(--u)*14);line-height:.9;font-weight:700;color:var(--ac)}
+.dpPregM.a{animation:dpEntra .9s forwards,dpLatido 2.6s ease-in-out 1.2s infinite}
+@keyframes dpLatido{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.dpCita .dpTitL{font-family:var(--fnt),Georgia,serif}
+[contenteditable=true]{outline:2px dashed color-mix(in srgb,var(--ac) 80%,transparent);outline-offset:6px;border-radius:6px;cursor:text}
+.dpOv.editando .a{opacity:1;animation:none}
+.dpBarra{position:absolute;left:50%;bottom:22px;transform:translate(-50%,20px);display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:14px;background:rgba(15,23,42,.82);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transition:.3s;z-index:3;flex-wrap:nowrap;justify-content:center;max-width:98vw;white-space:nowrap}
+.dpOv.ui .dpBarra,.dpOv.editando .dpBarra{opacity:1;transform:translate(-50%,0)}
+.dpBarra button,.dpBarra select{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:9px;padding:7px 11px;font:600 13px Inter,sans-serif;cursor:pointer}
+.dpBarra select option{color:#111}
+.dpBarra button:hover{background:rgba(255,255,255,.22)}
+.dpBarra span{color:#cbd5e1;font:600 13px Inter,sans-serif;min-width:54px;text-align:center}
+.dpProg{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.1);z-index:3}
+.dpProg i{display:block;height:100%;background:linear-gradient(90deg,#a78bfa,#f472b6,#fde68a);transition:width .5s}
+.dpNotasP{position:absolute;left:20px;top:20px;width:min(380px,40vw);max-height:60vh;overflow:auto;background:rgba(15,23,42,.9);color:#e2e8f0;padding:14px 16px;border-radius:14px;font:15px/1.5 Inter,sans-serif;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.dpNotasP b{display:block;margin-bottom:6px;color:#fde68a}
+.dpMinis{position:absolute;inset:0;z-index:4;background:rgba(2,6,23,.94);overflow:auto;padding:30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;align-content:start}
+.dpMini{background:#0f172a;border-radius:12px;padding:5px;cursor:pointer;border:2px solid transparent}
+.dpMini.on{border-color:#a78bfa}
+.dpMiniIn{position:relative;overflow:hidden;border-radius:8px;pointer-events:none;margin:auto}
+.dpMiniIn .a{opacity:1;animation:none}
+.dpMiniA{display:flex;gap:4px;align-items:center;padding:6px 2px 1px;color:#cbd5e1;font:600 12px Inter,sans-serif}
+.dpMiniA span{flex:1}
+.dpMiniA button{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:6px;padding:3px 7px;cursor:pointer}
+.dpTemasSel{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0 10px}
+.dpTemaB{border:2px solid transparent;border-radius:10px;padding:14px 8px;font:700 13px Inter,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dpTemaB.on{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.3)}
+#dpPrint{display:none}
+@media print{
+  body.dpImprimiendo>*:not(#dpPrint){display:none!important}
+  body.dpImprimiendo #dpPrint{display:block}
+  body.dpImprimiendo .dpPrintP{page:dp;position:relative;overflow:hidden;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.dpImprimiendo .dpPrintP *{animation:none!important}
+  body.dpImprimiendo .dpPrintP .a{opacity:1!important;transform:none!important;filter:none!important}
+  body.dpImprimiendo .dpBlob{filter:blur(40px)}
+}
+@page dp{size:13.333in 7.5in;margin:0}
+
 .lcMini{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .lcMiniC{display:inline-flex;align-items:baseline;gap:6px;padding:4px 11px;border-radius:999px;background:var(--lc-card);border:1px solid var(--lc-linea);font-size:12px;line-height:1.3}
 .lcMiniC b{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -1136,7 +1282,7 @@ async function bbMostrar(){ const el = document.getElementById('bbLector'); if(!
   if(BB.inter){ el.innerHTML = cab + bbHtmlInterlineal(b, c) + bbPie(); bbHoverIni(); return; }
   const colHtml = k => { const orig = k === 'original', ok = orig ? (nt ? 'griego' : 'hebreo') : k; let h = `<div class="bbCol ${orig && !nt ? 'bbHeb' : ''} ${orig && nt ? 'bbGr' : ''}">${cols.length > 1 ? `<div class="bbColT">${(BB_VERS.find(v => v[0] === k) || [])[1]}</div>` : ''}`;
     for(let v = 1; v <= N; v++){ const t = bbVerso(ok, b, c, v), n = notas[bbKey(b, c, v)] || {}, s = BB.sel.includes(v); if(!t && cols.length === 1) continue;
-      h += `<span class="bbV ${s ? 'sel' : ''}" data-v="${v}" style="${n.color ? `background:${(BB_RESALTE.find(x => x[0] === n.color) || [])[1]}` : ''}" onclick="bbClicVerso(event,${v})"><sup>${v}</sup>${orig ? bbHtmlOriginal(t) : k === 'rv1909' ? bbHtmlEtiquetado(t) : bbE(t)}${n.nota ? '<i class="bbNotaIc" title="' + bbE(n.nota) + '">📝</i>' : ''} </span>`; }
+      h += `<span class="bbV ${s ? 'sel' : ''}" data-v="${v}" style="${bbEstiloVerso(n)}" onclick="bbClicVerso(event,${v})">${n.pin ? '<i class="bbPinIc" title="Marcador">🔖</i>' : ''}<sup>${v}</sup>${orig ? bbHtmlOriginal(t) : k === 'rv1909' ? bbHtmlEtiquetado(t) : bbE(t)}${n.nota ? '<i class="bbNotaIc" title="' + bbE(n.nota) + '">📝</i>' : ''} </span>`; }
     return h + '</div>'; };
   el.innerHTML = cab + `<div class="bbCols c${cols.length}">${cols.map(colHtml).join('')}</div>` + bbPie(); bbSelBarra(); bbHoverIni(); }
 function bbPie(){ const b = BB.b, c = BB.c, lic = [BB.ver, ...BB.par].map(k => k === 'original' ? (b >= 39 ? 'griego' : 'hebreo') : k).map(k => BB.datos[k] && `${BB.datos[k].n}: ${BB.datos[k].lic}`).filter(Boolean);
@@ -1150,10 +1296,20 @@ function bbGlosas(){ if(BB._glosas) return BB._glosas; const d = BB.datos.rv1909
 function bbClicVerso(ev, v){ if(ev.target.closest('.bbW') || ev.target.closest('.bbIW')) return; if(ev.shiftKey && BB.sel.length){ const a = Math.min(BB.sel[0], v), z = Math.max(BB.sel[BB.sel.length - 1], v); BB.sel = []; for(let i = a; i <= z; i++) BB.sel.push(i); } else if(ev.ctrlKey || ev.metaKey){ BB.sel = BB.sel.includes(v) ? BB.sel.filter(x => x !== v) : [...BB.sel, v].sort((a, b) => a - b); } else BB.sel = BB.sel.length === 1 && BB.sel[0] === v ? [] : [v];
   document.querySelectorAll('.bbV, .bbIV').forEach(e => e.classList.toggle('sel', BB.sel.includes(+e.dataset.v))); bbSelBarra(); if(['xref', 'notas', 'guia'].includes(BB.panel)) bbLado(); }
 function bbClicPalabra(ev, s, m){ ev.stopPropagation(); if(!s) return; BB.strong = s; BB.morfo = m || ''; document.querySelectorAll('.bbW, .bbIW').forEach(e => e.classList.toggle('on', e.dataset.s === s || (e.getAttribute('onclick') || '').includes(`'${s}'`))); BB.panel = 'palabra'; bbLado(); }
-function bbSelBarra(){ let el = document.getElementById('bbSelBar'); if(!BB.sel.length){ if(el) el.remove(); return; } if(!el){ el = document.createElement('div'); el.id = 'bbSelBar'; el.className = 'bbSelBar'; document.getElementById('bbLector').appendChild(el); }
-  const r = bbRef(BB.b, BB.c, BB.sel[0], BB.sel[BB.sel.length - 1]); el.innerHTML = `<b>${r}</b>${BB_RESALTE.map(([n, c]) => `<button class="bbSw" style="background:${c}" title="Resaltar ${n}" onclick="bbResaltar('${n}')"></button>`).join('')}<button class="bbSw bbSwX" title="Quitar resaltado" onclick="bbResaltar('')">⌫</button>
-    <button onclick="BB.panel='notas'; bbLado(); setTimeout(()=>{ const t=document.getElementById('bbNotaIn'); if(t) t.focus(); },50)">📝 Nota</button><button onclick="bbCopiar()">📋 Copiar</button><button onclick="BB.panel='xref'; bbLado()">🔗 Referencias</button><button onclick="BB.panel='guia'; bbLado()">🧭 Guía</button><button onclick="bbImagenVerso()">🎨 Imagen</button><button onclick="BB.sel=[]; document.querySelectorAll('.bbV.sel,.bbIV.sel').forEach(e=>e.classList.remove('sel')); bbSelBarra()">✕</button>`; }
-function bbResaltar(color){ const N = bbNotas(); BB.sel.forEach(v => { const k = bbKey(BB.b, BB.c, v), o = N[k] || {}; if(color) o.color = color; else delete o.color; o.f = Date.now(); if(!o.color && !o.nota) delete N[k]; else N[k] = o; }); bbNotasG(N); bbMostrar(); if(BB.panel === 'notas') bbLado(); }
+const BB_SUBRAYE = [['rojo', '#dc2626'], ['azul', '#2563eb'], ['verde', '#16a34a'], ['morado', '#7c3aed'], ['negro', '#111827']], BB_SUB_EST = [['solid', 'U̲', 'Línea'], ['double', 'U̳', 'Doble'], ['wavy', '〰', 'Ondulado'], ['dotted', '⋯', 'Punteado']];
+function bbNotaVacia(o){ return !o.nota && !o.color && !o.sub && !o.pin; }
+function bbEstiloVerso(n){ let st = n.color ? `background:${(BB_RESALTE.find(x => x[0] === n.color) || [])[1]};` : ''; if(n.sub){ const c = (BB_SUBRAYE.find(x => x[0] === n.sub.c) || BB_SUBRAYE[0])[1]; st += `text-decoration:underline ${n.sub.e || 'solid'} ${c};text-decoration-thickness:2px;text-underline-offset:4px;`; } return st; }
+function bbSelBarra(){ let el = document.getElementById('bbSelBar'); if(!BB.sel.length){ if(el) el.remove(); return; } if(!el){ el = document.createElement('div'); el.id = 'bbSelBar'; el.className = 'bbSelBar'; document.body.appendChild(el); }
+  const r = bbRef(BB.b, BB.c, BB.sel[0], BB.sel[BB.sel.length - 1]), N = bbNotas(), o = N[bbKey(BB.b, BB.c, BB.sel[0])] || {}, est = BB.subEst || 'solid';
+  el.innerHTML = `<div class="bbSelRef"><b>${r}</b><button class="bbSelX" title="Cerrar" onclick="BB.sel=[]; document.querySelectorAll('.bbV.sel,.bbIV.sel').forEach(e=>e.classList.remove('sel')); bbSelBarra()">✕</button></div>
+    <div class="bbSelGrp"><span>🖍️ Resaltar</span>${BB_RESALTE.map(([n, c]) => `<button class="bbSw ${o.color === n ? 'on' : ''}" style="background:${c}" title="Resaltar ${n}" onclick="bbResaltar('${n}')"></button>`).join('')}<button class="bbSw bbSwX" title="Quitar resaltado" onclick="bbResaltar('')">⌫</button></div>
+    <div class="bbSelGrp"><span>U̲ Subrayar</span>${BB_SUB_EST.map(([e, ic, t]) => `<button class="bbEst ${est === e ? 'on' : ''}" title="${t}" onclick="BB.subEst='${e}'; bbSelBarra()">${ic}</button>`).join('')}${BB_SUBRAYE.map(([n, c]) => `<button class="bbSw bbSwU ${o.sub && o.sub.c === n ? 'on' : ''}" style="--u:${c}" title="Subrayar en ${n}" onclick="bbSubrayar('${n}')"></button>`).join('')}<button class="bbSw bbSwX" title="Quitar subrayado" onclick="bbSubrayar('')">⌫</button></div>
+    <div class="bbSelGrp bbSelAcc"><button class="${o.pin ? 'on' : ''}" onclick="bbMarcador()">🔖 ${o.pin ? 'Quitar marcador' : 'Marcador'}</button><button onclick="BB.panel='notas'; bbLado(); setTimeout(()=>{ const t=document.getElementById('bbNotaIn'); if(t) t.focus(); },50)">📝 Nota</button><button onclick="bbCopiar()">📋 Copiar</button><button onclick="BB.panel='xref'; bbLado()">🔗 Referencias</button><button onclick="BB.panel='guia'; bbLado()">🧭 Guía</button><button onclick="bbImagenVerso()">🎨 Imagen</button><button onclick="bbMarcadores()">📚 Mis marcadores</button></div>`; }
+function bbSubrayar(color){ const N = bbNotas(); BB.sel.forEach(v => { const k = bbKey(BB.b, BB.c, v), o = N[k] || {}; if(color) o.sub = { c: color, e: BB.subEst || 'solid' }; else delete o.sub; o.f = Date.now(); if(bbNotaVacia(o)) delete N[k]; else N[k] = o; }); bbNotasG(N); bbMostrar(); if(BB.panel === 'notas') bbLado(); }
+function bbMarcador(){ const N = bbNotas(), k0 = bbKey(BB.b, BB.c, BB.sel[0]), poner = !(N[k0] && N[k0].pin); BB.sel.forEach(v => { const k = bbKey(BB.b, BB.c, v), o = N[k] || {}; if(poner) o.pin = Date.now(); else delete o.pin; o.f = Date.now(); if(bbNotaVacia(o)) delete N[k]; else N[k] = o; }); bbNotasG(N); bbMostrar(); toast(poner ? '🔖 Marcador guardado.' : 'Marcador quitado.', 'success', 1500); if(BB.panel === 'notas') bbLado(); }
+async function bbMarcadores(){ const N = bbNotas(), L = Object.entries(N).filter(([k, x]) => x.pin).sort((a, b) => b[1].pin - a[1].pin); await bbCargar(BB.ver === 'original' ? 'rv1909' : BB.ver).catch(() => {}); const kv = BB.ver === 'original' ? 'rv1909' : BB.ver;
+  lcPanelHerr(`🔖 Mis marcadores (${L.length})`, L.map(([k, x]) => { const [b, c, v] = k.split('.').map(Number); let t = ''; try{ t = bbPlano(bbVerso(kv, b, c, v)); }catch(e){} return `<div class="lcItem bbMarcI" onclick="bbIr(${b},${c},${v},${v})" style="cursor:pointer;${x.color ? `border-left:4px solid ${(BB_RESALTE.find(z => z[0] === x.color) || [])[1]}` : ''}"><b>🔖 ${bbRef(b, c, v)}</b><div>${bbE(t.slice(0, 220))}</div>${x.nota ? `<small>📝 ${bbE(x.nota)}</small>` : ''}</div>`; }).join('') || '<p class="nota">Aún no tienes marcadores. Toca un versículo y pulsa 🔖 Marcador.</p>'); }
+function bbResaltar(color){ const N = bbNotas(); BB.sel.forEach(v => { const k = bbKey(BB.b, BB.c, v), o = N[k] || {}; if(color) o.color = color; else delete o.color; o.f = Date.now(); if(bbNotaVacia(o)) delete N[k]; else N[k] = o; }); bbNotasG(N); bbMostrar(); if(BB.panel === 'notas') bbLado(); }
 function bbTextoSel(){ const k = BB.ver === 'original' ? 'rv1909' : BB.ver; return BB.sel.map(v => (BB.sel.length > 1 ? v + ' ' : '') + bbPlano(bbVerso(k, BB.b, BB.c, v))).join(' '); }
 function bbCopiar(){ const k = BB.ver === 'original' ? 'rv1909' : BB.ver, t = `${bbTextoSel()}\n— ${bbRef(BB.b, BB.c, BB.sel[0], BB.sel[BB.sel.length - 1])} (${(BB_VERS.find(v => v[0] === k) || [])[2]})`; navigator.clipboard.writeText(t).then(() => toast('Versículo copiado.', 'success', 1500)).catch(() => toast('No se pudo copiar.', 'error')); }
 
@@ -1247,7 +1403,7 @@ async function bbPanelXref(p){ const v = BB.sel[0]; p.innerHTML = bbCargandoIA('
 function bbPanelNotas(p){ const N = bbNotas(), v = BB.sel[0], k = v ? bbKey(BB.b, BB.c, v) : '', o = N[k] || {}, L = Object.entries(N).sort((a, b) => (b[1].f || 0) - (a[1].f || 0));
   p.innerHTML = `<h3>📝 Notas y resaltados</h3>${v ? `<div class="bbNotaEd"><b>${bbRef(BB.b, BB.c, BB.sel[0], BB.sel[BB.sel.length - 1])}</b><textarea id="bbNotaIn" rows="5" placeholder="Escribe tu nota, reflexión o idea para predicar…">${bbE(o.nota || '')}</textarea><button class="btn primary small" onclick="bbGuardarNota()">💾 Guardar nota</button>${o.nota ? '<button class="btn small" onclick="document.getElementById(\'bbNotaIn\').value=\'\'; bbGuardarNota()">Eliminar</button>' : ''}</div>` : '<p class="nota">Toca un versículo para escribir una nota o resaltarlo con colores.</p>'}
     <div class="bbFila"><b style="flex:1">Mis notas (${L.length})</b>${L.length ? '<button class="btn small" onclick="bbExportarNotas()">⬇ Word</button>' : ''}</div><div class="bbResL">${L.map(([kk, x]) => { const [b, c, vv] = kk.split('.').map(Number); return `<div class="bbResI" onclick="bbIr(${b},${c},${vv})" ${x.color ? `style="border-left:4px solid ${(BB_RESALTE.find(z => z[0] === x.color) || [])[1]}"` : ''}><b>${bbRef(b, c, vv)}</b> ${x.nota ? bbE(x.nota) : '<i class="nota">(resaltado)</i>'}</div>`; }).join('') || '<p class="nota">Aún no tienes notas.</p>'}</div>`; }
-function bbGuardarNota(){ const N = bbNotas(), t = document.getElementById('bbNotaIn').value.trim(); BB.sel.forEach((v, i) => { const k = bbKey(BB.b, BB.c, v), o = N[k] || {}; if(i === 0){ if(t) o.nota = t; else delete o.nota; } o.f = Date.now(); if(!o.nota && !o.color) delete N[k]; else N[k] = o; }); bbNotasG(N); toast('Nota guardada.', 'success', 1500); bbMostrar(); bbLado(); }
+function bbGuardarNota(){ const N = bbNotas(), t = document.getElementById('bbNotaIn').value.trim(); BB.sel.forEach((v, i) => { const k = bbKey(BB.b, BB.c, v), o = N[k] || {}; if(i === 0){ if(t) o.nota = t; else delete o.nota; } o.f = Date.now(); if(bbNotaVacia(o)) delete N[k]; else N[k] = o; }); bbNotasG(N); toast('Nota guardada.', 'success', 1500); bbMostrar(); bbLado(); }
 async function bbExportarNotas(){ await bbCargar('rv1909').catch(() => {}); const N = bbNotas(), L = Object.entries(N).sort((a, b) => { const A = a[0].split('.').map(Number), B = b[0].split('.').map(Number); return A[0] - B[0] || A[1] - B[1] || A[2] - B[2]; });
   const html = `<h1>Mis notas bíblicas</h1>` + L.map(([k, x]) => { const [b, c, v] = k.split('.').map(Number); return `<h3>${bbRef(b, c, v)}</h3><p style="color:#555"><i>${bbE(bbPlano(bbVerso('rv1909', b, c, v)))}</i></p>${x.nota ? `<p>${bbE(x.nota).replace(/\n/g, '<br>')}</p>` : ''}`; }).join('');
   weDescargar(new Blob(['\ufeff' + weHtmlWord(html, 'Notas bíblicas')], { type: 'application/msword' }), 'Notas bíblicas.doc'); }
@@ -1724,7 +1880,7 @@ function lcNav(){ const el = document.getElementById('lcNav'); if(!el) return; c
     <a class="${LC.area === 'biblioteca' ? 'on' : ''}" href="#biblioteca">Biblioteca</a>`; }
 async function lcIr(area){ area = LC_AREAS[area] ? area : 'inicio'; LC.area = area; document.querySelectorAll('.lcDrop').forEach(x => x.classList.remove('abierto')); document.body.classList.remove('lcMenuAbierto'); lcNav(); window.scrollTo({ top: 0 });
   const main = document.getElementById('main');
-  if(area !== 'sermones') SM.abierto = false; const hp = document.getElementById('lcHerr'); if(hp && area !== LC._areaPrev) hp.remove(); LC._areaPrev = area;
+  if(area !== 'sermones') SM.abierto = false; if(area !== 'biblia'){ const sb = document.getElementById('bbSelBar'); if(sb) sb.remove(); } const hp = document.getElementById('lcHerr'); if(hp && area !== LC._areaPrev) hp.remove(); LC._areaPrev = area;
   if(area === 'inicio' || area === 'taller' || area === 'sermones'){ if(LC.biblia && BB.modo === 'mapas' && BA.mapa){ try{ BA.mapa.remove(); }catch(e){} BA.mapa = null; } LC.biblia = false; if(area === 'taller') lcTaller(); else if(area === 'sermones') lcSermones(); else lcPortada(); return; }
   if(!LC.biblia){ LC.biblia = true; main.innerHTML = ''; await renderEstudioBiblico(); }
   if(BB.modo !== area) bbModo(area);
@@ -2078,7 +2234,7 @@ async function smGenerar(){ const r0 = document.getElementById('smGenR'), pas = 
 const SM_ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 function smPintarEditor(){ const c = document.getElementById('smC'); if(!c) return; const S = smActual(); if(!S){ c.innerHTML = `<div class="smVacio"><div class="lcHeb pq" lang="he">לֶחֶם</div><h2>Empieza un sermón</h2><p class="nota">Crea uno en blanco, genéralo con IA o márcalo desde el Taller.</p><div class="tlAcc"><button class="btn primary" onclick="smNuevo()">+ En blanco</button><button class="btn" onclick="smFormIA()">✨ Con IA</button></div></div>`; return; }
   const campo = (k, rot, filas, ph) => `<div class="smCampo" data-campo="${k}"><div class="smCampoH"><label>${rot}</label><button class="tlIco" title="Desarrollar con IA" onclick="smIACampo('${k}')">✨</button></div><textarea rows="${filas}" data-k="${k}" placeholder="${lcE(ph || '')}">${lcE(smVal(S, k) || '')}</textarea></div>`;
-  c.innerHTML = `<div class="smBarra"><span class="nota" id="smEst">✔ Guardado</span><span class="bbEsp"></span><button class="btn small" onclick="smPulpito()">🎤 Púlpito</button><button class="btn small" onclick="smWord()">⬇ Word</button><button class="btn small" onclick="smBorrar()">🗑 Eliminar</button></div>
+  c.innerHTML = `<div class="smBarra"><span class="nota" id="smEst">✔ Guardado</span><span class="bbEsp"></span><button class="btn small primary" onclick="dpMenu()">🎞️ Diapositivas</button><button class="btn small" onclick="smPulpito()">🎤 Púlpito</button><button class="btn small" onclick="smWord()">⬇ Word</button><button class="btn small" onclick="smBorrar()">🗑 Eliminar</button></div>
     <div class="smDoc"><input class="smTit" data-k="titulo" value="${lcE(S.titulo || '')}" placeholder="Título del sermón"><div class="smFila"><label class="smTB">📖 Texto base<input data-k="texto_base" value="${lcE(S.texto_base || '')}" placeholder="Juan 15:1-11"></label></div><div id="smTexto" class="smTexto lcPalabras"></div>
       ${campo('proposicion', '🎯 Proposición (idea central)', 2)}${campo('introduccion', '🚪 Introducción', 4)}
       <h3 class="smH3">Desarrollo <small class="nota">· arrastra ⠿ para reordenar los puntos</small></h3><div id="smPuntos">${(S.puntos || []).map((x, i) => `<div class="smPunto" data-i="${i}"><div class="smPuntoH"><span class="smAsa" title="Arrastrar para reordenar">⠿</span><b>${SM_ROM[i] || i + 1}.</b><input data-k="puntos.${i}.titulo" value="${lcE(x.titulo || '')}" placeholder="Título del punto"><button class="tlIco" title="Ampliar este punto con IA" onclick="smIACampo('puntos.${i}')">✨</button><button class="tlIco" title="Eliminar punto" onclick="smQuitarPunto(${i})">🗑</button></div>
@@ -2126,7 +2282,7 @@ function lcEsTexto(r){ return `${r.palabra || ''}${r.categoria ? ' (' + r.catego
 function lcBotonTallerP(texto, src, col){ return `<div class="tlAcc">${lcBotonTaller(texto, src, col)}</div>`; }
 const tlColStrong = s => /^H/.test(s || '') ? 'kh' : /^G/.test(s || '') ? 'kg' : '';
 // Biblia: botón «Taller» en la barra de versículos seleccionados
-const _bbSelBarra = bbSelBarra; bbSelBarra = function(){ _bbSelBarra(); const el = document.getElementById('bbSelBar'); if(!el || !BB.sel.length || el.querySelector('.bbTallerBtn')) return; const b = document.createElement('button'); b.className = 'bbTallerBtn'; b.textContent = '📌 Taller'; b.title = 'Enviar al Taller'; b.onclick = () => { const k = BB.ver === 'original' ? 'rv1909' : BB.ver, r = bbRef(BB.b, BB.c, BB.sel[0], BB.sel[BB.sel.length - 1]); tlEnviar(`${bbTextoSel()}\n— ${r} (${(BB_VERS.find(v => v[0] === k) || [])[2] || k})`, 'Biblia · ' + r); }; const x = el.querySelector('button:last-child'); el.insertBefore(b, x); };
+const _bbSelBarra = bbSelBarra; bbSelBarra = function(){ _bbSelBarra(); const el = document.getElementById('bbSelBar'); if(!el || !BB.sel.length || el.querySelector('.bbTallerBtn')) return; const b = document.createElement('button'); b.className = 'bbTallerBtn'; b.textContent = '📌 Taller'; b.title = 'Enviar al Taller'; b.onclick = () => { const k = BB.ver === 'original' ? 'rv1909' : BB.ver, r = bbRef(BB.b, BB.c, BB.sel[0], BB.sel[BB.sel.length - 1]); tlEnviar(`${bbTextoSel()}\n— ${r} (${(BB_VERS.find(v => v[0] === k) || [])[2] || k})`, 'Biblia · ' + r); }; const g = el.querySelector('.bbSelAcc'); (g || el).appendChild(b); };
 const _bbCopiar = bbCopiar; bbCopiar = function(){ _bbCopiar(); try{ const k = BB.ver === 'original' ? 'rv1909' : BB.ver, r = bbRef(BB.b, BB.c, BB.sel[0], BB.sel[BB.sel.length - 1]); tlAuto(`${bbTextoSel()}\n— ${r} (${(BB_VERS.find(v => v[0] === k) || [])[2] || k})`, 'Biblia · ' + r); }catch(e){} };
 // Diccionario bíblico: botón y envío automático
 const _bbHtmlDicc = bbHtmlDicc; bbHtmlDicc = function(r){ return _bbHtmlDicc(r) + lcBotonTallerP(lcDiccTexto(r), 'Diccionario bíblico · ' + (r.termino || ''), tlColStrong(r.strong)); };
@@ -2146,6 +2302,153 @@ async function lcDiccES(palabra, contexto, destino){ palabra = String(palabra ||
 const _bbPanelDicc = bbPanelDicc; bbPanelDicc = function(p){ const tabs = `<div class="smTabs lcDiccTabs"><button class="${BB.diccModo !== 'es' ? 'on' : ''}" onclick="BB.diccModo='bib'; bbLado()">📕 Bíblico</button><button class="${BB.diccModo === 'es' ? 'on' : ''}" onclick="BB.diccModo='es'; bbLado()">🔤 Español</button></div>`;
   if(BB.diccModo === 'es'){ const C = lcEsCache(); p.innerHTML = `${tabs}<h3>🔤 Diccionario de la lengua española</h3><p class="nota">Significado en español de cualquier palabra, con su equivalente actual si es una palabra antigua de la Reina-Valera.</p><div class="bbFila"><input id="lcEsIn" style="flex:1" placeholder="Ej.: hacedles, empero, longanimidad, mansedumbre" value="${lcE(BB.es_q || '')}" onkeydown="if(event.key==='Enter'){ BB.es_q=this.value; lcDiccES(this.value, '', document.getElementById('lcEsR')); }"><button class="ieGo" onclick="const i=document.getElementById('lcEsIn'); BB.es_q=i.value; lcDiccES(i.value, '', document.getElementById('lcEsR'))">🔎</button></div>${tlAutoHtml()}<div id="lcEsR" class="lcPalabras"></div>${Object.keys(C).length ? `<details><summary>Consultadas (${Object.keys(C).length})</summary><div class="bbTrad">${Object.keys(C).map(k => `<span style="cursor:pointer" onclick="document.getElementById('lcEsR').innerHTML=lcHtmlES(lcEsCache()['${lcE(k)}'])">${lcE(k)}</span>`).join('')}</div></details>` : ''}`; if(BB.es_q && lcEsCache()[bbNorm(BB.es_q)]) document.getElementById('lcEsR').innerHTML = lcHtmlES(lcEsCache()[bbNorm(BB.es_q)]); return; }
   _bbPanelDicc(p); p.insertAdjacentHTML('afterbegin', tabs); const f = p.querySelector('.bbFila'); if(f) f.insertAdjacentHTML('afterend', tlAutoHtml()); };
+
+/* =====================================================================
+   Lechem · DIAPOSITIVAS del sermón
+   Genera diapositivas a partir del sermón abierto (con IA o al instante sin
+   IA), las presenta a pantalla completa con temas animados y las exporta a
+   PowerPoint (.pptx) o PDF. Se guardan dentro del sermón (S.diapositivas).
+   ===================================================================== */
+const DP = { slides: [], i: 0, tema: localStorage.getItem('lechem_dp_tema') || 'aurora', edit: false, notas: false };
+const DP_TEMAS = {
+  aurora:   { n: 'Aurora',          bg: ['#0f172a', '#312e81', '#7c3aed', '#db2777'], tx: '#ffffff', ac: '#fde68a', sub: '#c7d2fe', font: 'Inter' },
+  trigo:    { n: 'Trigo dorado',    bg: ['#2b1a0e', '#7c4a1e', '#c8962e', '#f3d27a'], tx: '#fff8e7', ac: '#ffe08a', sub: '#f5deb3', font: 'Cormorant Garamond' },
+  noche:    { n: 'Noche estrellada', bg: ['#020617', '#0b1d3a', '#13315c', '#1e3a8a'], tx: '#f8fafc', ac: '#93c5fd', sub: '#cbd5e1', font: 'Cormorant Garamond' },
+  oceano:   { n: 'Océano',          bg: ['#042f2e', '#0f766e', '#0891b2', '#22d3ee'], tx: '#f0fdfa', ac: '#a7f3d0', sub: '#ccfbf1', font: 'Inter' },
+  fuego:    { n: 'Pentecostés',     bg: ['#1c0a00', '#7c2d12', '#ea580c', '#facc15'], tx: '#fffbeb', ac: '#fde047', sub: '#fed7aa', font: 'Inter' },
+  minimal:  { n: 'Minimal claro',   bg: ['#ffffff', '#f8fafc', '#eef2ff', '#fdf4ff'], tx: '#0f172a', ac: '#7c3aed', sub: '#475569', font: 'Inter' },
+  pergamino:{ n: 'Pergamino',       bg: ['#fbf3e0', '#f3e3c3', '#e9d3a5', '#f8ecd1'], tx: '#3b2a1a', ac: '#9a3412', sub: '#6b4f33', font: 'Cormorant Garamond' }
+};
+const DP_ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+/* ---------- generar ---------- */
+function dpRefTexto(ref, max){ try{ const p = (typeof bbParseCod === 'function' && bbParseCod(ref)) || bbParseRef(ref); if(!p) return ''; let t = bbTextoRango(p.b, p.c, p.v || 1, p.v ? (p.v2 || p.v) : Math.min(4, bbNumVersos(p.b, p.c)), 'rv1909') || ''; t = t.replace(/(^|\s)\d{1,3}\s(?=\S)/g, ' ').replace(/\s+/g, ' ').trim(); const w = t.split(' '); return w.length > (max || 70) ? w.slice(0, max || 70).join(' ') + '…' : t; }catch(e){ return ''; } }
+function dpRefBonita(ref){ try{ const p = (typeof bbParseCod === 'function' && bbParseCod(ref)) || bbParseRef(ref); return p ? bbRef(p.b, p.c, p.v, p.v2) : ref; }catch(e){ return ref; } }
+function dpCorto(t, n){ t = String(t || '').replace(/\s+/g, ' ').trim(); const w = t.split(' '); return w.length > n ? w.slice(0, n).join(' ') + '…' : t; }
+function dpRapidas(S){ const L = [], tb = S.texto_base || '';
+  L.push({ tipo: 'portada', titulo: S.titulo || 'Sermón', subtitulo: dpRefBonita(tb), icono: '✝️' });
+  if(tb) L.push({ tipo: 'texto', titulo: dpRefBonita(tb), cuerpo: dpRefTexto(tb, 80), ref: tb });
+  if(S.proposicion) L.push({ tipo: 'cita', titulo: 'Idea central', cuerpo: dpCorto(S.proposicion, 30), icono: '🎯' });
+  if(S.introduccion) L.push({ tipo: 'ilustracion', titulo: 'Para comenzar', cuerpo: dpCorto(S.introduccion, 40), icono: '🚪' });
+  (S.puntos || []).forEach((p, i) => { L.push({ tipo: 'punto', n: i + 1, titulo: p.titulo || `Punto ${i + 1}`, puntos: (p.explicacion || '').split(/(?<=[.!?])\s+/).filter(Boolean).slice(0, 3).map(x => dpCorto(x, 14)), ref: (p.refs || [])[0] || '' });
+    if((p.refs || [])[0]){ const t = dpRefTexto(p.refs[0], 50); if(t) L.push({ tipo: 'texto', titulo: dpRefBonita(p.refs[0]), cuerpo: t, ref: p.refs[0] }); }
+    if(p.ilustracion) L.push({ tipo: 'ilustracion', titulo: 'Ilustración', cuerpo: dpCorto(p.ilustracion, 40), icono: '🖼️' });
+    if(p.aplicacion) L.push({ tipo: 'aplicacion', titulo: 'Para hoy', puntos: p.aplicacion.split(/(?<=[.!?])\s+/).filter(Boolean).slice(0, 3).map(x => dpCorto(x, 14)) }); });
+  if(S.conclusion) L.push({ tipo: 'cita', titulo: 'En resumen', cuerpo: dpCorto(S.conclusion, 35), icono: '🏁' });
+  if(S.llamado) L.push({ tipo: 'cierre', titulo: 'Tu respuesta', cuerpo: dpCorto(S.llamado, 30), ref: tb, icono: '🙏' });
+  return L; }
+async function dpGenerarIA(S, btn){ if(btn){ btn.disabled = true; btn.textContent = '✨ Diseñando… (unos segundos)'; } await bbCargar('rv1909').catch(() => {});
+  try{ const r = await enviarAIA({ modo: 'sermon_diapositivas', contexto: typeof bbTrad === 'function' ? bbTrad() : '', contenido: smResumen(S).slice(0, 14000) }); const L = (r.slides || r.diapositivas || []).filter(x => x && (x.titulo || x.cuerpo));
+    if(!L.length) throw new Error('La IA no devolvió diapositivas. Intenta de nuevo.'); L.forEach((x, i) => { if(x.tipo === 'texto' && x.ref && !x.cuerpo) x.cuerpo = dpRefTexto(x.ref, 70); if(x.tipo === 'texto' && x.ref) x.titulo = x.titulo || dpRefBonita(x.ref); });
+    return L; }
+  finally{ if(btn){ btn.disabled = false; btn.textContent = '✨ Diseñar con IA'; } } }
+function dpMenu(){ const S = smActual(); if(!S){ toast('Abre o crea un sermón primero.', 'info'); return; }
+  const tiene = (S.diapositivas || []).length; const c = lcPanelHerr('🎞️ Diapositivas del sermón', `<p>Crea una presentación lista para proyectar, con temas animados. Puedes editar cada diapositiva y exportarla a <b>PowerPoint</b> o <b>PDF</b>.</p>
+    ${tiene ? `<div class="lcItem"><b>Ya tienes ${tiene} diapositivas guardadas</b><div class="tlAcc"><button class="btn small primary" onclick="dpAbrir(smActual().diapositivas)">▶ Presentar</button></div></div>` : ''}
+    <div class="tlAcc"><button class="btn primary" id="dpIA">✨ Diseñar con IA</button><button class="btn" onclick="dpCrear(dpRapidas(smActual()))">⚡ Rápido, desde el bosquejo</button></div>
+    <h4>Tema</h4><div class="dpTemasSel">${Object.entries(DP_TEMAS).map(([k, t]) => `<button class="dpTemaB ${DP.tema === k ? 'on' : ''}" style="background:linear-gradient(135deg,${t.bg.join(',')});color:${t.tx}" onclick="DP.tema='${k}'; localStorage.setItem('lechem_dp_tema','${k}'); document.querySelectorAll('.dpTemaB').forEach(b=>b.classList.remove('on')); this.classList.add('on')">${t.n}</button>`).join('')}</div>
+    <p class="nota">«Diseñar con IA» escribe frases cortas y con impacto para cada diapositiva. «Rápido» usa tu bosquejo tal cual, sin IA.</p><div id="dpErr"></div>`);
+  c.querySelector('#dpIA').onclick = async e => { try{ dpCrear(await dpGenerarIA(smActual(), e.target)); }catch(err){ const x = document.getElementById('dpErr'); if(x) x.innerHTML = `<p class="bbError">${lcE(err.message)}</p>`; } }; }
+function dpCrear(L){ const S = smActual(); S.diapositivas = L; smAuto(); dpAbrir(L); }
+
+/* ---------- presentar ---------- */
+function dpAbrir(L){ if(!L || !L.length) return; DP.slides = JSON.parse(JSON.stringify(L)); DP.i = 0; DP.edit = false; const h = document.getElementById('lcHerr'); if(h) h.remove();
+  let ov = document.getElementById('dpOv'); if(ov) ov.remove(); ov = document.createElement('div'); ov.id = 'dpOv'; ov.className = 'dpOv'; document.body.appendChild(ov);
+  ov.innerHTML = `<div class="dpEscena" id="dpEscena"></div><div class="dpBarra"><button onclick="dpIr(-1)" title="Anterior (←)">◀</button><span id="dpNum"></span><button onclick="dpIr(1)" title="Siguiente (→)">▶</button><select id="dpTema" title="Tema (T)">${Object.entries(DP_TEMAS).map(([k, t]) => `<option value="${k}" ${DP.tema === k ? 'selected' : ''}>${t.n}</option>`).join('')}</select><button onclick="dpEditar()" id="dpEdB" title="Editar textos (E)">✏️ Editar</button><button onclick="dpNotasT()" title="Notas del orador (N)">🗒️</button><button onclick="dpMiniaturas()" title="Ver todas (G)">▦</button><button onclick="dpPantalla()" title="Pantalla completa (F)">⛶</button><button onclick="dpPPTX()">⬇ PowerPoint</button><button onclick="dpPDF()">🖨 PDF</button><button onclick="dpCerrar()" title="Salir (Esc)">✕</button></div><div class="dpProg"><i id="dpProgI"></i></div><div id="dpNotas" class="dpNotasP"></div>`;
+  ov.querySelector('#dpTema').onchange = e => { DP.tema = e.target.value; localStorage.setItem('lechem_dp_tema', DP.tema); dpPintar(); };
+  document.addEventListener('keydown', dpTeclas); window.addEventListener('resize', dpEscala); dpEscala(); dpPintar();
+  let tm; ov.addEventListener('mousemove', () => { ov.classList.add('ui'); clearTimeout(tm); tm = setTimeout(() => ov.classList.remove('ui'), 2500); }); ov.classList.add('ui');
+  ov.querySelector('#dpEscena').addEventListener('click', e => { if(DP.edit || e.target.closest('[contenteditable]')) return; dpIr(e.clientX < innerWidth / 3 ? -1 : 1); }); }
+function dpEscala(){ const e = document.getElementById('dpEscena'); if(!e) return; const w = Math.min(innerWidth, innerHeight * 16 / 9); e.style.setProperty('--u', (w / 100) + 'px'); e.style.width = w + 'px'; e.style.height = (w * 9 / 16) + 'px'; }
+function dpTeclas(e){ if(!document.getElementById('dpOv')) return; if(e.target.closest && e.target.closest('[contenteditable=true],select')) { if(e.key === 'Escape') dpEditar(); return; }
+  const k = e.key; if(['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)){ e.preventDefault(); dpIr(1); } else if(['ArrowLeft', 'PageUp', 'Backspace'].includes(k)){ e.preventDefault(); dpIr(-1); } else if(k === 'Escape'){ if(document.querySelector('.dpMinis')) document.querySelector('.dpMinis').remove(); else dpCerrar(); } else if(k === 'f' || k === 'F') dpPantalla(); else if(k === 'e' || k === 'E') dpEditar(); else if(k === 'n' || k === 'N') dpNotasT(); else if(k === 'g' || k === 'G') dpMiniaturas(); else if(k === 't' || k === 'T'){ const ks = Object.keys(DP_TEMAS); DP.tema = ks[(ks.indexOf(DP.tema) + 1) % ks.length]; localStorage.setItem('lechem_dp_tema', DP.tema); const s = document.getElementById('dpTema'); if(s) s.value = DP.tema; dpPintar(); } else if(k === 'Home'){ DP.i = 0; dpPintar(); } else if(k === 'End'){ DP.i = DP.slides.length - 1; dpPintar(); } }
+function dpIr(d){ const n = Math.max(0, Math.min(DP.slides.length - 1, DP.i + d)); if(n !== DP.i){ DP.i = n; dpPintar(); } }
+function dpCerrar(){ if(DP.edit) dpGuardarEd(); document.removeEventListener('keydown', dpTeclas); window.removeEventListener('resize', dpEscala); if(document.fullscreenElement) document.exitFullscreen().catch(() => {}); const o = document.getElementById('dpOv'); if(o) o.remove(); }
+function dpPantalla(){ const o = document.getElementById('dpOv'); if(!document.fullscreenElement) (o.requestFullscreen ? o.requestFullscreen() : Promise.reject()).catch(() => {}); else document.exitFullscreen(); }
+function dpNotasT(){ DP.notas = !DP.notas; dpPintar(); }
+function dpFondo(t, tipo, i){ const T = DP_TEMAS[t] || DP_TEMAS.aurora, claro = t === 'minimal' || t === 'pergamino';
+  const estrellas = t === 'noche' ? Array.from({ length: 40 }, (_, k) => `<i class="dpEst" style="left:${(k * 37) % 100}%;top:${(k * 53) % 100}%;animation-delay:${(k % 7) * .4}s;--s:${1 + (k % 3)}"></i>`).join('') : '';
+  const chispas = t === 'fuego' ? Array.from({ length: 18 }, (_, k) => `<i class="dpChispa" style="left:${(k * 29) % 100}%;animation-delay:${(k % 9) * .5}s;animation-duration:${5 + (k % 4)}s"></i>`).join('') : '';
+  return `<div class="dpFondo" style="--c1:${T.bg[0]};--c2:${T.bg[1]};--c3:${T.bg[2]};--c4:${T.bg[3]}"><div class="dpBlob b1"></div><div class="dpBlob b2"></div><div class="dpBlob b3"></div>${estrellas}${chispas}<svg class="dpOndas" viewBox="0 0 1600 300" preserveAspectRatio="none"><path d="M0,160 C300,${100 + (i % 3) * 40} 500,260 800,180 C1100,100 1300,240 1600,150 L1600,300 L0,300 Z" fill="${claro ? 'rgba(124,58,237,.06)' : 'rgba(255,255,255,.06)'}"/><path d="M0,220 C400,160 700,300 1000,230 C1250,170 1400,260 1600,210 L1600,300 L0,300 Z" fill="${claro ? 'rgba(124,58,237,.05)' : 'rgba(255,255,255,.05)'}"/></svg></div>`; }
+function dpHtml(s, i, total){ const t = DP.tema, T = DP_TEMAS[t] || DP_TEMAS.aurora, ed = DP.edit ? 'contenteditable="true" spellcheck="true"' : '', E = (k, v, cls, tag) => `<${tag || 'div'} class="${cls}" data-k="${k}" ${ed}>${lcE(v || '')}</${tag || 'div'}>`;
+  const ico = s.icono ? `<div class="dpIco a" style="--i:0">${lcE(s.icono)}</div>` : '';
+  let c = '';
+  switch(s.tipo){
+    case 'portada': c = `<div class="dpPortada">${ico}<div class="dpLinea a" style="--i:1"></div>${E('titulo', s.titulo, 'dpTitXL a', 'h1').replace('class="dpTitXL a"', 'class="dpTitXL a" style="--i:2"')}${E('subtitulo', s.subtitulo, 'dpSub a').replace('class="dpSub a"', 'class="dpSub a" style="--i:3"')}</div>`; break;
+    case 'texto': c = `<div class="dpTexto"><div class="dpComilla a" style="--i:0">“</div>${E('cuerpo', s.cuerpo, 'dpVerso a').replace('class="dpVerso a"', 'class="dpVerso a" style="--i:1"')}${E('titulo', s.titulo || dpRefBonita(s.ref || ''), 'dpRef a').replace('class="dpRef a"', 'class="dpRef a" style="--i:2"')}</div>`; break;
+    case 'punto': c = `<div class="dpPunto"><div class="dpNum a" style="--i:0">${DP_ROM[(s.n || 1) - 1] || s.n}</div><div class="dpPuntoC">${E('titulo', s.titulo, 'dpTit a', 'h2').replace('class="dpTit a"', 'class="dpTit a" style="--i:1"')}<ul class="dpLista">${(s.puntos || []).map((p, j) => `<li class="a" style="--i:${j + 2}" data-k="puntos.${j}" ${ed}>${lcE(p)}</li>`).join('')}</ul>${s.ref ? `<div class="dpRefP a" style="--i:${(s.puntos || []).length + 2}">📖 ${lcE(dpRefBonita(s.ref))}</div>` : ''}</div></div>`; break;
+    case 'aplicacion': c = `<div class="dpApl">${ico || '<div class="dpIco a" style="--i:0">🎯</div>'}${E('titulo', s.titulo, 'dpTit a', 'h2').replace('class="dpTit a"', 'class="dpTit a" style="--i:1"')}<div class="dpChecks">${(s.puntos || []).map((p, j) => `<div class="dpCheck a" style="--i:${j + 2}"><span>✓</span><div data-k="puntos.${j}" ${ed}>${lcE(p)}</div></div>`).join('')}</div></div>`; break;
+    case 'pregunta': c = `<div class="dpPreg"><div class="dpPregM a" style="--i:0">?</div>${E('titulo', s.titulo, 'dpTitL a', 'h2').replace('class="dpTitL a"', 'class="dpTitL a" style="--i:1"')}${s.cuerpo ? E('cuerpo', s.cuerpo, 'dpCuerpo a').replace('class="dpCuerpo a"', 'class="dpCuerpo a" style="--i:2"') : ''}</div>`; break;
+    case 'cierre': c = `<div class="dpCierre">${ico}${E('titulo', s.titulo, 'dpTitXL a', 'h1').replace('class="dpTitXL a"', 'class="dpTitXL a" style="--i:1"')}${E('cuerpo', s.cuerpo, 'dpCuerpo a').replace('class="dpCuerpo a"', 'class="dpCuerpo a" style="--i:2"')}${s.ref ? `<div class="dpRef a" style="--i:3">${lcE(dpRefBonita(s.ref))}</div>` : ''}</div>`; break;
+    default: c = `<div class="dpCita">${ico}${E('titulo', s.titulo, 'dpKicker a').replace('class="dpKicker a"', 'class="dpKicker a" style="--i:1"')}${E('cuerpo', s.cuerpo, 'dpTitL a').replace('class="dpTitL a"', 'class="dpTitL a" style="--i:2"')}${s.ref ? `<div class="dpRef a" style="--i:3">${lcE(dpRefBonita(s.ref))}</div>` : ''}</div>`;
+  }
+  return `<div class="dpSlide dpT-${t} dpTipo-${s.tipo || 'cita'}" style="--tx:${T.tx};--ac:${T.ac};--sub:${T.sub};--fnt:'${T.font}'">${dpFondo(t, s.tipo, i)}<div class="dpCont">${c}</div><div class="dpPie">${i + 1} / ${total}</div></div>`; }
+function dpPintar(){ const e = document.getElementById('dpEscena'); if(!e) return; const s = DP.slides[DP.i]; e.innerHTML = dpHtml(s, DP.i, DP.slides.length); document.getElementById('dpNum').textContent = `${DP.i + 1} / ${DP.slides.length}`; document.getElementById('dpProgI').style.width = ((DP.i + 1) / DP.slides.length * 100) + '%';
+  const n = document.getElementById('dpNotas'); n.style.display = DP.notas ? '' : 'none'; n.innerHTML = DP.notas ? `<b>🗒️ Notas del orador</b><div>${lcE(s.nota_orador || 'Sin notas para esta diapositiva.')}</div>` : '';
+  const b = document.getElementById('dpEdB'); if(b) b.textContent = DP.edit ? '💾 Guardar' : '✏️ Editar'; document.getElementById('dpOv').classList.toggle('editando', DP.edit); }
+function dpEditar(){ if(DP.edit){ dpGuardarEd(); DP.edit = false; } else DP.edit = true; dpPintar(); if(DP.edit){ const f = document.querySelector('#dpEscena [contenteditable]'); if(f) f.focus(); } }
+function dpGuardarEd(){ const s = DP.slides[DP.i]; document.querySelectorAll('#dpEscena [data-k]').forEach(el => { const k = el.dataset.k, v = el.innerText.trim(); if(k.startsWith('puntos.')){ s.puntos = s.puntos || []; s.puntos[+k.split('.')[1]] = v; } else s[k] = v; }); const S = smActual(); if(S){ S.diapositivas = JSON.parse(JSON.stringify(DP.slides)); smAuto(); } }
+function dpMiniaturas(){ const o = document.getElementById('dpOv'); let m = o.querySelector('.dpMinis'); if(m){ m.remove(); return; } m = document.createElement('div'); m.className = 'dpMinis'; m.innerHTML = DP.slides.map((s, i) => `<div class="dpMini ${i === DP.i ? 'on' : ''}" data-i="${i}"><div class="dpMiniIn" style="--u:2.4px;width:240px;height:135px">${dpHtml(s, i, DP.slides.length)}</div><div class="dpMiniA"><span>${i + 1}</span><button data-a="sub" title="Mover antes">↑</button><button data-a="baj" title="Mover después">↓</button><button data-a="dup" title="Duplicar">⧉</button><button data-a="del" title="Eliminar">🗑</button></div></div>`).join('');
+  o.appendChild(m); m.addEventListener('click', e => { const d = e.target.closest('.dpMini'); if(!d) return; const i = +d.dataset.i, a = e.target.closest('button') && e.target.closest('button').dataset.a, L = DP.slides;
+    if(!a){ DP.i = i; m.remove(); dpPintar(); return; } if(a === 'sub' && i > 0) [L[i - 1], L[i]] = [L[i], L[i - 1]]; if(a === 'baj' && i < L.length - 1) [L[i + 1], L[i]] = [L[i], L[i + 1]]; if(a === 'dup') L.splice(i + 1, 0, JSON.parse(JSON.stringify(L[i]))); if(a === 'del' && L.length > 1 && confirm('¿Eliminar esta diapositiva?')) L.splice(i, 1);
+    DP.i = Math.min(DP.i, L.length - 1); const S = smActual(); if(S){ S.diapositivas = JSON.parse(JSON.stringify(L)); smAuto(); } m.remove(); dpMiniaturas(); }); }
+
+/* ---------- exportar ---------- */
+function dpPDF(){ if(DP.edit) dpGuardarEd(); let p = document.getElementById('dpPrint'); if(p) p.remove(); p = document.createElement('div'); p.id = 'dpPrint'; p.innerHTML = DP.slides.map((s, i) => `<div class="dpPrintP" style="--u:12.8px;width:1280px;height:720px">${dpHtml(s, i, DP.slides.length)}</div>`).join(''); document.body.appendChild(p); document.body.classList.add('dpImprimiendo'); setTimeout(() => { window.print(); setTimeout(() => { document.body.classList.remove('dpImprimiendo'); p.remove(); }, 500); }, 400); }
+function dpCargarPptx(){ if(window.PptxGenJS) return Promise.resolve(); return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'; s.onload = ok; s.onerror = () => ko(new Error('No se pudo cargar el generador de PowerPoint (revisa tu conexión).')); document.head.appendChild(s); }); }
+async function dpPPTX(){ if(DP.edit) dpGuardarEd(); try{ toast('Preparando el PowerPoint…', 'info', 2000); await dpCargarPptx(); const T = DP_TEMAS[DP.tema] || DP_TEMAS.aurora, h = c => c.replace('#', ''), S = smActual() || {};
+    const pp = new PptxGenJS(); pp.layout = 'LAYOUT_WIDE'; pp.title = S.titulo || 'Sermón'; const fuente = T.font === 'Inter' ? 'Calibri' : 'Georgia';
+    DP.slides.forEach((s, i) => { const sl = pp.addSlide(); sl.background = { color: h(T.bg[1]) }; sl.addShape(pp.ShapeType.ellipse, { x: 9.5, y: -2, w: 6, h: 6, fill: { color: h(T.bg[2]), transparency: 55 }, line: { color: h(T.bg[2]), transparency: 100 } }); sl.addShape(pp.ShapeType.ellipse, { x: -2, y: 4.5, w: 5, h: 5, fill: { color: h(T.bg[3]), transparency: 70 }, line: { color: h(T.bg[3]), transparency: 100 } });
+      const tx = h(T.tx), ac = h(T.ac), sub = h(T.sub), bul = (s.puntos || []).map(p => ({ text: p, options: { bullet: { code: '25CF' }, breakLine: true } }));
+      if(s.icono) sl.addText(s.icono, { x: 0.6, y: 0.5, w: 1.2, h: 1, fontSize: 40 });
+      if(s.tipo === 'portada' || s.tipo === 'cierre'){ sl.addText(s.titulo || '', { x: 0.8, y: 2.2, w: 11.7, h: 1.8, fontSize: 54, bold: true, color: tx, fontFace: fuente, align: 'center' }); sl.addText(s.subtitulo || s.cuerpo || '', { x: 1.5, y: 4.1, w: 10.3, h: 1.4, fontSize: 24, color: sub, fontFace: fuente, align: 'center' }); if(s.ref && s.tipo === 'cierre') sl.addText(dpRefBonita(s.ref), { x: 1.5, y: 5.6, w: 10.3, h: 0.6, fontSize: 18, color: ac, align: 'center' }); }
+      else if(s.tipo === 'texto'){ sl.addText('“', { x: 0.6, y: 0.3, w: 1.5, h: 1.5, fontSize: 96, color: ac, fontFace: 'Georgia' }); sl.addText(s.cuerpo || '', { x: 1.2, y: 1.3, w: 10.9, h: 4.4, fontSize: 30, italic: true, color: tx, fontFace: 'Georgia', valign: 'middle' }); sl.addText(s.titulo || dpRefBonita(s.ref || ''), { x: 1.2, y: 5.9, w: 10.9, h: 0.7, fontSize: 20, bold: true, color: ac, align: 'right' }); }
+      else if(s.tipo === 'punto'){ sl.addText(DP_ROM[(s.n || 1) - 1] || String(s.n || ''), { x: 0.6, y: 1.6, w: 3, h: 3, fontSize: 130, bold: true, color: ac, fontFace: 'Georgia', align: 'center' }); sl.addText(s.titulo || '', { x: 3.9, y: 1.1, w: 8.8, h: 1.4, fontSize: 38, bold: true, color: tx, fontFace: fuente }); if(bul.length) sl.addText(bul, { x: 3.9, y: 2.6, w: 8.8, h: 3.4, fontSize: 24, color: sub, fontFace: fuente, paraSpaceAfter: 10 }); if(s.ref) sl.addText('📖 ' + dpRefBonita(s.ref), { x: 3.9, y: 6.1, w: 8.8, h: 0.6, fontSize: 18, color: ac }); }
+      else if(s.tipo === 'aplicacion'){ sl.addText(s.titulo || '', { x: 0.8, y: 0.9, w: 11.7, h: 1.2, fontSize: 40, bold: true, color: tx, fontFace: fuente, align: 'center' }); sl.addText((s.puntos || []).map(p => ({ text: '✓  ' + p, options: { breakLine: true } })), { x: 1.8, y: 2.4, w: 9.7, h: 4, fontSize: 26, color: tx, fontFace: fuente, paraSpaceAfter: 14 }); }
+      else { sl.addText(s.titulo || '', { x: 0.8, y: 1.2, w: 11.7, h: 0.8, fontSize: 20, bold: true, color: ac, align: 'center', charSpacing: 4 }); sl.addText(s.cuerpo || '', { x: 1.2, y: 2.1, w: 10.9, h: 3.6, fontSize: 36, bold: true, color: tx, fontFace: fuente, align: 'center', valign: 'middle' }); if(s.ref) sl.addText(dpRefBonita(s.ref), { x: 1.2, y: 5.9, w: 10.9, h: 0.6, fontSize: 18, color: ac, align: 'center' }); }
+      sl.addText(`${i + 1}`, { x: 12.3, y: 6.9, w: 0.8, h: 0.4, fontSize: 11, color: sub, align: 'right' }); if(s.nota_orador) sl.addNotes(s.nota_orador); });
+    await pp.writeFile({ fileName: (typeof weArchivoSeguro === 'function' ? weArchivoSeguro(S.titulo || 'Sermon') : 'Sermon') + '.pptx' }); toast('PowerPoint descargado.', 'success', 2500); }
+  catch(e){ toast(e.message || String(e), 'error', 5000); } }
+
+/* ===== Panel lateral de la Biblia: contraer / expandir / redimensionar ===== */
+const BBL = JSON.parse(localStorage.getItem('lechem_lado') || '{"min":false,"tabs":false,"w":400}');
+function bblGuardar(){ localStorage.setItem('lechem_lado', JSON.stringify(BBL)); }
+function bblAplicar(){ const c = document.querySelector('.bbCuerpo'), l = document.getElementById('bbLado'); if(!c || !l) return; c.style.setProperty('--bbladow', BBL.w + 'px'); c.classList.toggle('ladoMin', !!BBL.min); l.classList.toggle('tabsMin', !!BBL.tabs);
+  const t = l.querySelector('.bbLadoT'); if(t){ t.textContent = BBL.min ? '⇤' : '⇥'; t.title = BBL.min ? 'Expandir el panel' : 'Contraer el panel'; } const s = l.querySelector('.bbLadoS'); if(s) s.textContent = BBL.tabs ? '▤' : '▦'; }
+function bblToggle(){ BBL.min = !BBL.min; bblGuardar(); bblAplicar(); }
+function bblTabs(){ BBL.tabs = !BBL.tabs; bblGuardar(); bblAplicar(); }
+function bblAncho(d){ BBL.w = Math.max(300, Math.min(760, BBL.w + d)); BBL.min = false; bblGuardar(); bblAplicar(); }
+const _bbLadoOrig = bbLado;
+bbLado = function(){ _bbLadoOrig.apply(this, arguments); const el = document.getElementById('bbLado'); if(!el) return;
+  const tab = BB_TABS.find(x => x[0] === BB.panel) || ['', '', 'Herramientas'];
+  el.insertAdjacentHTML('afterbegin', `<div class="bbRes" title="Arrastra para cambiar el ancho (doble clic: tamaño normal)"></div><div class="bbLadoCab"><button class="bbLadoT" onclick="bblToggle()"></button><b>${tab[1]} ${tab[2]}</b><button onclick="bblAncho(-80)" title="Más angosto">−</button><button onclick="bblAncho(80)" title="Más ancho">+</button><button class="bbLadoS" onclick="bblTabs()" title="Pestañas compactas (solo íconos)"></button></div>`);
+  el.querySelectorAll('.bbTabs button').forEach((b, i) => { const k = BB_TABS[i] && BB_TABS[i][0]; b.onclick = () => { if(BBL.min){ BBL.min = false; bblGuardar(); BB.panel = k; bbLado(); return; } if(BB.panel === k){ bblToggle(); return; } BB.panel = k; bbLado(); }; });
+  const r = el.querySelector('.bbRes'); r.ondblclick = () => { BBL.w = 400; bblGuardar(); bblAplicar(); };
+  r.onpointerdown = e => { e.preventDefault(); r.setPointerCapture(e.pointerId); r.classList.add('on'); const x0 = e.clientX, w0 = BBL.w, c = document.querySelector('.bbCuerpo'); c.style.transition = 'none';
+    r.onpointermove = ev => { BBL.w = Math.max(300, Math.min(760, w0 + (x0 - ev.clientX))); c.style.setProperty('--bbladow', BBL.w + 'px'); };
+    r.onpointerup = () => { r.onpointermove = null; r.classList.remove('on'); c.style.transition = ''; bblGuardar(); }; };
+  bblAplicar(); };
+
+/* ===== Ajustes del texto bíblico: alineación, letra, tamaño, interlineado ===== */
+const BB_FUENTES = [['Noto Serif', 'Noto Serif', 'Clásica'], ['Cormorant Garamond', 'Cormorant', 'Elegante'], ['Merriweather', 'Merriweather', 'Muy legible'], ['Lora', 'Lora', 'Cálida'], ['EB Garamond', 'Garamond', 'Tradicional'], ['Literata', 'Literata', 'Para leer mucho'], ['Inter', 'Inter', 'Moderna sin serifa'], ['Atkinson Hyperlegible', 'Atkinson', 'Alta legibilidad']];
+const BBT = Object.assign({ al: 'left', ff: 'Noto Serif', lh: 1.75 }, JSON.parse(localStorage.getItem('lechem_texto') || '{}'));
+function bbtFuentes(){ if(document.getElementById('bbtFonts')) return; const l = document.createElement('link'); l.id = 'bbtFonts'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Literata:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap'; document.head.appendChild(l); }
+function bbtAplicar(){ const a = document.getElementById('bbApp'); if(!a) return; if(BBT.ff !== 'Noto Serif') bbtFuentes(); a.style.setProperty('--bbff', `'${BBT.ff}'`); a.style.setProperty('--bbal', BBT.al === 'justify' ? 'justify' : 'left'); a.style.setProperty('--bbhy', BBT.al === 'justify' ? 'auto' : 'manual'); a.style.setProperty('--bblh', BBT.lh); a.setAttribute('lang', 'es'); }
+function bbtGuardar(){ localStorage.setItem('lechem_texto', JSON.stringify(BBT)); bbtAplicar(); }
+function bbTexto(btn){ let p = document.getElementById('bbTxPop'); if(p){ p.remove(); return; } bbtFuentes(); p = document.createElement('div'); p.id = 'bbTxPop'; p.className = 'bbTxPop';
+  const pint = () => { p.innerHTML = `<h4>Alineación</h4><div class="bbSeg">${[['left', '⯇ Izquierda'], ['justify', '☰ Justificado']].map(([k, n]) => `<button class="${BBT.al === k ? 'on' : ''}" data-al="${k}">${n}</button>`).join('')}</div>
+    <h4>Tamaño de letra</h4><div class="bbRango"><button class="bbNav" data-fs="-1">A−</button><input type="range" min="13" max="34" value="${BB.fs}" id="bbtFs"><button class="bbNav" data-fs="1">A+</button><output>${BB.fs}px</output></div>
+    <h4>Espacio entre líneas</h4><div class="bbSeg">${[[1.45, 'Compacto'], [1.75, 'Normal'], [2.1, 'Amplio']].map(([k, n]) => `<button class="${BBT.lh == k ? 'on' : ''}" data-lh="${k}">${n}</button>`).join('')}</div>
+    <h4>Tipo de letra</h4><div class="bbFuentes">${BB_FUENTES.map(([f, n, d]) => `<button class="${BBT.ff === f ? 'on' : ''}" data-ff="${f}" style="font-family:'${f}',serif">${n}<small>${d}</small></button>`).join('')}</div>
+    <div class="bbTxMuestra" style="font-size:${Math.min(BB.fs, 18)}px">Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.</div>
+    <div class="bbSeg" style="margin-top:10px"><button data-reset="1">↺ Restablecer</button></div>`;
+    const m = p.querySelector('.bbTxMuestra'); m.style.setProperty('--bbff', `'${BBT.ff}'`); m.style.setProperty('--bbal', BBT.al); m.style.setProperty('--bblh', BBT.lh);
+    p.querySelector('#bbtFs').oninput = e => { bbFs(+e.target.value - BB.fs); p.querySelector('output').textContent = BB.fs + 'px'; }; };
+  p.onclick = e => { const b = e.target.closest('button'); if(!b) return; const d = b.dataset; if(d.al) BBT.al = d.al; if(d.lh) BBT.lh = +d.lh; if(d.ff) BBT.ff = d.ff; if(d.fs) bbFs(+d.fs); if(d.reset){ Object.assign(BBT, { al: 'left', ff: 'Noto Serif', lh: 1.75 }); bbFs(18 - BB.fs); } bbtGuardar(); pint(); };
+  pint(); const app = document.getElementById('bbApp'); app.style.position = app.style.position || 'relative'; app.appendChild(p); const r = btn.getBoundingClientRect(), ra = app.getBoundingClientRect(); p.style.top = (r.bottom - ra.top + 6) + 'px'; p.style.left = Math.max(8, Math.min(ra.width - 330, r.right - ra.left - 320)) + 'px';
+  setTimeout(() => document.addEventListener('pointerdown', function f(ev){ if(!p.isConnected){ document.removeEventListener('pointerdown', f); return; } if(!p.contains(ev.target) && ev.target !== btn){ p.remove(); document.removeEventListener('pointerdown', f); } }), 0); }
+const _bbBarraOrig = bbBarra;
+bbBarra = function(){ _bbBarraOrig.apply(this, arguments); bbtAplicar(); const el = document.getElementById('bbBar'); if(!el || el.querySelector('.bbTxBtn')) return; const a = [...el.querySelectorAll('button')].find(b => b.textContent.trim() === 'A+'); if(a) a.insertAdjacentHTML('afterend', '<button class="bbNav bbTxBtn" title="Ajustes del texto: justificar, tipo y tamaño de letra" onclick="bbTexto(this)"><b>Aa</b> Texto</button>'); };
 
 </script>
 </body>
