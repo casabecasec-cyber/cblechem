@@ -766,7 +766,102 @@ body.lechem a{color:inherit}
 .lcReloj,.lcAnio{border-radius:var(--lc-r);padding:18px 20px;background:var(--lc-card);border:1px solid var(--lc-linea);box-shadow:var(--lc-sombra);position:relative;overflow:hidden}
 .lcReloj.ec::after,.lcReloj.il::after{content:"";position:absolute;right:-46px;top:-46px;width:96px;height:96px;border-radius:50%;opacity:.13} .lcReloj.ec::after{background:linear-gradient(#ffdd00 50%,#034ea2 50% 75%,#ed1c24 75%)} .lcReloj.il::after{background:radial-gradient(circle,#0038b8 30%,transparent 31%),linear-gradient(#0038b8 12%,#fff 12% 88%,#0038b8 88%)}
 .lcRT{display:flex;gap:10px;align-items:center} .lcBand{font-size:28px} .lcRT small{display:block;color:var(--lc-sub);font-size:12px}
-.lcHora{font-family:"Cormorant Garamond",Georgia,serif;font-size:50px;font-weight:700;letter-spacing:1px;margin:6px 0 0;font-variant-numeric:tabular-nums} @media(max-width:1180px) and (min-width:1001px){#lcNav{gap:0;margin-left:6px}#lcNav>a{padding:7px 8px;font-size:13px}.lcModoLocal{white-space:nowrap}}
+.lcHora{font-family:"Cormorant Garamond",Georgia,serif;font-size:50px;font-weight:700;letter-spacing:1px;margin:6px 0 0;font-variant-numeric:tabular-nums} @media(max-width:1320px) and (min-width:1001px){#lcNav{gap:0;margin-left:6px}#lcNav>a{padding:7px 8px;font-size:13px}.lcModoLocal{white-space:nowrap}}
+/* ===== Taller y Sermones ===== */
+.lcSinSel,.lcSinSel *{user-select:none!important;-webkit-user-select:none!important;cursor:grabbing!important}
+.lcFantasma{position:fixed;z-index:9000;pointer-events:none;opacity:.92;transform:rotate(2deg);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.lcArrastrando{opacity:.35}
+.tlHueco{height:6px;border-radius:6px;background:var(--lc-trigo,#c8962e);margin:4px 0}
+.tlApp{padding:18px 0 40px}
+.tlHead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.tlHead h1,.smListaH h2{font-family:"Cormorant Garamond",Georgia,serif;margin:0}
+.tlHead h1{font-size:40px}
+.tlNube{font-size:12px;color:var(--lc-sub);white-space:nowrap}.tlNube.ok{color:#16a34a}.tlNube.error{color:#dc2626}
+.tlPega{display:flex;gap:10px;margin:14px 0;padding:12px;background:var(--lc-card);border:1px dashed var(--lc-trigo,#c8962e);border-radius:var(--lc-r,16px)}
+.tlPega textarea{flex:1;border:none;background:transparent;resize:vertical;font:inherit;color:inherit;outline:none;min-height:46px}
+.tlPegaA{display:flex;flex-direction:column;gap:6px}
+.tlBarra{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tlBarra input,.smLista input,.smDoc input,.smForm input,.smForm select{padding:8px 12px;border:1px solid var(--lc-linea);border-radius:10px;background:var(--lc-card);color:inherit;font:inherit}
+.tlTablero{display:flex;gap:14px;overflow-x:auto;align-items:flex-start;padding-bottom:12px;min-height:60vh}
+.tlColm{flex:0 0 300px;background:rgba(200,150,46,.07);border:1px solid var(--lc-linea);border-radius:var(--lc-r,16px);padding:10px;max-height:78vh;display:flex;flex-direction:column}
+.tlColm header{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.tlColT{flex:1;border:none;background:transparent;font:700 15px Inter,system-ui,sans-serif;color:var(--lc-tinta);padding:4px 6px;border-radius:8px}
+.tlColT:focus{background:var(--lc-card);outline:1px solid var(--lc-trigo,#c8962e)}
+.tlCnt{font-size:12px;color:var(--lc-sub);background:var(--lc-card);border-radius:999px;padding:1px 8px}
+.tlLista{flex:1;overflow-y:auto;min-height:80px;padding:2px;border-radius:12px;transition:background .15s}
+.tlLista.sobre{background:rgba(200,150,46,.14)}
+.tlVacia{color:var(--lc-sub);font-size:13px;text-align:center;padding:24px 8px;border:1px dashed var(--lc-linea);border-radius:12px}
+.tlCard{--tl-c:transparent;position:relative;background:var(--lc-card);border:1px solid var(--lc-linea);border-left:4px solid var(--tl-c);border-radius:12px;padding:10px 12px 6px;margin-bottom:8px;box-shadow:var(--lc-sombra);cursor:grab;user-select:none;-webkit-user-select:none}
+.tlCard:hover{border-color:var(--lc-trigo,#c8962e)}
+.tlCard.marcada{outline:2px solid var(--lc-trigo,#c8962e)}
+.tlTxt{font-size:14px;line-height:1.5;white-space:normal;word-wrap:break-word}
+.tlNota{font-size:12.5px;color:var(--lc-sub);margin-top:6px}
+.tlCard footer{display:flex;align-items:center;gap:2px;margin-top:6px;border-top:1px dashed var(--lc-linea);padding-top:4px}
+.tlCard footer small{color:var(--lc-sub);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px}
+.tlAsa{cursor:grab;color:var(--lc-sub);font-size:15px;padding:0 4px;touch-action:none}
+.tlMarca{display:inline-flex;align-items:center;cursor:pointer}
+.tlIco{background:none;border:none;cursor:pointer;font-size:14px;padding:3px 5px;border-radius:8px;color:inherit;opacity:.75}
+.tlIco:hover{opacity:1;background:rgba(200,150,46,.15)}
+.tlEd,.tlNotaEd{width:100%;box-sizing:border-box;border:1px solid var(--lc-linea);border-radius:8px;padding:8px;font:inherit;background:var(--lc-perg,#fff);color:inherit;margin-bottom:6px}
+.tlAcc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+@media(pointer:fine){.tlCard{touch-action:none}}
+.lcFlot{position:fixed;z-index:9500;background:var(--lc-card);border:1px solid var(--lc-linea);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:4px;display:flex;gap:2px;align-items:center;font-size:13px}
+.lcFlot button{background:none;border:none;cursor:pointer;padding:6px 9px;border-radius:8px;color:var(--lc-tinta);font:600 12.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.lcFlot button:hover{background:rgba(200,150,46,.16)}
+.lcMenuF{flex-direction:column;align-items:stretch}.lcMenuF button{text-align:left}
+.lcBurbuja b{padding:0 6px;font-family:"Cormorant Garamond",Georgia,serif;font-size:15px}
+.lcCopiaAviso{left:50%;bottom:24px;transform:translateX(-50%);padding:8px 10px;gap:8px}
+.lcHerr{position:fixed;top:72px;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));z-index:8000;background:var(--lc-card);border:1px solid var(--lc-linea);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.25);display:flex;flex-direction:column}
+.lcHerr header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--lc-linea)}
+.lcHerrC{overflow-y:auto;padding:12px 16px;font-size:14px;line-height:1.55}
+.lcHerrC h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;margin:4px 0}
+.lcOrig b{font-family:"Noto Serif Hebrew","Noto Serif",serif;font-size:20px;color:var(--lc-trigo)}
+.lcTabla{border-collapse:collapse;width:100%;font-size:13px}.lcTabla td{border-bottom:1px solid var(--lc-linea);padding:4px 6px;vertical-align:top}
+.lcMiniMapa{height:240px;border-radius:12px;margin-bottom:10px}
+.lcLugar{padding:8px 0;border-bottom:1px solid var(--lc-linea)}
+.lcItem{padding:8px 10px;margin:6px 0;border:1px solid var(--lc-linea);border-radius:12px;background:rgba(200,150,46,.05)}
+.lcItem small{display:block;color:var(--lc-sub)}
+.lcItemA{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.smApp{display:grid;grid-template-columns:250px minmax(0,1fr) 330px;gap:16px;padding:18px 0 40px;align-items:start}
+.smLista,.smHerr{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow-y:auto;background:var(--lc-card);border:1px solid var(--lc-linea);border-radius:var(--lc-r,16px);padding:12px}
+.smListaH{display:flex;flex-direction:column;gap:2px}
+.smLista input{width:100%;box-sizing:border-box;margin:8px 0}
+.smItem{padding:8px 10px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.smItem:hover{background:rgba(200,150,46,.1)}.smItem.on{background:rgba(200,150,46,.2);border-color:var(--lc-trigo,#c8962e)}
+.smItem b{display:block;font-size:14px}.smItem small{color:var(--lc-sub);font-size:11.5px}
+.smCentro{min-width:0}
+.smBarra{display:flex;gap:6px;align-items:center;margin-bottom:8px;position:sticky;top:64px;z-index:5;background:var(--lc-perg,transparent);padding:6px 0}
+.smDoc{background:var(--lc-card);border:1px solid var(--lc-linea);border-radius:var(--lc-r,16px);padding:26px 30px;box-shadow:var(--lc-sombra)}
+.smTit{width:100%;box-sizing:border-box;border:none!important;font:700 32px "Cormorant Garamond",Georgia,serif!important;padding:4px 0!important;background:transparent!important}
+.smFila{display:flex;gap:10px;flex-wrap:wrap}.smFila label{flex:1;min-width:150px}
+.smTB{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}.smTB input{flex:1}
+.smTexto{margin:8px 0 14px;padding:10px 14px;border-left:3px solid var(--lc-trigo,#c8962e);background:rgba(200,150,46,.06);border-radius:0 10px 10px 0;font-style:italic;font-size:14.5px}
+.smTexto:empty{display:none}
+.smCampo{margin:10px 0;border-radius:12px;transition:background .15s,outline .15s}
+.smCampo.sobre{outline:2px dashed var(--lc-trigo,#c8962e);background:rgba(200,150,46,.1)}
+.smCampoH{display:flex;align-items:center;justify-content:space-between}
+.smCampo label{font-weight:700;font-size:13px;color:var(--lc-sub)}
+.smCampo textarea,.smCampo input{width:100%;box-sizing:border-box;border:1px solid var(--lc-linea);border-radius:10px;padding:9px 11px;font:inherit;font-size:14.5px;line-height:1.55;background:var(--lc-perg,#fff);color:inherit;resize:vertical}
+.smResalta{outline:2px solid var(--lc-trigo,#c8962e)!important}
+.smH3{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;margin:18px 0 6px}
+.smPunto{border:1px solid var(--lc-linea);border-radius:14px;padding:10px 14px;margin:10px 0;background:rgba(43,37,96,.03)}
+.smPuntoH{display:flex;align-items:center;gap:8px}.smPuntoH input{flex:1;font-weight:700;padding:7px 10px}
+.smAsa{cursor:grab;font-size:18px;color:var(--lc-sub);touch-action:none;user-select:none}
+.smTabs{display:flex;gap:4px;margin-bottom:8px}.smTabs button{flex:1;border:1px solid var(--lc-linea);background:none;border-radius:10px;padding:7px;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:var(--lc-sub)}
+.smTabs button.on{background:rgba(200,150,46,.2);color:var(--lc-tinta);border-color:var(--lc-trigo,#c8962e)}
+.smHerrL{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.smHerrL button{text-align:left;border:1px solid var(--lc-linea);background:none;border-radius:10px;padding:8px 10px;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:var(--lc-tinta)}
+.smHerrL button:hover{background:rgba(200,150,46,.12)}
+#smHR{font-size:14px;line-height:1.5}#smHR h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;margin:8px 0 4px}
+.smTLc{position:relative;padding:8px 30px 8px 10px;border:1px solid var(--lc-linea);border-radius:10px;margin:6px 0;cursor:grab;user-select:none;font-size:13px;background:var(--lc-card)}
+.smTLc small{color:var(--lc-sub);font-size:11px}.smTLc .tlIco{position:absolute;right:4px;top:4px}
+@media(pointer:fine){.smTLc{touch-action:none}}
+.smForm{background:var(--lc-card);border:1px solid var(--lc-linea);border-radius:var(--lc-r,16px);padding:22px 26px}
+.smForm label{display:block;font-weight:600;font-size:13px;margin:8px 0}.smForm input,.smForm select{width:100%;box-sizing:border-box;margin-top:4px}
+.smMat{max-height:180px;overflow:auto;font-size:13px;border:1px dashed var(--lc-linea);border-radius:10px;padding:6px 10px}.smMat div{padding:3px 0;border-bottom:1px solid var(--lc-linea)}
+.smVacio{text-align:center;padding:60px 20px;background:var(--lc-card);border:1px solid var(--lc-linea);border-radius:var(--lc-r,16px)}.smVacio .tlAcc{justify-content:center}
+@media(max-width:1200px){.smApp{grid-template-columns:220px minmax(0,1fr)}.smHerr{grid-column:1/-1;position:static;max-height:none}}
+@media(max-width:760px){.smApp{grid-template-columns:1fr}.smLista{position:static;max-height:none}.smDoc{padding:16px}.tlColm{flex-basis:84vw}}
 .lcFechasTop{margin:12px 0 0}
 .lcMini{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .lcMiniC{display:inline-flex;align-items:baseline;gap:6px;padding:4px 11px;border-radius:999px;background:var(--lc-card);border:1px solid var(--lc-linea);font-size:12px;line-height:1.3}
@@ -1597,7 +1692,7 @@ async function baTiempo(){ baCargando('Cargando la línea de tiempo…'); let D;
 <script>
 /* ================= LECHEM: portada, navegación, fechas, diario y noticias ================= */
 const LC = { area: 'inicio', biblia: false, vers: null, diario: null, dDia: null, noticias: null, nFuente: '', reloj: null, verDia: 0, tema: localStorage.getItem('lechem_tema') || 'claro' };
-const LC_AREAS = { inicio: ['🏠', 'Inicio'], biblia: ['📖', 'Biblia'], apocrifos: ['📜', 'Apócrifos'], historico: ['🏛️', 'Archivo histórico'], arqueologia: ['⛏️', 'Arqueología'], mapas: ['🗺️', 'Mapas'], tiempo: ['⏳', 'Línea de tiempo'], biblioteca: ['📚', 'Biblioteca'] };
+const LC_AREAS = { inicio: ['🏠', 'Inicio'], biblia: ['📖', 'Biblia'], apocrifos: ['📜', 'Apócrifos'], historico: ['🏛️', 'Archivo histórico'], arqueologia: ['⛏️', 'Arqueología'], mapas: ['🗺️', 'Mapas'], tiempo: ['⏳', 'Línea de tiempo'], biblioteca: ['📚', 'Biblioteca'], taller: ['🛠️', 'Taller'], sermones: ['🎤', 'Sermones'] };
 const LC_TZ_EC = 'America/Guayaquil', LC_TZ_IL = 'Asia/Jerusalem';
 const LC_FIESTAS = [['Tishri', 1, 2, 'Rosh Hashaná — Fiesta de las Trompetas', 'LEV 23:23-25'], ['Tishri', 10, 1, 'Yom Kipur — Día de la Expiación', 'LEV 23:26-32'], ['Tishri', 15, 7, 'Sucot — Fiesta de los Tabernáculos', 'LEV 23:33-43'], ['Tishri', 22, 1, 'Sheminí Atséret — el octavo día', 'LEV 23:36'], ['Kislev', 25, 8, 'Janucá — Fiesta de la Dedicación', 'JHN 10:22-23'], ['Adar*', 14, 1, 'Purim', 'EST 9:20-28'], ['Nisan', 14, 1, 'Pésaj — la Pascua', 'EXO 12:1-14'], ['Nisan', 15, 7, 'Fiesta de los Panes sin levadura', 'LEV 23:6-8'], ['Sivan', 6, 1, 'Shavuot — Pentecostés', 'ACT 2:1-4'], ['Av', 9, 1, 'Tishá beAv — duelo por la destrucción del Templo', 'LAM 1:1']];
 
@@ -1620,12 +1715,13 @@ function lcFiestas(hoy){ const ev = [], base = new Date(hoy); let leap = false;
 /* --- tema y navegación --- */
 function lcTema(t){ LC.tema = t || (LC.tema === 'claro' ? 'oscuro' : 'claro'); localStorage.setItem('lechem_tema', LC.tema); document.documentElement.dataset.tema = LC.tema; const b = document.getElementById('lcTemaBtn'); if(b) b.textContent = LC.tema === 'claro' ? '🌙' : '☀️'; }
 function lcNav(){ const el = document.getElementById('lcNav'); if(!el) return; const est = ['apocrifos', 'historico', 'arqueologia', 'mapas', 'tiempo'];
-  el.innerHTML = `<a class="${LC.area === 'inicio' ? 'on' : ''}" href="#inicio">Inicio</a><a class="${LC.area === 'biblia' ? 'on' : ''}" href="#biblia">Biblia</a>
-    ${est.map(k => `<a class="${LC.area === k ? 'on' : ''}" href="#${k}" title="${LC_AREAS[k][1]}">${{ historico: 'Histórico' }[k] || LC_AREAS[k][1]}</a>`).join('')}
+  el.innerHTML = `<a class="${LC.area === 'inicio' ? 'on' : ''}" href="#inicio">Inicio</a><a class="${LC.area === 'biblia' ? 'on' : ''}" href="#biblia">Biblia</a><a class="${LC.area === 'taller' ? 'on' : ''}" href="#taller">Taller</a><a class="${LC.area === 'sermones' ? 'on' : ''}" href="#sermones">Sermones</a>
+    ${est.map(k => `<a class="${LC.area === k ? 'on' : ''}" href="#${k}" title="${LC_AREAS[k][1]}">${{ historico: 'Histórico', tiempo: 'Cronología' }[k] || LC_AREAS[k][1]}</a>`).join('')}
     <a class="${LC.area === 'biblioteca' ? 'on' : ''}" href="#biblioteca">Biblioteca</a>`; }
 async function lcIr(area){ area = LC_AREAS[area] ? area : 'inicio'; LC.area = area; document.querySelectorAll('.lcDrop').forEach(x => x.classList.remove('abierto')); document.body.classList.remove('lcMenuAbierto'); lcNav(); window.scrollTo({ top: 0 });
   const main = document.getElementById('main');
-  if(area === 'inicio'){ if(LC.biblia && BB.modo === 'mapas' && BA.mapa){ try{ BA.mapa.remove(); }catch(e){} BA.mapa = null; } LC.biblia = false; lcPortada(); return; }
+  if(area !== 'sermones') SM.abierto = false; const hp = document.getElementById('lcHerr'); if(hp && area !== LC._areaPrev) hp.remove(); LC._areaPrev = area;
+  if(area === 'inicio' || area === 'taller' || area === 'sermones'){ if(LC.biblia && BB.modo === 'mapas' && BA.mapa){ try{ BA.mapa.remove(); }catch(e){} BA.mapa = null; } LC.biblia = false; if(area === 'taller') lcTaller(); else if(area === 'sermones') lcSermones(); else lcPortada(); return; }
   if(!LC.biblia){ LC.biblia = true; main.innerHTML = ''; await renderEstudioBiblico(); }
   if(BB.modo !== area) bbModo(area);
   if(LC.despues){ const f = LC.despues; LC.despues = null; setTimeout(f, 30); } }
@@ -1658,7 +1754,8 @@ async function lcPortada(){ const main = document.getElementById('main'); const 
       ['mapas', '🗺️', 'Mapas', 'Los lugares de cada capítulo, qué país son hoy, rutas y dónde se escribió cada libro.', 'g5'],
       ['tiempo', '⏳', 'Línea de tiempo', 'De Abraham a hoy, el canon, las traducciones y las profecías.', 'g6'],
       ['biblioteca', '📚', 'Biblioteca', 'Sube tus libros en PDF: se comprimen y se guardan en tu cuenta.', 'g7'],
-      ['sermon', '🎤', 'Sermones y notas', 'Prepara sermones con IA, guárdalos en la nube y predica en modo púlpito.', 'g8']].map(([k, i, t, d, g]) => `<a class="lcCard ${g}" ${k === 'sermon' ? `onclick="lcLuego('biblia', () => { BB.panel='sermon'; bbLado(); })"` : `href="#${k}"`}><span class="lcCardI">${i}</span><b>${t}</b><small>${d}</small><em>Entrar →</em></a>`).join('')}</div></section>
+      ['sermones', '🎤', 'Sermones', 'Bosquejos con IA, herramientas homiléticas, editor profesional y modo púlpito. Se guardan en tu cuenta.', 'g8'],
+      ['taller', '🛠️', 'Taller', 'Tu mesa de trabajo: envía textos desde la app, ordénalos arrastrando y conviértelos en sermones.', 'g1']].map(([k, i, t, d, g]) => `<a class="lcCard ${g}" href="#${k}"><span class="lcCardI">${i}</span><b>${t}</b><small>${d}</small><em>Entrar →</em></a>`).join('')}</div></section>
     <section class="lcSec"><div class="lcSecH"><h2>Noticias cristianas</h2><button class="lcBtnS" onclick="lcNoticias(true)">↻ Actualizar</button></div><div id="lcNot"><div class="lcNotGrid">${'<div class="lcSkel"></div>'.repeat(3)}</div></div></section>
     <footer class="lcPie"><div class="lcHeb pq" lang="he">לֶחֶם</div><p>Lechem · Estudio bíblico. Textos bíblicos de dominio público o con licencia libre (ver <a href="biblia/LICENCIAS.md" target="_blank">licencias</a>). El devocional y la pregunta del día se preparan con IA: contrástalos siempre con la Escritura.</p></footer></div>`;
   lcFechas(); clearInterval(LC.reloj); LC.reloj = setInterval(() => { if(document.getElementById('lcFechas')) lcRelojes(); else clearInterval(LC.reloj); }, 1000);
@@ -1776,7 +1873,7 @@ function lcPintarNoticias(){ const el = document.getElementById('lcNot'), N = LC
 function lcUsuarioUI(){ const el = document.getElementById('lcUsuario'); if(!el) return; const u = currentUser;
   if(!LC_FB_OK){ el.innerHTML = `<span class="lcModoLocal" title="Configura Firebase en index.html para guardar en la nube">💾 Modo local</span>`; return; }
   if(!u || u.isAnonymous) el.innerHTML = `<button class="lcBtnEntrar" onclick="lcLogin()">Iniciar sesión</button>`;
-  else el.innerHTML = `<div class="lcDrop lcUser"><button onclick="this.parentNode.classList.toggle('abierto')"><span class="lcAv">${lcE((u.displayName || u.email || '?')[0].toUpperCase())}</span></button><div class="lcDropM der"><div class="lcUInfo"><b>${lcE(u.displayName || '')}</b><small>${lcE(u.email || '')}</small></div><a onclick="lcLuego('biblia', () => { BB.panel='sermon'; bbLado(); })">🎤 Mis sermones</a><a onclick="lcLuego('biblia', () => { BB.panel='notas'; bbLado(); })">📝 Mis notas</a><a href="#biblioteca">📚 Mi biblioteca</a><a onclick="lcSalir()">🚪 Cerrar sesión</a></div></div>`; }
+  else el.innerHTML = `<div class="lcDrop lcUser"><button onclick="this.parentNode.classList.toggle('abierto')"><span class="lcAv">${lcE((u.displayName || u.email || '?')[0].toUpperCase())}</span></button><div class="lcDropM der"><div class="lcUInfo"><b>${lcE(u.displayName || '')}</b><small>${lcE(u.email || '')}</small></div><a href="#sermones">🎤 Mis sermones</a><a href="#taller">🛠️ Mi taller</a><a onclick="lcLuego('biblia', () => { BB.panel='notas'; bbLado(); })">📝 Mis notas</a><a href="#biblioteca">📚 Mi biblioteca</a><a onclick="lcSalir()">🚪 Cerrar sesión</a></div></div>`; }
 function lcLogin(modo){ modo = modo || 'entrar'; const lcForzado = LC_LOGIN_OBLIGATORIO && LC_FB_OK && (!currentUser || currentUser.isAnonymous); let m = document.getElementById('lcLoginM'); if(!m){ m = document.createElement('div'); m.id = 'lcLoginM'; m.className = 'lcModal'; document.body.appendChild(m); } if(lcForzado){ m.style.background = 'rgba(15,12,30,.96)'; m.dataset.forzado = '1'; } else { m.style.background = ''; delete m.dataset.forzado; }
   m.innerHTML = `<div class="lcModalC">${lcForzado ? '' : `<button class="lcX" onclick="this.closest('.lcModal').remove()">✕</button>`}<div class="lcHeb pq" lang="he">לֶחֶם</div><h3>${modo === 'registro' ? 'Crea tu cuenta' : modo === 'olvido' ? 'Recuperar contraseña' : 'Bienvenido a Lechem'}</h3><p class="lcNotaF">Con tu cuenta, tus notas, sermones, subrayados y libros se guardan en la nube y los ves en cualquier equipo.</p>
     <form onsubmit="event.preventDefault(); lcAuth('${modo}', this)">${modo === 'registro' ? '<input name="n" placeholder="Tu nombre" required>' : ''}<input name="e" type="email" placeholder="Correo electrónico" required autocomplete="email">${modo !== 'olvido' ? `<input name="p" type="password" placeholder="Contraseña${modo === 'registro' ? ' (mínimo 6 caracteres)' : ''}" required minlength="6" autocomplete="${modo === 'registro' ? 'new-password' : 'current-password'}">` : ''}<button class="lcBtnP">${modo === 'registro' ? 'Crear cuenta' : modo === 'olvido' ? 'Enviar enlace' : 'Entrar'}</button><div class="lcAuthErr" id="lcAuthErr"></div></form>
@@ -1791,7 +1888,7 @@ async function lcAuth(modo, f){ const err = document.getElementById('lcAuthErr')
     const m = document.getElementById('lcLoginM'); if(m) m.remove(); toast('¡Bienvenido a Lechem!', 'success'); }
   catch(e){ if(err) err.textContent = msj(e); else toast(msj(e), 'error', 5000); } }
 async function lcSalir(){ try{ await firebase.auth().signOut(); toast('Sesión cerrada.', 'info'); }catch(e){} }
-function lcAlCambiarUsuario(u){ currentUser = u; window.__user = u; lcUsuarioUI(); if(typeof BB_NUBE !== 'undefined'){ BB_NUBE.cargado = false; if(LC.biblia && u) try{ bbSincronizar(); }catch(e){} } if(typeof BL !== 'undefined') BL.cargado = false;
+function lcAlCambiarUsuario(u){ currentUser = u; window.__user = u; lcUsuarioUI(); if(typeof BB_NUBE !== 'undefined'){ BB_NUBE.cargado = false; if(LC.biblia && u) try{ bbSincronizar(); }catch(e){} } if(typeof BL !== 'undefined') BL.cargado = false; TL.cargadoNube = false; if(u && !u.isAnonymous && (LC.area === 'taller' || LC.area === 'sermones')) setTimeout(() => lcIr(LC.area), 50);
   if(LC_LOGIN_OBLIGATORIO && LC_FB_OK && (!u || u.isAnonymous)){ lcLogin(); } else if(u && !u.isAnonymous){ const lm = document.getElementById('lcLoginM'); if(lm && lm.dataset.forzado) lm.remove(); }
   /* Inicio anónimo desactivado: este Firebase comparte reglas con otras apps. */ if(LC.area === 'inicio' && document.querySelector('.lcSaludo')) lcPortadaSaludo(); }
 function lcPortadaSaludo(){ const el = document.querySelector('.lcSaludo'); if(!el) return; const hora = +new Intl.DateTimeFormat('en-US', { timeZone: LC_TZ_EC, hour: 'numeric', hour12: false }).format(new Date()) % 24, s = hora < 12 ? 'Buenos días' : hora < 19 ? 'Buenas tardes' : 'Buenas noches', u = currentUser, n = u && !u.isAnonymous ? (u.displayName || (u.email || '').split('@')[0]) : ''; el.innerHTML = `${s}${n ? ', <b>' + lcE(n) + '</b>' : ''}. ¿Qué quieres estudiar hoy?`; }
@@ -1803,7 +1900,211 @@ function lcIniciar(){ lcTema(LC.tema); lcNav(); lcUsuarioUI();
   if(LC_FB_OK) firebase.auth().onAuthStateChanged(lcAlCambiarUsuario);
   lcHash(); }
 
-lcIniciar();
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lcIniciar); else setTimeout(lcIniciar, 0);
+</script>
+<script>
+/* =====================================================================
+   Lechem · TALLER y SERMONES (área de trabajo profesional)
+   - Taller: tarjetas en columnas que se arrastran con el mouse o el dedo
+     (sin seleccionar texto), pegar información, «Enviar al Taller» desde
+     cualquier parte de la app, burbuja al pasar el cursor por una palabra
+     (significado, mapa, buscar en la Biblia).
+   - Sermones: editor de bosquejo a pantalla completa con herramientas de IA
+     y material arrastrable desde el Taller.
+   Todo se guarda en el navegador y en Firebase (biblia_usuario/{uid}/taller
+   y biblia_usuario/{uid}/sermones).
+   ===================================================================== */
+const TL = { datos: null, timer: null, cargadoNube: false, filtro: '', sel: new Set(), edit: null };
+const TL_COLORES = ['', '#c8962e', '#2563eb', '#16a34a', '#dc2626', '#7c3aed', '#0891b2'];
+function tlId(p){ return (p || 'c') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function tlVacio(){ return { f: Date.now(), cols: [{ id: 'k1', t: 'Ideas', ids: [] }, { id: 'k2', t: 'Textos bíblicos', ids: [] }, { id: 'k3', t: 'Ilustraciones', ids: [] }, { id: 'k4', t: 'Para el sermón', ids: [] }], cards: {} }; }
+function tlNormal(d){ if(!d || !Array.isArray(d.cols) && typeof d.cols !== 'object') return tlVacio(); d.cols = Object.values(d.cols || {}).map(c => ({ id: c.id, t: c.t || 'Columna', ids: Object.values(c.ids || {}) })); d.cards = d.cards || {}; d.cols.forEach(c => { c.ids = c.ids.filter(id => d.cards[id]); }); const usadas = new Set(d.cols.flatMap(c => c.ids)); Object.keys(d.cards).forEach(id => { if(!usadas.has(id) && d.cols[0]) d.cols[0].ids.push(id); }); if(!d.cols.length) return tlVacio(); return d; }
+function tlDatos(){ if(!TL.datos){ try{ TL.datos = tlNormal(JSON.parse(localStorage.getItem('lechem_taller') || 'null')); }catch(e){ TL.datos = tlVacio(); } } return TL.datos; }
+function tlRefNube(){ const u = bbUid(); if(!u || !db) return null; return db.ref(`biblia_usuario/${u}/taller`); }
+function tlEstado(t, cls){ document.querySelectorAll('.tlNube').forEach(e => { e.textContent = t; e.className = 'tlNube ' + (cls || ''); }); }
+function tlGuardar(){ const d = tlDatos(); d.f = Date.now(); localStorage.setItem('lechem_taller', JSON.stringify(d)); const r = tlRefNube(); if(!r){ tlEstado('💾 Solo en este equipo'); return; } tlEstado('☁️ Guardando…');
+  clearTimeout(TL.timer); TL.timer = setTimeout(async () => { try{ await r.set(JSON.parse(JSON.stringify(d))); tlEstado('☁️ Guardado en tu cuenta', 'ok'); }catch(e){ tlEstado('⚠ No se pudo guardar en la nube', 'error'); console.warn(e); } }, 900); }
+async function tlCargarNube(){ const r = tlRefNube(); if(!r || TL.cargadoNube) return; try{ const s = await r.once('value'), v = s.val(); TL.cargadoNube = true; const loc = tlDatos(); if(v && (v.f || 0) > (loc.f || 0)){ TL.datos = tlNormal(v); localStorage.setItem('lechem_taller', JSON.stringify(TL.datos)); } else if(Object.keys(loc.cards).length) tlGuardar(); tlEstado('☁️ Guardado en tu cuenta', 'ok'); }catch(e){ tlEstado('⚠ Sin conexión con la nube', 'error'); } }
+function tlAgregar(texto, src, colId){ texto = String(texto || '').trim(); if(!texto) return null; const d = tlDatos(), id = tlId(); d.cards[id] = { id, t: texto.slice(0, 20000), src: src || '', nota: '', color: '', f: Date.now() }; const col = d.cols.find(c => c.id === colId) || d.cols[0]; col.ids.unshift(id); tlGuardar(); return id; }
+function tlOrigen(){ try{ if(LC.biblia && typeof BB !== 'undefined' && BB.b != null){ const v = BB.sel && BB.sel.length ? BB.sel : null; return `${LC_AREAS[LC.area] ? LC_AREAS[LC.area][1] : 'Biblia'} · ${bbRef(BB.b, BB.c, v ? v[0] : 0, v ? v[v.length - 1] : 0)}`; } }catch(e){} return LC_AREAS[LC.area] ? LC_AREAS[LC.area][1] : 'Lechem'; }
+function tlEnviar(texto, src){ if(tlAgregar(texto, src || tlOrigen())){ toast('📌 Enviado al Taller.', 'success', 2200); if(LC.area === 'taller') tlPintar(); } }
+
+/* ---------- arrastre genérico (mouse y táctil, sin seleccionar texto) ---------- */
+function lcArrastre(ev, el, op){ if(ev.button > 0) return; const x0 = ev.clientX, y0 = ev.clientY; let fant = null, activo = false;
+  const mover = e => { const x = e.clientX, y = e.clientY; if(!activo){ if(Math.hypot(x - x0, y - y0) < 6) return; activo = true; const r = el.getBoundingClientRect(); fant = el.cloneNode(true); fant.classList.add('lcFantasma'); fant.style.width = r.width + 'px'; document.body.appendChild(fant); el.classList.add('lcArrastrando'); document.body.classList.add('lcSinSel'); fant._dx = x - r.left; fant._dy = y - r.top; if(op.inicio) op.inicio(); }
+    e.preventDefault(); fant.style.left = (x - fant._dx) + 'px'; fant.style.top = (y - fant._dy) + 'px'; fant.style.display = 'none'; const bajo = document.elementFromPoint(x, y); fant.style.display = ''; if(op.mover) op.mover(x, y, bajo); };
+  const soltar = e => { document.removeEventListener('pointermove', mover); document.removeEventListener('pointerup', soltar); document.removeEventListener('pointercancel', soltar); if(!activo) return; fant.style.display = 'none'; const bajo = document.elementFromPoint(e.clientX, e.clientY); fant.remove(); el.classList.remove('lcArrastrando'); document.body.classList.remove('lcSinSel'); if(op.soltar) op.soltar(e.clientX, e.clientY, bajo); };
+  document.addEventListener('pointermove', mover, { passive: false }); document.addEventListener('pointerup', soltar); document.addEventListener('pointercancel', soltar); }
+
+/* ---------- área Taller ---------- */
+async function lcTaller(){ const main = document.getElementById('main'); tlDatos();
+  main.innerHTML = `<div id="tlApp" class="tlApp"><div class="tlHead"><div><h1>🛠️ Taller</h1><p class="nota">Tu mesa de trabajo: pega o envía textos desde cualquier parte de Lechem, ordénalos arrastrando las tarjetas y conviértelos en un sermón. Pasa el cursor sobre una palabra para ver su significado o su mapa.</p></div><span class="tlNube"></span></div>
+    <div class="tlPega"><textarea id="tlIn" rows="2" placeholder="Pega o escribe aquí y pulsa Enter para crear una tarjeta (Mayús+Enter: nueva línea)…"></textarea><div class="tlPegaA"><select id="tlCol"></select><button class="btn primary" onclick="tlDesdeCaja()">+ Tarjeta</button></div></div>
+    <div class="tlBarra"><input id="tlBus" placeholder="🔍 Buscar en el Taller…" value="${lcE(TL.filtro)}"><button class="btn small" onclick="tlNuevaCol()">+ Columna</button><span class="bbEsp"></span><span id="tlSelN" class="nota"></span><button class="btn small" id="tlSermonBtn" onclick="tlCrearSermon()" disabled>🎤 Crear sermón con lo marcado</button><button class="btn small" onclick="tlLimpiarSel()">Quitar marcas</button></div>
+    <div id="tlTablero" class="tlTablero"></div></div>`;
+  const inp = document.getElementById('tlIn'); inp.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); tlDesdeCaja(); } });
+  document.getElementById('tlBus').addEventListener('input', e => { TL.filtro = e.target.value; clearTimeout(TL._q); TL._q = setTimeout(tlPintar, 200); });
+  tlPintar(); tlEstado(bbUid() ? '☁️ Conectando…' : '💾 Solo en este equipo · inicia sesión para guardar en tu cuenta'); await tlCargarNube(); if(document.getElementById('tlApp')) tlPintar(); }
+function tlDesdeCaja(){ const i = document.getElementById('tlIn'); if(!i.value.trim()) return; tlAgregar(i.value, 'Pegado', document.getElementById('tlCol').value); i.value = ''; tlPintar(); i.focus(); }
+function tlNuevaCol(){ const d = tlDatos(); d.cols.push({ id: tlId('k'), t: 'Nueva columna', ids: [] }); tlGuardar(); tlPintar(); setTimeout(() => { const L = document.querySelectorAll('.tlColT'); const e = L[L.length - 1]; if(e){ e.focus(); e.select(); } }, 30); }
+function tlRenombrar(id, t){ const c = tlDatos().cols.find(x => x.id === id); if(c){ c.t = t.trim() || 'Columna'; tlGuardar(); const s = document.getElementById('tlCol'); if(s) s.innerHTML = tlDatos().cols.map(c => `<option value="${c.id}">${lcE(c.t)}</option>`).join(''); } }
+function tlBorrarCol(id){ const d = tlDatos(); if(d.cols.length < 2){ toast('Debe quedar al menos una columna.', 'info'); return; } const i = d.cols.findIndex(c => c.id === id), c = d.cols[i]; if(c.ids.length && !confirm(`¿Eliminar la columna «${c.t}»? Sus ${c.ids.length} tarjetas pasarán a «${d.cols[i === 0 ? 1 : 0].t}».`)) return; d.cols.splice(i, 1); d.cols[0].ids.push(...c.ids); tlGuardar(); tlPintar(); }
+function tlPintar(){ const tab = document.getElementById('tlTablero'); if(!tab) return; const d = tlDatos(), q = bbNorm(TL.filtro || '');
+  const s = document.getElementById('tlCol'); if(s){ const v = s.value; s.innerHTML = d.cols.map(c => `<option value="${c.id}">${lcE(c.t)}</option>`).join(''); if(v) s.value = v; }
+  tab.innerHTML = d.cols.map(c => { const ids = c.ids.filter(id => !q || bbNorm(d.cards[id].t + ' ' + d.cards[id].nota + ' ' + d.cards[id].src).includes(q));
+    return `<section class="tlColm" data-col="${c.id}"><header><input class="tlColT" value="${lcE(c.t)}" onchange="tlRenombrar('${c.id}', this.value)"><span class="tlCnt">${c.ids.length}</span><button class="tlIco" title="Eliminar columna" onclick="tlBorrarCol('${c.id}')">✕</button></header><div class="tlLista" data-col="${c.id}">${ids.map(id => tlTarjeta(d.cards[id])).join('') || '<div class="tlVacia">Arrastra tarjetas aquí</div>'}</div></section>`; }).join('');
+  tab.querySelectorAll('.tlCard').forEach(el => el.addEventListener('pointerdown', e => { if(e.target.closest('button,input,textarea,select,a,label,[contenteditable=true]')) return; if(e.pointerType === 'touch' && !e.target.closest('.tlAsa')) return; tlArrastrar(e, el); }));
+  tlSelInfo(); }
+function tlTarjeta(k){ const ed = TL.edit === k.id;
+  return `<article class="tlCard${TL.sel.has(k.id) ? ' marcada' : ''}" data-id="${k.id}" style="${k.color ? `--tl-c:${k.color}` : ''}">
+    ${ed ? `<textarea class="tlEd" rows="6" id="tlEd_${k.id}">${lcE(k.t)}</textarea><input class="tlNotaEd" id="tlNo_${k.id}" value="${lcE(k.nota || '')}" placeholder="Nota (opcional)"><div class="tlAcc"><button class="btn small primary" onclick="tlGuardarEd('${k.id}')">Guardar</button><button class="btn small" onclick="TL.edit=null; tlPintar()">Cancelar</button></div>`
+    : `<div class="tlTxt lcPalabras">${lcE(k.t.length > 900 ? k.t.slice(0, 900) + '…' : k.t).replace(/\n/g, '<br>')}</div>${k.nota ? `<div class="tlNota">📝 ${lcE(k.nota)}</div>` : ''}
+    <footer><span class="tlAsa" title="Arrastrar">⠿</span><label class="tlMarca" title="Marcar para crear un sermón"><input type="checkbox" ${TL.sel.has(k.id) ? 'checked' : ''} onchange="tlMarcar('${k.id}', this.checked)"></label><small>${lcE(k.src || '')}</small><span class="bbEsp"></span>
+      <button class="tlIco" title="Herramientas" onclick="tlMenuHerr(event, '${k.id}')">✨</button><button class="tlIco" title="Editar" onclick="TL.edit='${k.id}'; tlPintar(); setTimeout(()=>{const e=document.getElementById('tlEd_${k.id}'); if(e) e.focus();},20)">✏️</button><button class="tlIco" title="Copiar" onclick="tlCopiar('${k.id}')">📋</button><button class="tlIco" title="Color" onclick="tlColor('${k.id}')">🎨</button><button class="tlIco" title="Eliminar" onclick="tlBorrar('${k.id}')">🗑</button></footer>`}</article>`; }
+function tlGuardarEd(id){ const k = tlDatos().cards[id]; k.t = document.getElementById('tlEd_' + id).value.trim() || k.t; k.nota = document.getElementById('tlNo_' + id).value.trim(); k.f = Date.now(); TL.edit = null; tlGuardar(); tlPintar(); }
+function tlCopiar(id){ const t = tlDatos().cards[id].t; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copiado.', 'success', 1200)).catch(() => toast('No se pudo copiar.', 'error')); }
+function tlColor(id){ const k = tlDatos().cards[id], i = TL_COLORES.indexOf(k.color || ''); k.color = TL_COLORES[(i + 1) % TL_COLORES.length]; tlGuardar(); tlPintar(); }
+function tlBorrar(id){ const d = tlDatos(); if(!confirm('¿Eliminar esta tarjeta?')) return; delete d.cards[id]; d.cols.forEach(c => { c.ids = c.ids.filter(x => x !== id); }); TL.sel.delete(id); tlGuardar(); tlPintar(); }
+function tlMarcar(id, on){ if(on) TL.sel.add(id); else TL.sel.delete(id); const el = document.querySelector(`.tlCard[data-id="${id}"]`); if(el) el.classList.toggle('marcada', on); tlSelInfo(); }
+function tlLimpiarSel(){ TL.sel.clear(); tlPintar(); }
+function tlSelInfo(){ const n = [...TL.sel].filter(id => tlDatos().cards[id]).length, e = document.getElementById('tlSelN'), b = document.getElementById('tlSermonBtn'); if(e) e.textContent = n ? `${n} tarjeta${n === 1 ? '' : 's'} marcada${n === 1 ? '' : 's'}` : ''; if(b) b.disabled = !n; }
+function tlArrastrar(ev, el){ const id = el.dataset.id, d = tlDatos(); let marca = null;
+  const quitar = () => { if(marca){ marca.remove(); marca = null; } };
+  lcArrastre(ev, el, {
+    mover(x, y, bajo){ const lista = bajo && bajo.closest('.tlLista'); quitar(); document.querySelectorAll('.tlLista.sobre').forEach(l => l.classList.remove('sobre')); if(!lista) return; lista.classList.add('sobre'); const hijos = [...lista.querySelectorAll('.tlCard:not(.lcArrastrando)')], antes = hijos.find(h => { const r = h.getBoundingClientRect(); return y < r.top + r.height / 2; }); marca = document.createElement('div'); marca.className = 'tlHueco'; lista.insertBefore(marca, antes || null); const v = lista.querySelector('.tlVacia'); if(v) v.style.display = 'none'; },
+    soltar(x, y, bajo){ const lista = document.querySelector('.tlLista.sobre') || (bajo && bajo.closest('.tlLista')); let pos = 0; if(lista && marca){ pos = [...lista.children].filter(c => c.classList.contains('tlCard') && !c.classList.contains('lcArrastrando')).length; const hijos = [...lista.children]; let n = 0; for(const h of hijos){ if(h === marca){ pos = n; break; } if(h.classList.contains('tlCard') && !h.classList.contains('lcArrastrando')) n++; } }
+      quitar(); document.querySelectorAll('.tlLista.sobre').forEach(l => l.classList.remove('sobre'));
+      if(!lista){ tlPintar(); return; } const dest = d.cols.find(c => c.id === lista.dataset.col); if(!dest){ tlPintar(); return; }
+      d.cols.forEach(c => { c.ids = c.ids.filter(x => x !== id); }); const visibles = dest.ids.filter(i => !TL.filtro || bbNorm(d.cards[i].t).includes(bbNorm(TL.filtro))); const ref = visibles[pos]; const idx = ref ? dest.ids.indexOf(ref) : dest.ids.length; dest.ids.splice(idx, 0, id); tlGuardar(); tlPintar(); } }); }
+function tlMenuHerr(ev, id){ ev.stopPropagation(); const k = tlDatos().cards[id], corto = k.t.slice(0, 4000); lcMenuFlotante(ev.clientX, ev.clientY, [
+  ['💡 Explicar este texto', () => lcHerrIA('explicar', corto, k.src)], ['🧾 Resumir', () => lcHerrIA('resumir', corto, k.src)], ['🔗 Referencias relacionadas', () => lcHerrIA('referencias', corto, k.src)], ['🖼️ Ilustraciones para predicarlo', () => lcHerrIA('ilustraciones', corto, k.src)], ['❓ Preguntas de estudio', () => lcHerrIA('preguntas', corto, k.src)], ['🎤 Usar en el sermón abierto', () => { SM.pendiente = k.t; location.hash = '#sermones'; }]]); }
+function tlCrearSermon(){ const d = tlDatos(), ids = [...TL.sel].filter(id => d.cards[id]); if(!ids.length) return; SM.material = ids.map(id => d.cards[id]); SM.generarDesdeTaller = true; location.hash = '#sermones'; }
+
+/* ---------- menú flotante ---------- */
+function lcMenuFlotante(x, y, items){ lcCerrarFlotantes(); const m = document.createElement('div'); m.className = 'lcFlot lcMenuF'; m.innerHTML = items.map((it, i) => `<button data-i="${i}">${it[0]}</button>`).join(''); document.body.appendChild(m); const r = m.getBoundingClientRect(); m.style.left = Math.min(x, innerWidth - r.width - 8) + 'px'; m.style.top = Math.min(y + 6, innerHeight - r.height - 8) + 'px';
+  m.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; lcCerrarFlotantes(); items[+b.dataset.i][1](); }); setTimeout(() => document.addEventListener('pointerdown', lcCerrarFuera, { once: true }), 0); }
+function lcCerrarFuera(e){ if(!e.target.closest('.lcFlot')) lcCerrarFlotantes(); else document.addEventListener('pointerdown', lcCerrarFuera, { once: true }); }
+function lcCerrarFlotantes(){ document.querySelectorAll('.lcFlot').forEach(x => x.remove()); }
+
+/* ---------- panel de herramientas (significado, mapa, IA) ---------- */
+function lcPanelHerr(titulo, html){ let p = document.getElementById('lcHerr'); if(!p){ p = document.createElement('aside'); p.id = 'lcHerr'; p.className = 'lcHerr'; document.body.appendChild(p); }
+  p.innerHTML = `<header><b>${titulo}</b><button class="tlIco" onclick="document.getElementById('lcHerr').remove()" title="Cerrar">✕</button></header><div class="lcHerrC lcPalabras">${html}</div>`; return p.querySelector('.lcHerrC'); }
+function lcMd(t){ return lcE(t || '').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>').split(/\n{2,}/).map(x => `<p>${x.replace(/\n/g, '<br>')}</p>`).join(''); }
+function lcConRefs(html){ try{ return typeof bbRefsEnTexto === 'function' ? html.replace(/\b([1-3]?[A-Z]{2,3}) (\d+:\d+(?:[-–]\d+)?)/g, m => bbRefsEnTexto(m)) : html; }catch(e){ return html; } }
+function lcBotonTaller(texto, src){ const k = 'lcT' + Math.random().toString(36).slice(2, 8); window[k] = { texto, src }; return `<button class="btn small" onclick="tlEnviar(window['${k}'].texto, window['${k}'].src)">📌 Guardar en el Taller</button>`; }
+async function lcSignificado(palabra, contexto){ palabra = String(palabra || '').trim(); if(!palabra) return; const c = lcPanelHerr(`📖 Significado: «${lcE(palabra.slice(0, 60))}»`, bbCargandoIA('Consultando el diccionario bíblico…'));
+  try{ const r = await enviarAIA({ modo: 'biblia_diccionario', contexto: typeof bbTrad === 'function' ? bbTrad() : '', contenido: palabra + (contexto ? `\nContexto donde aparece: ${String(contexto).slice(0, 600)}` : '') }); if(!document.body.contains(c)) return;
+    const resumen = `${r.termino || palabra}${r.original ? ` (${r.original}${r.transliteracion ? ', ' + r.transliteracion : ''})` : ''}: ${r.definicion || ''}\n\n${r.descripcion || ''}`;
+    c.innerHTML = `<h3>${lcE(r.termino || palabra)} <small class="nota">${lcE(r.tipo || '')}</small></h3>${r.original ? `<p class="lcOrig"><b lang="he">${lcE(r.original)}</b> ${r.transliteracion ? `· <i>${lcE(r.transliteracion)}</i>` : ''} ${r.strong ? `· ${lcE(r.strong)}` : ''}</p>` : ''}${r.significado_nombre ? `<p><b>Significado:</b> ${lcE(r.significado_nombre)}</p>` : ''}<p><b>${lcE(r.definicion || '')}</b></p>${lcConRefs(lcMd(r.descripcion))}
+      ${(r.datos || []).length ? `<table class="lcTabla">${r.datos.map(x => `<tr><td>${lcE(x.dato)}</td><td>${lcE(x.valor)}</td></tr>`).join('')}</table>` : ''}${(r.referencias || []).length ? `<h4>Referencias</h4><ul>${r.referencias.map(x => `<li>${lcConRefs(lcE(x.ref))} — ${lcE(x.nota || '')}</li>`).join('')}</ul>` : ''}
+      <div class="tlAcc">${lcBotonTaller(resumen, 'Diccionario · ' + palabra)}${r.tipo === 'Lugar' ? `<button class="btn small" onclick="lcMapaPalabra('${lcE(palabra).replace(/'/g, '')}')">🗺️ Ver en el mapa</button>` : ''}</div><p class="nota">Preparado con IA: contrástalo con la Escritura.</p>`; }
+  catch(e){ c.innerHTML = `<p class="bbError">${lcE(e.message)}</p>`; } }
+async function lcMapaPalabra(palabra){ palabra = String(palabra || '').trim(); const c = lcPanelHerr(`🗺️ Mapa: «${lcE(palabra.slice(0, 60))}»`, bbCargandoIA('Buscando en el atlas bíblico…'));
+  try{ const [L] = await Promise.all([baLug(), baLeaflet()]); const q = bbNorm(palabra).replace(/[^a-z0-9 ]/g, '').trim(); if(!q){ c.innerHTML = '<p class="nota">Escribe o selecciona el nombre de un lugar.</p>'; return; }
+    let M = L.filter(l => [l.n, l.rv, l.en].some(n => n && bbNorm(n) === q)); if(!M.length) M = L.filter(l => [l.n, l.rv].some(n => n && bbNorm(n).startsWith(q) && q.length > 3)).slice(0, 8);
+    if(!M.length){ c.innerHTML = `<p>No encontré «${lcE(palabra)}» en el atlas bíblico (más de 1.300 lugares).</p><p class="nota">Prueba con el nombre como aparece en la Biblia (por ejemplo: Betel, Galilea, Corinto).</p><button class="btn small" onclick="lcSignificado('${lcE(palabra).replace(/'/g, '')}')">📖 Buscar su significado</button>`; return; }
+    c.innerHTML = `<div id="lcMiniMapa" class="lcMiniMapa"></div>${M.map(l => `<div class="lcLugar"><b>${lcE(l.n)}</b> <small class="nota">${lcE(BA_TIPOS[l.t] || l.t || 'Lugar')}</small><div>🌍 Hoy: <b>${lcE(l.p || '—')}</b> · ${lcE(l.m || '')}</div><div class="nota">📖 ${l.v.split(';').length} menciones en la Biblia</div>${lcBotonTaller(`${l.n}: ${BA_TIPOS[l.t] || l.t || 'lugar'} bíblico. Hoy: ${l.p || '—'} (${l.m || ''}). Coordenadas: ${l.lat}, ${l.lon}. Menciones: ${l.v.split(';').length}.`, 'Mapa · ' + l.n)}</div>`).join('')}<button class="btn small" onclick="location.hash='#mapas'">Abrir el área de Mapas →</button>`;
+    const Lf = window.L, mp = Lf.map('lcMiniMapa', { zoomControl: true, attributionControl: false }); Lf.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(mp); const g = Lf.featureGroup(M.map(l => Lf.circleMarker([l.lat, l.lon], { radius: 8, color: '#fff', weight: 2, fillColor: '#c8962e', fillOpacity: .95 }).bindTooltip(l.n))).addTo(mp); mp.fitBounds(g.getBounds().pad(0.6), { maxZoom: 9 }); setTimeout(() => mp.invalidateSize(), 120); }
+  catch(e){ c.innerHTML = `<p class="bbError">${lcE(e.message)}</p>`; } }
+const LC_HERR_NOMBRES = { explicar: '💡 Explicación', resumir: '🧾 Resumen', referencias: '🔗 Referencias relacionadas', ilustraciones: '🖼️ Ilustraciones', preguntas: '❓ Preguntas de estudio', contexto: '🏛️ Contexto histórico y cultural', exegesis: '🔬 Palabras clave en el original', aplicaciones: '🎯 Aplicaciones prácticas', titulos: '🏷️ Títulos alternativos', introducciones: '🚪 Introducciones', conclusion: '🏁 Conclusión y llamado', expandir: '➕ Desarrollo ampliado', revisar: '🩺 Revisión homilética', bosquejo_alt: '🧩 Otro bosquejo' };
+async function lcHerrIA(herr, texto, src, destino){ const c = destino || lcPanelHerr(LC_HERR_NOMBRES[herr] || 'Herramienta', ''); c.innerHTML = bbCargandoIA('Preparando…');
+  try{ const r = await lcPedirHerr(herr, texto); if(!document.body.contains(c)) return; c.innerHTML = lcHtmlHerr(r, herr, src); }catch(e){ c.innerHTML = `<p class="bbError">${lcE(e.message)}</p>`; } }
+function lcPedirHerr(herr, texto){ return enviarAIA({ modo: 'lechem_herramienta', contexto: typeof bbTrad === 'function' ? bbTrad() : '', contenido: `HERRAMIENTA: ${herr}\nMATERIAL:\n${String(texto).slice(0, 12000)}` }); }
+function lcHtmlHerr(r, herr, src){ const plano = `${r.titulo || ''}\n${r.resumen || ''}\n${(r.items || []).map(x => `• ${x.titulo ? x.titulo + ': ' : ''}${x.texto || ''}${x.ref ? ' (' + x.ref + ')' : ''}`).join('\n')}`.trim();
+  return `${r.titulo ? `<h3>${lcE(r.titulo)}</h3>` : ''}${r.resumen ? lcConRefs(lcMd(r.resumen)) : ''}${(r.items || []).map(x => { const t = `${x.titulo ? x.titulo + ': ' : ''}${x.texto || ''}${x.ref ? ' (' + x.ref + ')' : ''}`; return `<div class="lcItem" data-texto="${lcE(t)}">${x.titulo ? `<b>${lcE(x.titulo)}</b>` : ''}${x.texto ? lcConRefs(lcMd(x.texto)) : ''}${x.ref ? `<small>${lcConRefs(lcE(x.ref))}</small>` : ''}<div class="lcItemA">${lcBotonTaller(t, (LC_HERR_NOMBRES[herr] || 'IA') + (src ? ' · ' + src : ''))}${SM.abierto ? `<button class="btn small" onclick="smInsertarTexto(this.closest('.lcItem').dataset.texto)">➕ Al sermón</button>` : ''}</div></div>`; }).join('')}
+    <div class="tlAcc">${lcBotonTaller(plano, (LC_HERR_NOMBRES[herr] || 'IA') + (src ? ' · ' + src : ''))}</div><p class="nota">Preparado con IA: contrástalo con la Escritura.</p>`; }
+
+/* ---------- selección de texto en cualquier parte: «Enviar al Taller» ---------- */
+function lcSelTexto(){ const s = window.getSelection(); if(!s || s.isCollapsed) return ''; const t = s.toString().trim(); if(!t || t.length > 20000) return ''; const n = s.anchorNode && (s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement); if(n && n.closest('input,textarea,[contenteditable=true],.lcFlot,#lcHerr .tlAcc,.lcModal')) return ''; return t; }
+function lcBarraSeleccion(){ const t = lcSelTexto(); document.querySelectorAll('.lcSelBar').forEach(x => x.remove()); if(!t) return; const r = window.getSelection().getRangeAt(0).getBoundingClientRect(); if(!r.width && !r.height) return; const corta = t.split(/\s+/).length <= 4;
+  const b = document.createElement('div'); b.className = 'lcFlot lcSelBar'; b.innerHTML = `<button data-a="taller">📌 Enviar al Taller</button>${corta ? '<button data-a="sig">📖 Significado</button><button data-a="mapa">🗺️ Mapa</button>' : '<button data-a="explicar">💡 Explicar</button>'}<button data-a="copiar">📋 Copiar</button>`;
+  document.body.appendChild(b); const w = b.getBoundingClientRect().width; b.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; b.style.top = (r.top > 56 ? r.top - 46 : r.bottom + 8) + 'px'; const src = tlOrigen(), ctx = (window.getSelection().anchorNode && window.getSelection().anchorNode.parentElement || {}).textContent || '';
+  b.addEventListener('pointerdown', e => e.preventDefault()); b.addEventListener('click', e => { const a = (e.target.closest('button') || {}).dataset; if(!a || !a.a) return; b.remove();
+    if(a.a === 'taller') tlEnviar(t, src); else if(a.a === 'sig') lcSignificado(t, ctx); else if(a.a === 'mapa') lcMapaPalabra(t); else if(a.a === 'explicar') lcHerrIA('explicar', t, src); else if(a.a === 'copiar'){ navigator.clipboard && navigator.clipboard.writeText(t).then(() => toast('Copiado.', 'success', 1200)); } window.getSelection().removeAllRanges(); }); }
+document.addEventListener('mouseup', e => { if(e.target.closest && e.target.closest('.lcFlot')) return; setTimeout(lcBarraSeleccion, 10); });
+document.addEventListener('touchend', () => setTimeout(lcBarraSeleccion, 350));
+document.addEventListener('scroll', () => document.querySelectorAll('.lcSelBar,.lcBurbuja').forEach(x => x.remove()), true);
+// Al copiar texto de la app, ofrecer enviarlo también al Taller.
+document.addEventListener('copy', () => { const t = lcSelTexto(); if(!t || LC.area === 'taller') return; const src = tlOrigen(); setTimeout(() => { document.querySelectorAll('.lcCopiaAviso').forEach(x => x.remove()); const a = document.createElement('div'); a.className = 'lcFlot lcCopiaAviso'; a.innerHTML = `<span>Copiaste un texto. ¿Lo envío también al Taller?</span><button class="btn small primary">📌 Enviar al Taller</button><button class="tlIco">✕</button>`; document.body.appendChild(a); a.querySelector('.primary').onclick = () => { tlEnviar(t, src); a.remove(); }; a.querySelector('.tlIco').onclick = () => a.remove(); setTimeout(() => a.remove(), 8000); }, 50); });
+
+/* ---------- burbuja al pasar el cursor por una palabra ---------- */
+function lcPalabraEn(x, y){ let nodo, off; if(document.caretPositionFromPoint){ const p = document.caretPositionFromPoint(x, y); if(!p) return null; nodo = p.offsetNode; off = p.offset; } else if(document.caretRangeFromPoint){ const r = document.caretRangeFromPoint(x, y); if(!r) return null; nodo = r.startContainer; off = r.startOffset; } else return null;
+  if(!nodo || nodo.nodeType !== 3) return null; const t = nodo.textContent, letra = /[\p{L}\p{M}'’-]/u; let a = off, b = off; while(a > 0 && letra.test(t[a - 1])) a--; while(b < t.length && letra.test(t[b])) b++; const w = t.slice(a, b).replace(/^['’-]+|['’-]+$/g, ''); if(w.length < 3) return null;
+  const rg = document.createRange(); rg.setStart(nodo, a); rg.setEnd(nodo, b); const rc = rg.getBoundingClientRect(); if(x < rc.left - 2 || x > rc.right + 2 || y < rc.top - 2 || y > rc.bottom + 2) return null; return { w, rc, ctx: t.slice(Math.max(0, a - 200), b + 200) }; }
+const LC_VACIAS = new Set('que los las del por con para una uno unos unas como pero sus este esta estos estas ese esa eso aquel sobre entre cuando donde porque también hasta desde todo toda todos todas sino nos les ellos ellas él ella fue son era han había ser está están muy más menos así mismo cada otro otra the and'.split(' '));
+let LC_HOV = { t: null, w: '' };
+document.addEventListener('mousemove', e => { const zona = e.target.closest && e.target.closest('.lcPalabras'); if(!zona || document.body.classList.contains('lcSinSel') || e.target.closest('button,a,input,textarea,.lcBurbuja')){ clearTimeout(LC_HOV.t); return; } clearTimeout(LC_HOV.t); const x = e.clientX, y = e.clientY;
+  LC_HOV.t = setTimeout(() => { if(window.getSelection && !window.getSelection().isCollapsed) return; const p = lcPalabraEn(x, y); if(!p || LC_VACIAS.has(bbNorm(p.w))) return; if(document.querySelector('.lcBurbuja') && LC_HOV.w === p.w) return; LC_HOV.w = p.w; document.querySelectorAll('.lcBurbuja').forEach(b => b.remove());
+    const b = document.createElement('div'); b.className = 'lcFlot lcBurbuja'; b.innerHTML = `<b>«${lcE(p.w)}»</b><button data-a="sig">📖 Significado</button><button data-a="mapa">🗺️ Mapa</button><button data-a="biblia">🔎 En la Biblia</button><button data-a="taller">📌 Al Taller</button>`; document.body.appendChild(b);
+    const w = b.getBoundingClientRect().width; b.style.left = Math.max(8, Math.min(innerWidth - w - 8, p.rc.left + p.rc.width / 2 - w / 2)) + 'px'; b.style.top = (p.rc.top > 50 ? p.rc.top - 42 : p.rc.bottom + 6) + 'px';
+    b.addEventListener('click', ev => { const a = (ev.target.closest('button') || {}).dataset; if(!a || !a.a) return; b.remove(); if(a.a === 'sig') lcSignificado(p.w, p.ctx); else if(a.a === 'mapa') lcMapaPalabra(p.w); else if(a.a === 'biblia') lcBuscar(p.w); else tlEnviar(p.w, 'Palabra'); });
+    b.addEventListener('mouseleave', () => setTimeout(() => { if(!b.matches(':hover')) b.remove(); }, 400)); setTimeout(() => { if(!b.matches(':hover')) b.remove(); }, 3500); }, 700); });
+
+/* ---------- área Sermones ---------- */
+const SM = { id: null, abierto: false, pendiente: null, material: null, generarDesdeTaller: false, tab: 'herr' };
+async function lcSermones(){ const main = document.getElementById('main'); SM.abierto = true;
+  main.innerHTML = `<div id="smApp" class="smApp"><aside class="smLista"><div class="smListaH"><h2>🎤 Sermones</h2><span class="tlNube" id="smNube"></span></div><div class="tlAcc"><button class="btn primary small" onclick="smNuevo()">+ En blanco</button><button class="btn small" onclick="smFormIA()">✨ Con IA</button></div><input id="smBus" placeholder="🔍 Buscar…" oninput="smPintarLista()"><div id="smL"></div></aside>
+    <main class="smCentro" id="smC"></main><aside class="smHerr"><div class="smTabs"><button data-t="herr" onclick="SM.tab='herr'; smPintarHerr()">✨ Herramientas</button><button data-t="taller" onclick="SM.tab='taller'; smPintarHerr()">🛠️ Del Taller</button></div><div id="smH"></div></aside></div>`;
+  document.getElementById('smNube').textContent = bbUid() ? '☁️ Conectando…' : '💾 Solo en este equipo';
+  try{ if(bbUid() && typeof bbSincronizar === 'function'){ BB_NUBE.cargado = false; await bbSincronizar(); } }catch(e){} if(!document.getElementById('smApp')) return; document.getElementById('smNube').textContent = bbUid() ? '☁️ Sincronizado con tu cuenta' : '💾 Solo en este equipo'; tlCargarNube();
+  const L = bbSermones(); if(!SM.id || !L.find(s => s.id === SM.id)) SM.id = L[0] ? L[0].id : null; smPintarLista(); smPintarHerr();
+  if(SM.generarDesdeTaller){ SM.generarDesdeTaller = false; smFormIA(true); } else smPintarEditor();
+  if(SM.pendiente && SM.id){ smInsertarTexto(SM.pendiente); SM.pendiente = null; } }
+function smActual(){ return SM.id ? bbSermones().find(s => s.id === SM.id) : null; }
+function smPintarLista(){ const el = document.getElementById('smL'); if(!el) return; const q = bbNorm((document.getElementById('smBus') || {}).value || ''), L = bbSermones().map(s => (typeof _smCache !== 'undefined' && _smCache[s.id]) || s).filter(s => !q || bbNorm(s.titulo + ' ' + (s.texto_base || '')).includes(q));
+  el.innerHTML = L.map(s => `<div class="smItem ${s.id === SM.id ? 'on' : ''}" onclick="SM.id='${s.id}'; smPintarLista(); smPintarEditor()"><b>${lcE(s.titulo || 'Sin título')}</b><small>${lcE(typeof bbRefTexto === 'function' ? bbRefTexto(s.texto_base || '') : s.texto_base || '')} · ${new Date(s.f || Date.now()).toLocaleDateString('es-EC')}</small></div>`).join('') || '<p class="nota">Aún no tienes sermones. Crea uno en blanco o con IA.</p>'; }
+function smNuevo(){ const s = { titulo: 'Nuevo sermón', texto_base: '', proposicion: '', introduccion: '', puntos: [{ titulo: '', explicacion: '', refs: [], ilustracion: '', aplicacion: '' }], conclusion: '', llamado: '', notas: '' }; SM.id = bbSermonGuardarLocal(s); smPintarLista(); smPintarEditor(); setTimeout(() => { const t = document.querySelector('.smTit'); if(t){ t.focus(); t.select(); } }, 30); }
+function smFormIA(desdeTaller){ const c = document.getElementById('smC'); if(!c) return; const mat = desdeTaller && SM.material ? SM.material : null; const refMat = mat ? (mat.map(k => k.t + ' ' + k.src).join(' ').match(/\b(?:[1-3] ?)?[A-ZÁÉÍÓÚ][a-záéíóúñ]+ \d+:\d+(?:-\d+)?/) || [''])[0] : '';
+  c.innerHTML = `<div class="smForm"><h2>✨ Preparar un sermón con IA</h2>${mat ? `<p class="nota">Se usarán ${mat.length} tarjetas del Taller como material.</p><div class="smMat">${mat.map(k => `<div>${lcE(k.t.slice(0, 220))}${k.t.length > 220 ? '…' : ''}</div>`).join('')}</div>` : ''}
+    <label>Pasaje base<input id="smPas" value="${lcE(refMat)}" placeholder="Ej.: Juan 15:1-11"></label><label>Tema o enfoque<input id="smTema" placeholder="Opcional"></label>
+    <div class="smFila"><label>Tipo<select id="smTipo">${['Expositivo', 'Temático', 'Textual', 'Narrativo', 'Evangelístico', 'Devocional breve'].map(x => `<option>${x}</option>`).join('')}</select></label><label>Público<select id="smPub">${['Congregación general', 'Jóvenes', 'Niños', 'Matrimonios', 'Líderes', 'Grupo pequeño', 'Evento evangelístico'].map(x => `<option>${x}</option>`).join('')}</select></label><label>Duración<select id="smDur">${['15 min', '25 min', '35 min', '45 min'].map(x => `<option ${x === '35 min' ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div>
+    <div class="tlAcc"><button class="btn primary" onclick="smGenerar()">✨ Generar bosquejo</button><button class="btn" onclick="SM.material=null; smPintarEditor()">Cancelar</button></div><div id="smGenR"></div></div>`; }
+async function smGenerar(){ const r0 = document.getElementById('smGenR'), pas = document.getElementById('smPas').value.trim(), p = bbParseRef(pas); r0.innerHTML = bbCargandoIA('Preparando el bosquejo… puede tardar unos segundos.'); await bbCargar('rv1909').catch(() => {});
+  const mat = SM.material ? `\nMaterial reunido en el Taller (úsalo e intégralo):\n${SM.material.map(k => '- ' + k.t.slice(0, 1500) + (k.nota ? ` [nota: ${k.nota}]` : '')).join('\n')}` : '';
+  try{ const r = await enviarAIA({ modo: 'biblia_sermon', contexto: typeof bbTrad === 'function' ? bbTrad() : '', contenido: `Pasaje: ${pas || '(elige el más adecuado al material)'}${p ? ` (${BB_LIBROS[p.b][0]} ${p.c}${p.v ? ':' + p.v + '-' + p.v2 : ''})\nTexto RV1909: ${bbTextoRango(p.b, p.c, p.v || 1, p.v ? p.v2 : Math.min(25, bbNumVersos(p.b, p.c)), 'rv1909')}` : ''}\nTema/enfoque: ${document.getElementById('smTema').value || 'el del pasaje'}\nTipo: ${document.getElementById('smTipo').value}. Público: ${document.getElementById('smPub').value}. Duración: ${document.getElementById('smDur').value}.${mat}`.slice(0, 55000) });
+    r.puntos = (r.puntos || []).map(x => Object.assign({ titulo: '', explicacion: '', refs: [], ilustracion: '', aplicacion: '' }, x)); r.notas = r.notas || ''; delete r.id; SM.id = bbSermonGuardarLocal(r); SM.material = null; smPintarLista(); smPintarEditor(); toast('Bosquejo creado y guardado. Edítalo a tu gusto.', 'success', 3500); }
+  catch(e){ r0.innerHTML = `<p class="bbError">${lcE(e.message)}</p>`; } }
+const SM_ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+function smPintarEditor(){ const c = document.getElementById('smC'); if(!c) return; const S = smActual(); if(!S){ c.innerHTML = `<div class="smVacio"><div class="lcHeb pq" lang="he">לֶחֶם</div><h2>Empieza un sermón</h2><p class="nota">Crea uno en blanco, genéralo con IA o márcalo desde el Taller.</p><div class="tlAcc"><button class="btn primary" onclick="smNuevo()">+ En blanco</button><button class="btn" onclick="smFormIA()">✨ Con IA</button></div></div>`; return; }
+  const campo = (k, rot, filas, ph) => `<div class="smCampo" data-campo="${k}"><div class="smCampoH"><label>${rot}</label><button class="tlIco" title="Desarrollar con IA" onclick="smIACampo('${k}')">✨</button></div><textarea rows="${filas}" data-k="${k}" placeholder="${lcE(ph || '')}">${lcE(smVal(S, k) || '')}</textarea></div>`;
+  c.innerHTML = `<div class="smBarra"><span class="nota" id="smEst">✔ Guardado</span><span class="bbEsp"></span><button class="btn small" onclick="smPulpito()">🎤 Púlpito</button><button class="btn small" onclick="smWord()">⬇ Word</button><button class="btn small" onclick="smBorrar()">🗑 Eliminar</button></div>
+    <div class="smDoc"><input class="smTit" data-k="titulo" value="${lcE(S.titulo || '')}" placeholder="Título del sermón"><div class="smFila"><label class="smTB">📖 Texto base<input data-k="texto_base" value="${lcE(S.texto_base || '')}" placeholder="Juan 15:1-11"></label></div><div id="smTexto" class="smTexto lcPalabras"></div>
+      ${campo('proposicion', '🎯 Proposición (idea central)', 2)}${campo('introduccion', '🚪 Introducción', 4)}
+      <h3 class="smH3">Desarrollo <small class="nota">· arrastra ⠿ para reordenar los puntos</small></h3><div id="smPuntos">${(S.puntos || []).map((x, i) => `<div class="smPunto" data-i="${i}"><div class="smPuntoH"><span class="smAsa" title="Arrastrar para reordenar">⠿</span><b>${SM_ROM[i] || i + 1}.</b><input data-k="puntos.${i}.titulo" value="${lcE(x.titulo || '')}" placeholder="Título del punto"><button class="tlIco" title="Ampliar este punto con IA" onclick="smIACampo('puntos.${i}')">✨</button><button class="tlIco" title="Eliminar punto" onclick="smQuitarPunto(${i})">🗑</button></div>
+        ${campo(`puntos.${i}.explicacion`, 'Explicación', 4)}<div class="smCampo" data-campo="puntos.${i}.refs"><label>Referencias</label><input data-k="puntos.${i}.refs" value="${lcE((x.refs || []).join('; '))}" placeholder="Separadas por ;"></div>${campo(`puntos.${i}.ilustracion`, 'Ilustración', 2)}${campo(`puntos.${i}.aplicacion`, 'Aplicación', 2)}</div>`).join('')}</div>
+      <button class="btn small" onclick="smAgregarPunto()">+ Punto</button>${campo('conclusion', '🏁 Conclusión', 3)}${campo('llamado', '📣 Llamado / desafío', 2)}${campo('notas', '📝 Notas personales', 3, 'Recordatorios, canciones, anuncios…')}</div>`;
+  c.querySelectorAll('[data-k]').forEach(el => el.addEventListener('input', () => { smSet(smActual(), el.dataset.k, el.value); smAuto(); if(el.dataset.k === 'texto_base') smTextoBase(); if(el.dataset.k === 'titulo') smPintarLista(); }));
+  c.querySelectorAll('.smAsa').forEach(a => a.addEventListener('pointerdown', e => smArrastrarPunto(e, a.closest('.smPunto')))); smTextoBase(); }
+async function smTextoBase(){ const el = document.getElementById('smTexto'), S = smActual(); if(!el || !S) return; const p = bbParseRef(S.texto_base || '') || (typeof bbParseCod === 'function' ? bbParseCod(S.texto_base || '') : null); if(!p){ el.innerHTML = ''; return; } await bbCargar('rv1909').catch(() => {}); try{ el.innerHTML = `${lcE(bbTextoRango(p.b, p.c, p.v || 1, p.v ? p.v2 : Math.min(8, bbNumVersos(p.b, p.c)), 'rv1909'))} <small class="nota">RV1909</small>`; }catch(e){ el.innerHTML = ''; } }
+function smVal(S, k){ return k.split('.').reduce((o, p) => o == null ? o : o[p], S); }
+function smSet(S, k, v){ if(!S) return; const P = k.split('.'), u = P.pop(), o = P.reduce((a, p) => a[p], S); o[u] = u === 'refs' ? v.split(';').map(s => s.trim()).filter(Boolean) : v; }
+function smAuto(){ const e = document.getElementById('smEst'); if(e) e.textContent = 'Guardando…'; clearTimeout(SM._t); SM._t = setTimeout(() => { const S = smActual(); if(!S) return; bbSermonGuardarLocal(S); if(e) e.textContent = '✔ Guardado ' + new Date().toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' }) + (bbUid() ? ' · en tu cuenta' : ' · en este equipo'); }, 900); }
+// bbSermones() devuelve copias: guardamos los cambios en una copia viva por sermón.
+const _smCache = {}; const _smActualOrig = smActual; smActual = function(){ if(!SM.id) return null; if(!_smCache[SM.id]) _smCache[SM.id] = _smActualOrig(); return _smCache[SM.id]; };
+function smAgregarPunto(){ const S = smActual(); S.puntos = S.puntos || []; S.puntos.push({ titulo: '', explicacion: '', refs: [], ilustracion: '', aplicacion: '' }); smAuto(); smPintarEditor(); }
+function smQuitarPunto(i){ if(!confirm('¿Eliminar este punto?')) return; smActual().puntos.splice(i, 1); smAuto(); smPintarEditor(); }
+function smBorrar(){ const S = smActual(); if(!S || !confirm(`¿Eliminar el sermón «${S.titulo}»?`)) return; bbSermonBorrar(S.id); delete _smCache[S.id]; SM.id = (bbSermones()[0] || {}).id || null; smPintarLista(); smPintarEditor(); }
+function smPulpito(){ const S = smActual(); if(!S) return; bbSermonGuardarLocal(S); BB.sermon = JSON.parse(JSON.stringify(S)); bbPulpito(); }
+function smWord(){ const S = smActual(); if(!S) return; BB.sermon = JSON.parse(JSON.stringify(S)); bbSermonWord(); }
+function smArrastrarPunto(ev, el){ ev.preventDefault(); const cont = document.getElementById('smPuntos'); let marca = null;
+  lcArrastre(ev, el, { mover(x, y){ if(marca) marca.remove(); const hijos = [...cont.querySelectorAll('.smPunto:not(.lcArrastrando)')], antes = hijos.find(h => { const r = h.getBoundingClientRect(); return y < r.top + r.height / 2; }); marca = document.createElement('div'); marca.className = 'tlHueco'; cont.insertBefore(marca, antes || null); },
+    soltar(){ if(!marca) return; const desde = +el.dataset.i; let a = 0; for(const h of cont.children){ if(h === marca) break; if(h.classList.contains('smPunto') && !h.classList.contains('lcArrastrando')) a++; } marca.remove(); const L = smActual().puntos, [p] = L.splice(desde, 1); L.splice(a, 0, p); smAuto(); smPintarEditor(); } }); }
+function smInsertarTexto(t, k){ const S = smActual(); if(!S){ toast('Abre o crea un sermón primero.', 'info'); return; } k = k || SM.ultimoCampo || 'notas'; const v = smVal(S, k); smSet(S, k, Array.isArray(v) ? v.join('; ') + '; ' + t : (v ? v + '\n\n' : '') + t); smAuto(); smPintarEditor(); const el = document.querySelector(`[data-k="${k}"]`); if(el){ el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.add('smResalta'); setTimeout(() => el.classList.remove('smResalta'), 1500); } toast('Añadido al sermón.', 'success', 1500); }
+document.addEventListener('focusin', e => { const k = e.target && e.target.dataset && e.target.dataset.k; if(k && document.getElementById('smApp') && k !== 'titulo' && k !== 'texto_base') SM.ultimoCampo = k; });
+function smResumen(S){ return `Título: ${S.titulo}\nTexto base: ${S.texto_base}\nProposición: ${S.proposicion}\nIntroducción: ${S.introduccion}\n${(S.puntos || []).map((p, i) => `${SM_ROM[i] || i + 1}. ${p.titulo}\n${p.explicacion}\nRefs: ${(p.refs || []).join('; ')}\nIlustración: ${p.ilustracion}\nAplicación: ${p.aplicacion}`).join('\n')}\nConclusión: ${S.conclusion}\nLlamado: ${S.llamado}`; }
+const SM_HERR = [['contexto', '🏛️ Contexto histórico y cultural'], ['exegesis', '🔬 Palabras clave en hebreo/griego'], ['referencias', '🔗 Referencias cruzadas'], ['ilustraciones', '🖼️ Ilustraciones'], ['aplicaciones', '🎯 Aplicaciones prácticas'], ['titulos', '🏷️ Títulos alternativos'], ['introducciones', '🚪 Introducciones alternativas'], ['conclusion', '🏁 Conclusión y llamado'], ['preguntas', '❓ Preguntas para grupo pequeño'], ['bosquejo_alt', '🧩 Otro enfoque de bosquejo'], ['revisar', '🩺 Revisar mi sermón']];
+function smPintarHerr(){ const h = document.getElementById('smH'); if(!h) return; document.querySelectorAll('.smTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === SM.tab));
+  if(SM.tab === 'herr'){ h.innerHTML = `<p class="nota">Usan el sermón abierto como contexto. Los resultados se pueden añadir al campo donde estabas escribiendo o guardar en el Taller.</p><div class="smHerrL">${SM_HERR.map(([k, n]) => `<button onclick="smHerr('${k}')">${n}</button>`).join('')}</div><div id="smHR" class="lcPalabras"></div>`; return; }
+  const d = tlDatos(), L = d.cols.flatMap(c => c.ids.map(id => Object.assign({ col: c.t }, d.cards[id])));
+  h.innerHTML = `<p class="nota">Arrastra una tarjeta al campo del sermón donde quieras usarla, o pulsa ➕ para añadirla al último campo que editaste.</p><div class="smTL">${L.map(k => `<div class="smTLc" data-id="${k.id}"><small><span class="tlAsa">⠿</span> ${lcE(k.col)} · ${lcE(k.src || '')}</small><div class="lcPalabras">${lcE(k.t.slice(0, 300))}${k.t.length > 300 ? '…' : ''}</div><button class="tlIco" title="Añadir al sermón" onclick="smInsertarTexto(tlDatos().cards['${k.id}'].t)">➕</button></div>`).join('') || '<p class="nota">Tu Taller está vacío. Envía textos desde cualquier parte de la app.</p>'}</div>`;
+  h.querySelectorAll('.smTLc').forEach(el => el.addEventListener('pointerdown', e => { if(e.target.closest('button')) return; if(e.pointerType === 'touch' && !e.target.closest('.tlAsa')) return; smArrastrarTarjeta(e, el); })); }
+function smArrastrarTarjeta(ev, el){ const t = tlDatos().cards[el.dataset.id].t;
+  lcArrastre(ev, el, { mover(x, y, bajo){ document.querySelectorAll('.smCampo.sobre').forEach(c => c.classList.remove('sobre')); const c = bajo && bajo.closest('.smCampo'); if(c) c.classList.add('sobre'); },
+    soltar(x, y, bajo){ document.querySelectorAll('.smCampo.sobre').forEach(c => c.classList.remove('sobre')); const c = bajo && bajo.closest('.smCampo'); if(c) smInsertarTexto(t, c.dataset.campo); } }); }
+async function smHerr(k){ const S = smActual(); const r = document.getElementById('smHR'); if(!S){ toast('Abre o crea un sermón primero.', 'info'); return; } await lcHerrIA(k, smResumen(S), S.titulo, r); }
+async function smIACampo(k){ const S = smActual(); if(!S) return; SM.ultimoCampo = k.includes('.') && !/\.(explicacion|ilustracion|aplicacion)$/.test(k) ? k + '.explicacion' : k; SM.tab = 'herr'; smPintarHerr(); const r = document.getElementById('smHR');
+  const que = k.startsWith('puntos.') ? `el punto ${SM_ROM[+k.split('.')[1]] || ''} («${(S.puntos[+k.split('.')[1]] || {}).titulo || ''}»)` : `la sección «${k}»`; await lcHerrIA('expandir', `Desarrolla ${que} de este sermón.\n\n${smResumen(S)}`, S.titulo, r); }
+
 </script>
 </body>
 </html>
